@@ -1,0 +1,206 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+
+/**
+ * Contact form → Web3Forms (https://web3forms.com), a free form-to-email
+ * service that works on static hosting such as GitHub Pages.
+ * The access key is configured via PUBLIC_WEB3FORMS_KEY (it is designed
+ * to be public; it only allows sending email to the owner's inbox).
+ * If no key is configured the form refuses to submit and says so —
+ * it never shows a false "sent" message.
+ */
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || 'https://api.web3forms.com/submit';
+const types = ['Project enquiry', ...services.map((s) => s.enquiry), 'Job opportunity', 'Content or collaboration', 'Something else'];
+const budgets = ['Not sure yet', 'Under ₹25,000', '₹25,000 – ₹75,000', '₹75,000 – ₹2,00,000', 'Above ₹2,00,000', 'Prefer to discuss'];
+---
+<form class="cform" novalidate data-contact-form data-endpoint={endpoint} data-key={accessKey}>
+  <div class="cform__row">
+    <div class="field">
+      <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" class="input" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-err" />
+      <p id="cf-name-err" class="field-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="cf-email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" class="input" type="email" autocomplete="email" required maxlength="160" aria-describedby="cf-email-err" />
+      <p id="cf-email-err" class="field-error" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="cform__row">
+    <div class="field">
+      <label for="cf-type">Enquiry type <span class="req" aria-hidden="true">*</span></label>
+      <select id="cf-type" name="enquiry_type" class="select" required aria-describedby="cf-type-err">
+        <option value="">Choose one…</option>
+        {types.map((t) => <option value={t}>{t}</option>)}
+      </select>
+      <p id="cf-type-err" class="field-error" aria-live="polite"></p>
+    </div>
+    <div class="field">
+      <label for="cf-budget">Project budget <span class="hint">(optional)</span></label>
+      <select id="cf-budget" name="budget" class="select">
+        <option value="">Select a range…</option>
+        {budgets.map((b) => <option value={b}>{b}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-subject">Subject <span class="req" aria-hidden="true">*</span></label>
+    <input id="cf-subject" name="subject" class="input" type="text" required maxlength="150" aria-describedby="cf-subject-err" />
+    <p id="cf-subject-err" class="field-error" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="cf-message">Message <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="cf-message" name="message" class="textarea" rows="4" required minlength="20" maxlength="5000" placeholder="A few lines about your goals, timeline and where you’re stuck is perfect." aria-describedby="cf-message-err"></textarea>
+    <p id="cf-message-err" class="field-error" aria-live="polite"></p>
+  </div>
+
+  <!-- Spam protection: honeypot field hidden from people, plus a minimum fill time -->
+  <div class="hp" aria-hidden="true">
+    <label for="cf-botcheck">Leave this empty</label>
+    <input id="cf-botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="cform__privacy">
+    <Icon name="shield" size={16} /> <span>Your details are used only to reply to your message and are never shared or added to a mailing list. See the <a href="/privacy/">privacy policy</a>.</span>
+  </p>
+
+  <button type="submit" class="btn btn--primary cform__submit" data-submit>
+    <span data-submit-label>Send message</span>
+    <span class="spinner" aria-hidden="true"></span>
+    <Icon name="arrow" size={18} class="arrow" />
+  </button>
+
+  <div class="cform__status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+  <noscript><p class="notice notice--pink">This form needs JavaScript. You can email me directly at <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const started = Date.now();
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const email = (document.querySelector('[data-site-email]') as HTMLElement | null)?.dataset.siteEmail ?? 'royreema1997@gmail.com';
+
+    // Pre-select the enquiry type from ?type=… (links from Services, Resume etc.)
+    const typeParam = new URLSearchParams(location.search).get('type');
+    const typeSel = form.querySelector<HTMLSelectElement>('#cf-type')!;
+    if (typeParam) {
+      const want = typeParam === 'project' ? 'Project enquiry' : typeParam;
+      const opt = [...typeSel.options].find((o) => o.value.toLowerCase() === want.toLowerCase());
+      if (opt) typeSel.value = opt.value;
+    }
+
+    const rules: Record<string, (v: string) => string> = {
+      name: (v) => (v.trim().length < 2 ? 'Please enter your name.' : ''),
+      email: (v) => (!v.trim() ? 'Please enter your email address.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Please enter a valid email address, like name@example.com.' : ''),
+      subject: (v) => (v.trim().length < 3 ? 'Please add a short subject.' : ''),
+      enquiry_type: (v) => (!v ? 'Please choose an enquiry type.' : ''),
+      message: (v) => (v.trim().length < 20 ? 'Please write at least 20 characters so I can understand your request.' : ''),
+    };
+    const validateField = (el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+      const rule = rules[el.name];
+      if (!rule) return true;
+      const msg = rule(el.value);
+      const err = document.getElementById(`${el.id}-err`);
+      if (err) err.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    };
+    form.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach((el) => {
+      el.addEventListener('blur', () => el.value && validateField(el));
+      el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && validateField(el));
+    });
+
+    const show = (type: 'success' | 'error', html: string) => {
+      status.hidden = false;
+      status.className = `cform__status is-${type}`;
+      status.innerHTML = html;
+      status.focus();
+    };
+    const setLoading = (on: boolean) => {
+      btn.disabled = on;
+      btn.classList.toggle('is-loading', on);
+      label.textContent = on ? 'Sending…' : 'Send message';
+      form.setAttribute('aria-busy', String(on));
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      const fields = [...form.querySelectorAll<HTMLInputElement>('[name]')].filter((el) => el.name in rules);
+      const invalid = fields.filter((el) => !validateField(el));
+      if (invalid.length) { invalid[0].focus(); return; }
+
+      const data = new FormData(form);
+      if (data.get('botcheck') || Date.now() - started < 3000) {
+        show('error', 'That was a little quick — please wait a moment and try again.');
+        return;
+      }
+      const key = form.dataset.key;
+      if (!key) {
+        show('error', `The contact form isn’t connected yet, so your message was <strong>not</strong> sent. Please email me directly at <a href="mailto:${email}">${email}</a>.`);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const payload = {
+          access_key: key,
+          subject: `[reemaroy.com] ${String(data.get('enquiry_type'))}: ${String(data.get('subject')).trim()}`,
+          from_name: 'reemaroy.com contact form',
+          name: String(data.get('name')).trim(),
+          email: String(data.get('email')).trim(),
+          replyto: String(data.get('email')).trim(),
+          enquiry_type: data.get('enquiry_type'),
+          budget: data.get('budget') || 'Not specified',
+          message: String(data.get('message')).trim(),
+          page: location.href,
+          botcheck: false,
+        };
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
+          form.reset();
+          fields.forEach((f) => f.removeAttribute('aria-invalid'));
+          show('success', '<strong>Thank you — your message has been sent.</strong> I’ll reply to your email within 24–48 hours.');
+        } else {
+          throw new Error(json.message || `Request failed (${res.status})`);
+        }
+      } catch (err) {
+        show('error', `Sorry, your message couldn’t be sent (${(err as Error).message}). Please try again, or email me at <a href="mailto:${email}">${email}</a>.`);
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .cform { display: grid; gap: 0.9rem; }
+  .cform :global(.textarea) { min-height: 118px; }
+  .cform :global(.field) { gap: 0.3rem; }
+  .cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cform__privacy { display: flex; gap: 0.5rem; font-size: var(--fs-xs); color: var(--text-muted); }
+  .cform__privacy :global(svg) { flex: none; color: var(--violet-600); margin-top: 3px; }
+  .cform__submit { justify-self: start; min-width: 200px; }
+  .cform__submit:disabled { opacity: 0.8; cursor: progress; transform: none; }
+  .spinner { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; animation: spin 0.8s linear infinite; }
+  .is-loading .spinner { display: inline-block; }
+  .is-loading :global(.arrow) { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cform__status { padding: 1rem 1.2rem; border-radius: var(--radius-md); font-size: 0.95rem; outline: none; }
+  .cform__status.is-success { background: #e6f6ef; color: #0b5a41; border: 1px solid #a8dcc5; }
+  .cform__status.is-error { background: #fdebf1; color: #8a0f33; border: 1px solid #f3b6c9; }
+  .cform__status :global(a) { color: inherit; font-weight: 700; }
+  @media (max-width: 640px) { .cform__row { grid-template-columns: 1fr; } .cform__submit { width: 100%; } }
+</style>

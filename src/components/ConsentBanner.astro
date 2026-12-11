@@ -1,0 +1,69 @@
+---
+/**
+ * Only rendered when PUBLIC_GA_ID is set. Google Analytics is loaded
+ * exclusively after the visitor accepts; declining stores the choice
+ * and loads nothing.
+ */
+interface Props { gaId: string }
+const { gaId } = Astro.props;
+---
+<div class="consent" data-consent data-ga={gaId} role="region" aria-label="Cookie consent" hidden>
+  <p>
+    I use Google Analytics to understand which pages are useful. It sets cookies only if you allow it.
+    <a href="/privacy/#analytics">Learn more</a>
+  </p>
+  <div class="consent__actions">
+    <button type="button" class="btn btn--secondary btn--sm" data-consent-choice="deny">Decline</button>
+    <button type="button" class="btn btn--primary btn--sm" data-consent-choice="allow">Allow analytics</button>
+  </div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+  const KEY = 'rr-consent';
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const write = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked */ } };
+  const loadGA = (id: string) => {
+    if ((window as any).__gaLoaded) return;
+    (window as any).__gaLoaded = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    w.gtag('config', id, { anonymize_ip: true });
+  };
+  if (box) {
+    const id = box.dataset.ga!;
+    const choice = read();
+    if (choice === 'allow') loadGA(id);
+    if (!choice) box.hidden = false;
+    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = b.dataset.consentChoice!;
+        write(v);
+        box.hidden = true;
+        if (v === 'allow') loadGA(id);
+      })
+    );
+    const opener = document.querySelector<HTMLButtonElement>('[data-consent-open]');
+    if (opener) {
+      opener.hidden = false;
+      opener.addEventListener('click', () => { box.hidden = false; box.querySelector('button')?.focus(); });
+    }
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem; margin-inline: auto; max-width: 640px;
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+    font-size: var(--fs-sm);
+  }
+  .consent p { flex: 1 1 280px; }
+  .consent__actions { display: flex; gap: 0.5rem; }
+</style>

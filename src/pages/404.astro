@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+const links = [
+  { href: '/portfolio/', label: 'Portfolio', icon: 'briefcase' },
+  { href: '/blog/', label: 'Blog', icon: 'book' },
+  { href: '/services/', label: 'Services', icon: 'layers' },
+  { href: '/contact/', label: 'Contact', icon: 'mail' },
+];
+---
+<BaseLayout title="Page not found" description="The page you were looking for couldn’t be found." noindex>
+  <section class="nf">
+    <div class="container nf__inner">
+      <p class="nf__code" aria-hidden="true">4<span>0</span>4</p>
+      <h1>This page has <em class="hl-grad">moved on.</em></h1>
+      <p class="lead">The link may be old, or the page may have been renamed when the website was rebuilt. Try searching, or jump to one of these:</p>
+      <form class="nf__search" action="/search/" role="search">
+        <label for="nf-q" class="sr-only">Search the website</label>
+        <input id="nf-q" name="q" type="search" class="input" placeholder="Search articles and projects…" />
+        <button class="btn btn--primary btn--sm" type="submit"><Icon name="search" size={16} /> Search</button>
+      </form>
+      <ul role="list" class="nf__links">
+        {links.map((l) => <li><a href={l.href} class="chip chip--outline"><Icon name={l.icon} size={16} /> {l.label}</a></li>)}
+      </ul>
+      <a class="btn btn--secondary" href="/"><Icon name="arrow-left" size={18} /> Back to home</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { background: var(--grad-soft); padding-block: clamp(4rem, 3rem + 5vw, 8rem); text-align: center; }
+  .nf__inner { display: grid; justify-items: center; gap: 1.25rem; max-width: 760px; }
+  .nf__code { font-family: var(--font-display); font-size: clamp(6rem, 4rem + 10vw, 11rem); line-height: 0.9; font-weight: 600; color: var(--violet-800); }
+  .nf__code span { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: italic; }
+  .nf__search { display: flex; gap: 0.5rem; width: min(100%, 480px); }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 0; }
+  .nf__links .chip { padding: 0.55rem 1rem; font-size: var(--fs-sm); }
+  @media (max-width: 480px) { .nf__search { flex-direction: column; } }
+</style>

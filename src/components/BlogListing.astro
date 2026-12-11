@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import PostCard from './PostCard.astro';
+import Icon from './Icon.astro';
+import CTABand from './CTABand.astro';
+import { formatDate, readingTime, blogSrcset } from '../lib/utils';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { sortPosts } from '../lib/utils';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  featured?: CollectionEntry<'blog'>;
+  page: number;
+  totalPages: number;
+  basePath: string;
+  topics: { label: string; href: string; count: number; slug: string }[];
+  activeTopic?: string;
+  total: number;
+  heading?: string;
+  intro?: string;
+}
+const { posts, featured, page, totalPages, basePath, topics, activeTopic = 'all', total, heading, intro } = Astro.props;
+const pageUrl = (n: number) => (n <= 1 ? basePath : `${basePath}page/${n}/`);
+const baseTitle = heading ? `${heading} — Blog` : 'Blog & Insights — Websites, CMS, Digital Strategy and AI';
+const title = page > 1 ? `${baseTitle} (Page ${page})` : baseTitle;
+const description = intro ?? 'Articles by Reema Roy on website development, CMS performance and Core Web Vitals, domains and hosting, Google Analytics, and using AI for career growth.';
+const everyPost = sortPosts(await getCollection('blog'));
+const searchData = everyPost.map((p) => ({
+  u: `/blog/${p.id}/`,
+  t: p.data.title,
+  d: p.data.description,
+  c: p.data.category,
+  m: `${formatDate(p.data.date)} · ${readingTime(p.body)} min read`,
+  i: (blogSrcset(p.data.image) ?? p.data.image ?? '').split(' ')[0],
+  k: `${p.data.title} ${p.data.description} ${p.data.tags.join(' ')} ${p.data.category}`.toLowerCase(),
+}));
+const nums = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+<BaseLayout title={title} description={page > 1 ? `${description} Page ${page} of ${totalPages}.` : description} prevUrl={page > 1 ? pageUrl(page - 1) : undefined} nextUrl={page < totalPages ? pageUrl(page + 1) : undefined}>
+  <PageHero crumbs={page > 1 || heading ? [{ label: 'Blog', href: '/blog/' }, { label: heading ?? `Page ${page}` }] : [{ label: 'Blog' }]}>
+    <h1>{heading ? <>{heading} <em class="hl-grad">articles</em></> : <>Ideas for building <em class="hl-grad">better digital</em> work.</>}</h1>
+    <p class="lead">{intro ?? 'Practical, plain-language articles on websites, CMS platforms, performance, digital strategy and working smarter with AI.'}</p>
+    <div slot="aside" class="blog-find">
+      <form class="blog-search" role="search" action="/search/" method="get" data-blog-form>
+        <label for="blog-q" class="sr-only">Search articles</label>
+        <Icon name="search" size={18} />
+        <input id="blog-q" name="q" class="input" type="search" placeholder="Search articles…" autocomplete="off" data-blog-q />
+      </form>
+      <nav class="topics" aria-label="Article topics">
+        <a class="filter" href="/blog/" aria-current={activeTopic === 'all' ? 'page' : undefined}>All</a>
+        {topics.map((t) => <a class="filter" href={t.href} aria-current={activeTopic === t.slug ? 'page' : undefined}>{t.label}</a>)}
+      </nav>
+    </div>
+  </PageHero>
+
+  {featured && (
+    <section class="section section--tight" data-blog-default>
+      <div class="container">
+        <article class="latest">
+          <div class="latest__media">
+            {featured.data.image && <img src={featured.data.image} srcset={blogSrcset(featured.data.image)} sizes="(max-width: 860px) 92vw, 620px" alt="" width="900" height="506" fetchpriority="high" />}
+          </div>
+          <div class="latest__body">
+            <span class="latest__tag"><Icon name="sparkles" size={14} /> Latest article</span>
+            <h2><a class="card__link" href={`/blog/${featured.id}/`}>{featured.data.title}</a></h2>
+            <p>{featured.data.description}</p>
+            <p class="latest__meta">{featured.data.category} · <time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date)}</time> · {readingTime(featured.body)} min read</p>
+            <span class="latest__btn" aria-hidden="true">Read article <Icon name="arrow" size={16} /></span>
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style={featured ? 'padding-top:0.5rem' : undefined} aria-labelledby="articles-title">
+    <div class="container">
+      <div class="blog-tools">
+        <h2 id="articles-title">All articles</h2>
+        <p class="blog-count" data-blog-count data-default={`${total} article${total === 1 ? '' : 's'} · newest first${totalPages > 1 ? ` · page ${page} of ${totalPages}` : ''}`}>{total} article{total === 1 ? '' : 's'} · newest first{totalPages > 1 ? ` · page ${page} of ${totalPages}` : ''}</p>
+      </div>
+      <div data-blog-default>
+      <ul role="list" class="grid grid-3 blog-list">
+        {posts.map((p) => <li><PostCard post={p} readMore /></li>)}
+      </ul>
+
+      {totalPages > 1 && (
+        <nav class="pager" aria-label="Blog pages">
+          {page > 1 ? <a class="pager__btn" href={pageUrl(page - 1)} rel="prev"><Icon name="arrow-left" size={16} /> Previous</a> : <span class="pager__btn is-off"><Icon name="arrow-left" size={16} /> Previous</span>}
+          <ol role="list" class="pager__nums">
+            {nums.map((n) => <li><a class:list={['pager__num', n === page && 'is-on']} href={pageUrl(n)} aria-current={n === page ? 'page' : undefined} aria-label={`Page ${n}`}>{n}</a></li>)}
+          </ol>
+          {page < totalPages ? <a class="pager__btn" href={pageUrl(page + 1)} rel="next">Next <Icon name="arrow" size={16} /></a> : <span class="pager__btn is-off">Next <Icon name="arrow" size={16} /></span>}
+        </nav>
+      )}
+      </div>
+
+      <div class="bsr" data-blog-results hidden aria-live="polite">
+        <ul role="list" class="bsr__list" data-blog-list-out></ul>
+        <div class="bsr__empty" data-blog-empty hidden>
+          <h3>No articles found</h3>
+          <p>Try a different word, or <button type="button" class="bsr__clear" data-blog-clear>clear the search</button> to see all articles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Got a question I should <em>write about?</em>" text="If there’s a website, CMS or delivery topic you’d like explained in plain language, send it my way." primary={{ label: 'Suggest a topic', href: '/contact/?type=Content%20or%20collaboration' }} secondary={{ label: 'Visit YouTube', href: 'https://www.youtube.com/@reemaroyofficial' }} />
+</BaseLayout>
+
+<script type="application/json" id="blog-search-data" set:html={JSON.stringify(searchData)} />
+<script>
+  type Row = { u: string; t: string; d: string; c: string; m: string; i: string; k: string };
+  const data: Row[] = JSON.parse(document.getElementById('blog-search-data')!.textContent || '[]');
+  const form = document.querySelector<HTMLFormElement>('[data-blog-form]');
+  const input = document.querySelector<HTMLInputElement>('[data-blog-q]');
+  const out = document.querySelector<HTMLElement>('[data-blog-list-out]');
+  const box = document.querySelector<HTMLElement>('[data-blog-results]');
+  const empty = document.querySelector<HTMLElement>('[data-blog-empty]');
+  const count = document.querySelector<HTMLElement>('[data-blog-count]');
+  const title = document.getElementById('articles-title');
+  const defaults = [...document.querySelectorAll<HTMLElement>('[data-blog-default]')];
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const run = () => {
+    const terms = (input?.value ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const searching = terms.length > 0;
+    defaults.forEach((el) => { el.hidden = searching; });
+    if (box) box.hidden = !searching;
+    if (title) title.textContent = searching ? 'Search results' : 'All articles';
+    if (!searching) { if (count) count.textContent = count.dataset.default || ''; return; }
+    const hits = data.filter((r) => terms.every((t) => r.k.includes(t)));
+    if (count) count.textContent = hits.length ? `${hits.length} article${hits.length === 1 ? '' : 's'} found` : 'No articles found';
+    if (empty) empty.hidden = hits.length > 0;
+    if (out) out.innerHTML = hits.map((r) => `
+      <li><a class="bsr__item" href="${esc(r.u)}">
+        ${r.i ? `<img src="${esc(r.i)}" alt="" width="160" height="90" loading="lazy" />` : '<span class="bsr__ph"></span>'}
+        <span class="bsr__body"><span class="bsr__cat">${esc(r.c)}</span><strong>${esc(r.t)}</strong><span class="bsr__desc">${esc(r.d)}</span><span class="bsr__meta">${esc(r.m)}</span></span>
+        <span class="bsr__go" aria-hidden="true">Read more</span>
+      </a></li>`).join('');
+  };
+  form?.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+  input?.addEventListener('input', run);
+  document.querySelector('[data-blog-clear]')?.addEventListener('click', () => { if (input) { input.value = ''; input.focus(); } run(); });
+</script>
+
+<style>
+  .blog-find { display: grid; gap: 0.9rem; }
+  .blog-search { position: relative; width: 100%; }
+  .blog-search :global(svg) { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--violet-600); pointer-events: none; }
+  .blog-search .input { padding-left: 2.75rem; border-radius: var(--radius-pill); background: #fff; }
+  .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .topics .filter { min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
+  .topics .filter[aria-current='page'] { background: var(--grad-button); color: #fff; border-color: transparent; }
+
+  .latest { display: grid; grid-template-columns: 1.1fr 1fr; border-radius: var(--radius-xl); overflow: hidden; background: var(--grad-night); color: #d4cbee; box-shadow: var(--shadow-lg); position: relative; transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+  .latest:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .latest :global(.card__link)::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+  .latest :global(.card__link) { color: inherit; text-decoration: none; }
+  .latest__media { position: relative; min-height: 280px; background: var(--violet-700); overflow: hidden; }
+  .latest__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .latest:hover .latest__media img { transform: scale(1.04); }
+  .latest__body { padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.8rem; align-content: center; justify-items: start; }
+  .latest__tag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .latest h2 { color: #fff; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.25; }
+  .latest p { margin: 0; color: #e0d8f4; }
+  .latest__meta { font-size: var(--fs-sm); color: #b9aee0 !important; }
+  .latest__btn { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; padding: 0.7rem 1.4rem; border-radius: var(--radius-pill); background: #fff; color: var(--violet-800); font-weight: 700; transition: transform var(--dur) var(--ease); }
+  .latest:hover .latest__btn { transform: translateX(5px); }
+
+  .blog-tools { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.25rem; }
+  .blog-tools h2 { font-size: var(--fs-h3); }
+  .blog-count { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
+  .blog-list > li { display: flex; }
+  .blog-list > li > :global(*) { flex: 1; }
+  @media (max-width: 860px) { .latest { grid-template-columns: 1fr; } .latest__media { min-height: 0; aspect-ratio: 16 / 9; } }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.25rem; }
+  .pager__nums { display: flex; gap: 0.4rem; padding: 0; margin: 0; list-style: none; }
+  .pager__num { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--violet-200); background: #fff; color: var(--violet-800); font-weight: 700; text-decoration: none; transition: background-color var(--dur), color var(--dur); }
+  .pager__num:hover { background: var(--violet-100); }
+  .pager__num.is-on { background: var(--grad-button); color: #fff; border-color: transparent; }
+  .pager__btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1.2rem; border-radius: var(--radius-pill); border: 1.5px solid var(--violet-200); background: #fff; color: var(--violet-800); font-weight: 700; text-decoration: none; transition: background-color var(--dur), color var(--dur); }
+  a.pager__btn:hover { background: var(--grad-button); color: #fff; border-color: transparent; }
+  .pager__btn.is-off { opacity: 0.4; }
+  .bsr__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+  .bsr__list :global(.bsr__item) { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 1rem; align-items: center; height: 100%; padding: 0.8rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--navy); transition: transform var(--dur) var(--ease), border-color var(--dur), box-shadow var(--dur); }
+  .bsr__list :global(.bsr__item:hover) { transform: translateY(-3px); border-color: var(--violet-300); box-shadow: var(--shadow-md); }
+  .bsr__list :global(.bsr__item img), .bsr__list :global(.bsr__ph) { width: 150px; height: 96px; object-fit: cover; border-radius: var(--radius-md); background: var(--violet-100); }
+  .bsr__list :global(.bsr__body) { display: grid; gap: 0.2rem; min-width: 0; }
+  .bsr__list :global(.bsr__cat) { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--magenta-600); }
+  .bsr__list :global(.bsr__body strong) { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; }
+  .bsr__list :global(.bsr__desc) { font-size: 0.88rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bsr__list :global(.bsr__meta) { font-size: var(--fs-xs); color: var(--text-muted); }
+  .bsr__list :global(.bsr__go) { padding: 0.45rem 1rem; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+  .bsr__empty { padding: 2.25rem 2rem; border: 2px dashed var(--violet-200); border-radius: var(--radius-lg); background: #fff; text-align: left; }
+  .bsr__empty h3 { font-size: var(--fs-h4); }
+  .bsr__empty p { color: var(--text-muted); margin: 0.4rem 0 0; }
+  .bsr__clear { background: none; border: 0; padding: 0; color: var(--violet-700); font-weight: 650; text-decoration: underline; cursor: pointer; }
+  [hidden] { display: none !important; }
+  @media (max-width: 960px) { .bsr__list { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .bsr__list :global(.bsr__item) { grid-template-columns: 96px minmax(0, 1fr); } .bsr__list :global(.bsr__item img), .bsr__list :global(.bsr__ph) { width: 96px; height: 72px; } .bsr__list :global(.bsr__go) { display: none; } .bsr__list :global(.bsr__desc) { display: none; } }
+</style>

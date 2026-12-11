@@ -1,0 +1,238 @@
+# Pages CMS configuration — https://pagescms.org
+# Sign in at https://app.pagescms.org with GitHub, open this repository,
+# and edit content in a friendly interface. Every save is a Git commit,
+# which triggers the GitHub Actions deploy automatically.
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    extensions: [webp, jpg, jpeg, png, svg]
+  - name: blog-images
+    label: Blog images
+    input: public/assets/blog/img
+    output: /assets/blog/img
+    extensions: [webp, jpg, jpeg, png]
+
+content:
+  - name: blog
+    label: Blog articles
+    type: collection
+    path: src/content/blog
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "URL slug (lowercase-with-dashes)", type: string, required: true, hidden: false }
+      - { name: description, label: "Meta description (120–160 characters)", type: text, required: true }
+      - { name: seoTitle, label: "SEO title (optional)", type: string }
+      - { name: date, label: Publish date, type: date, required: true, options: { time: true } }
+      - { name: updated, label: Last updated, type: date }
+      - { name: author, label: Author, type: string, default: Reema Roy }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Technology, "AI & Automation", Project Management, Digital Strategy, Website Development, Product Building, "Career & Learning"]
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: image, label: Cover image, type: image, options: { media: blog-images } }
+      - { name: imageAlt, label: Cover image description (alt text), type: string }
+      - { name: featured, label: Feature on blog page, type: boolean, default: false }
+      - { name: draft, label: Draft (hidden from site), type: boolean, default: false }
+      - { name: body, label: Article, type: rich-text }
+
+  - name: projects
+    label: Portfolio case studies
+    type: collection
+    path: src/content/projects
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, category, year, featured]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "URL slug", type: string, required: true }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: client, label: Client, type: string, required: true }
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options: { values: [Websites, Digital Platforms, "CMS & Migration", E-commerce, Technical Consulting, "AI & Automation"] }
+      - name: engagement
+        label: Engagement type
+        type: select
+        required: true
+        options: { values: [independent, employment] }
+      - { name: year, label: Year, type: string, required: true }
+      - { name: url, label: Live website URL (optional), type: string }
+      - { name: role, label: My role, type: string, required: true }
+      - { name: scope, label: Scope of involvement, type: string, list: true }
+      - { name: technologies, label: Technologies & platforms, type: string, list: true }
+      - { name: challenges, label: Challenges, type: string, list: true }
+      - { name: approach, label: Approach steps, type: text, list: true }
+      - { name: outcomes, label: "Outcomes (verified only)", type: string, list: true }
+      - { name: cover, label: Cover image, type: image, required: true }
+      - { name: coverAlt, label: Cover image description, type: string, required: true }
+      - name: coverFit
+        label: Cover fit
+        type: select
+        options: { values: [cover, contain] }
+      - name: gallery
+        label: Gallery
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Image, type: image }
+          - { name: alt, label: Description, type: string }
+      - name: accent
+        label: Accent colour
+        type: select
+        options: { values: [violet, magenta, plum, indigo] }
+      - { name: featured, label: Show on homepage, type: boolean }
+      - { name: order, label: Sort order (1 = first), type: number }
+      - { name: body, label: Overview & context, type: rich-text }
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: src/content/testimonials.json
+    list: true
+    fields:
+      - { name: id, label: "ID (unique, lowercase-with-dashes)", type: string, required: true }
+      - { name: quote, label: "Quote (exactly as written)", type: text, required: true }
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: Role / organisation, type: string, required: true }
+      - name: source
+        label: Source
+        type: select
+        options: { values: [LinkedIn recommendation, Client testimonial] }
+      - { name: link, label: Profile link, type: string }
+      - { name: note, label: Note, type: string }
+      - { name: featured, label: Show on homepage, type: boolean }
+
+  - name: resources
+    label: Deals — My toolkit page
+    type: file
+    path: src/content/resources.json
+    list: true
+    fields:
+      - { name: id, label: ID, type: string, required: true }
+      - { name: name, label: Name, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - name: category
+        label: Category
+        type: select
+        options: { values: [Project Delivery, "Websites & CMS", "Cloud & Infrastructure", Learning, AI Tools, Templates] }
+      - { name: context, label: Why I recommend it, type: text }
+      - { name: url, label: Link, type: string, required: true }
+      - name: icon
+        label: Icon
+        type: select
+        options: { values: [spark, kanban, book, grid, flow, layout, cart, chart, gauge, shield, cloud, code, server, award, layers, compass, target] }
+      - { name: affiliateUrl, label: "Your affiliate link (optional — used instead of the plain link)", type: string }
+      - { name: offer, label: "Verified offer (optional)", type: string }
+
+  - name: deals
+    label: Deals — Curated finds page
+    type: file
+    path: src/content/deals.json
+    list: true
+    fields:
+      - { name: title, label: Product name, type: string, required: true }
+      - { name: price, label: Price (₹) when added, type: number }
+      - { name: platform, label: Store, type: string }
+      - { name: link, label: Product link, type: string, required: true }
+      - { name: image, label: Image URL, type: string, required: true }
+      - { name: category, label: "Category (e.g. desk-setup, beauty-skincare)", type: string }
+      - { name: description, label: Description, type: text }
+      - { name: createdAt, label: Date added, type: date }
+
+  - name: site
+    label: Site settings & homepage stats
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: email, label: Contact email, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: locationNote, label: Location note, type: string }
+      - { name: responseTime, label: Response time message, type: string }
+      - name: stats
+        label: Homepage statistics
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Value, type: string }
+          - { name: label, label: Label, type: string }
+      - name: social
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Network, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: icon, label: Icon, type: select, options: { values: [linkedin, youtube, instagram, x, whatsapp] } }
+          - { name: handle, label: Handle, type: string }
+
+  - name: resume
+    label: Resume
+    type: file
+    path: src/data/resume.json
+    fields:
+      - { name: headline, label: Headline, type: string }
+      - { name: focus, label: Focus areas, type: string, list: true }
+      - { name: summary, label: Professional summary, type: text }
+      - { name: achievements, label: Key achievements, type: string, list: true }
+      - { name: competencies, label: Core competencies, type: string, list: true }
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: company, label: Company, type: string }
+          - { name: start, label: Start, type: string }
+          - { name: end, label: End, type: string }
+          - { name: location, label: Location, type: string }
+          - { name: points, label: Highlights, type: text, list: true }
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - { name: degree, label: Degree, type: string }
+          - { name: school, label: Institution, type: string }
+          - { name: years, label: Years, type: string }
+      - name: certifications
+        label: Certifications
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: issuer, label: Issuer, type: string }
+          - { name: year, label: Year, type: string }
+          - { name: url, label: Credential URL, type: string }
+      - { name: tools, label: Tools, type: string, list: true }
+
+  - name: services
+    label: Services
+    type: file
+    path: src/data/services.json
+    list: true
+    fields:
+      - { name: id, label: ID (anchor), type: string }
+      - { name: name, label: Name, type: string }
+      - { name: icon, label: Icon, type: select, options: { values: [compass, layout, target, spark, layers, rocket] } }
+      - { name: accent, label: Accent, type: select, options: { values: [violet, magenta, plum, indigo] } }
+      - { name: short, label: Short description, type: text }
+      - { name: problem, label: Problem it solves, type: text }
+      - { name: deliverables, label: Deliverables, type: string, list: true }
+      - { name: idealFor, label: Ideal for, type: string, list: true }
+      - { name: projects, label: Related project slugs, type: string, list: true }
+      - { name: enquiry, label: Enquiry type label, type: string }

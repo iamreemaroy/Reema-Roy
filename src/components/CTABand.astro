@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const {
+  title = 'Have a project in mind?',
+  text = 'Whether you’re planning a new website, a migration, or a delivery problem that needs untangling — tell me where you are and we’ll work out the clearest next step.',
+  primary = { label: 'Start a conversation', href: '/contact/?type=project' },
+  secondary = { label: 'How I work', href: '/work-with-me/' },
+} = Astro.props;
+---
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__deco" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="cta-band__text">
+        <p class="eyebrow">Let’s collaborate</p>
+        <h2 set:html={title} />
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href={primary.href}>{primary.label} <Icon name="arrow" size={18} class="arrow" /></a>
+        <a class="btn btn--outline-light" href={secondary.href}>{secondary.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: 1.5fr auto; align-items: center; gap: 2rem;
+    padding: clamp(2rem, 1.5rem + 3vw, 3.75rem); border-radius: var(--radius-xl); background: var(--grad-brand); color: #f6efff;
+    box-shadow: var(--shadow-lg);
+  }
+  .cta-band h2 { color: #fff; margin-top: 0.6rem; }
+  .cta-band h2 :global(em) { color: var(--pink-300); }
+  .cta-band p:not(.eyebrow) { margin-top: 0.9rem; max-width: 58ch; color: #f1e6ff; }
+  .cta-band .eyebrow { color: var(--pink-300); }
+  .cta-band .eyebrow::before { background: var(--pink-300); }
+  .cta-band__text, .cta-band .btn-row { position: relative; z-index: 1; }
+  .cta-band__deco { position: absolute; inset: 0; pointer-events: none; }
+  .cta-band__deco span { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+  .cta-band__deco span:nth-child(1) { width: 360px; height: 360px; right: -90px; top: -140px; }
+  .cta-band__deco span:nth-child(2) { width: 240px; height: 240px; right: -30px; top: -80px; }
+  .cta-band__deco span:nth-child(3) { width: 200px; height: 200px; left: 38%; bottom: -150px; background: rgba(240, 42, 145, 0.35); filter: blur(30px); border: 0; }
+  @media (max-width: 860px) { .cta-band { grid-template-columns: 1fr; } }
+</style>

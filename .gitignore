@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+# Local recovery archive (backups of the old site) — kept locally, not deployed
+_recovered/
+docs/lighthouse/*.json

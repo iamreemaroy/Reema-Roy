@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import TestimonialCard from '../../components/TestimonialCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import Icon from '../../components/Icon.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => (+b.data.year.slice(0, 4) - +a.data.year.slice(0, 4)) || a.data.order - b.data.order);
+const allCategories = ['Websites', 'Digital Platforms', 'CMS & Migration', 'E-commerce', 'Technical Consulting', 'AI & Automation'];
+const counts = Object.fromEntries(allCategories.map((c) => [c, projects.filter((p) => p.data.category === c).length]));
+const categories = allCategories.filter((c) => counts[c] > 0);
+const testimonials = (await getCollection('testimonials')).filter((t) => t.data.source === 'Client testimonial').slice(0, 2);
+---
+<BaseLayout
+  title="Portfolio — Website, CMS Migration & Digital Platform Case Studies"
+  description="Case studies from Reema Roy: news website migration to WordPress, real estate and e-commerce websites, and enterprise CMS delivery for 70+ publishers."
+>
+  <PageHero crumbs={[{ label: 'Portfolio' }]}>
+    <h1>Real projects, <em class="hl-grad">real delivery.</em></h1>
+    <p class="lead">A selection of independent client work and employment experience — each case study explains the context, my role, the approach and what changed.</p>
+  </PageHero>
+
+  <section class="section work-grid" aria-labelledby="all-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="all-title">All <em class="hl">projects</em></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by category" data-filters>
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All ({projects.length})</button>
+          {categories.map((c) => <button type="button" class="filter" aria-pressed="false" data-filter={c}>{c} ({counts[c]})</button>)}
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-filter-status></p>
+      <ul role="list" class="grid grid-3" data-filter-list>
+        {projects.map((p) => <li data-category={p.data.category}><ProjectCard project={p} /></li>)}
+      </ul>
+      <aside class="offline">
+        <span class="offline__ic"><Icon name="info" size={20} /></span>
+        <div>
+          <strong>Where are the other projects?</strong>
+          <p>More case studies are being documented, including technical consulting and automation work. Some earlier projects are no longer publicly accessible because of client-side business decisions.</p>
+        </div>
+        <a class="btn btn--primary btn--sm" href="/contact/?type=project">Tell me about your project <Icon name="arrow" size={16} class="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Client words</p>
+        <h2>From the people I’ve <em class="hl">worked with</em></h2>
+      </div>
+      <div class="grid grid-2">{testimonials.map((t) => <TestimonialCard t={t} />)}</div>
+    </div>
+  </section>
+
+  <CTABand title="Planning a <em>similar</em> project?" text="Let’s discuss how to build a scalable, performance-driven solution for your business." />
+</BaseLayout>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-filter-list] > li');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const apply = (cat: string) => {
+    let n = 0;
+    items.forEach((li) => { const show = cat === 'all' || li.dataset.category === cat; li.hidden = !show; if (show) n++; });
+    wrap?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+    if (status) status.textContent = `${n} project${n === 1 ? '' : 's'} shown`;
+  };
+  wrap?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+    if (b) apply(b.dataset.filter!);
+  });
+</script>
+
+<style>
+  .work-grid { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); }
+  .work-grid .section-head--split { align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+  @media (max-width: 760px) { .work-grid .section-head--split { flex-direction: column; flex-wrap: nowrap; align-items: stretch; } }
+  .work-grid .section-head--split > .filters { max-width: none; }
+  [data-filter-list] > li[hidden] { display: none; }
+  [data-filter-list] > li { display: flex; }
+  [data-filter-list] > li > :global(*) { flex: 1; }
+  .offline { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; margin-top: 2rem; padding: 1.2rem 1.5rem; border-radius: var(--radius-xl); background: var(--grad-night); color: #d4cbee; }
+  .offline > div { flex: 1 1 320px; }
+  .offline strong { color: #fff; font-family: var(--font-display); font-size: 1.15rem; }
+  .offline p { margin: 0.2rem 0 0; font-size: 0.93rem; color: #cfc5ea; }
+  .offline__ic { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--grad-button); color: #fff; }
+  .notice :global(.inline-icon) { display: inline; vertical-align: -3px; margin-right: 0.3rem; }
+</style>

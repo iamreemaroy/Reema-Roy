@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate } from '../../lib/utils';
+
+const deals = (await getCollection('deals')).sort((a, b) => (b.data.createdAt?.valueOf() ?? 0) - (a.data.createdAt?.valueOf() ?? 0));
+const label = (c: string) => ({ 'beauty-skincare': 'Beauty & Skincare', 'desk-setup': 'Desk Setup', lifestyle: 'Lifestyle', 'daily-essentials': 'Daily Essentials', electronics: 'Electronics', fashion: 'Fashion', 'home-kitchen': 'Home & Kitchen' } as Record<string, string>)[c] ?? c;
+const dealCats = [...new Set(deals.map((d) => d.data.category))];
+const isAffiliate = (url: string) => /[?&]tag=/.test(url);
+const short = (s = '') => s.split('\n').map((l) => l.trim()).filter(Boolean)[0]?.slice(0, 140) ?? '';
+---
+<BaseLayout
+  title="Curated Finds — Desk Setup, Skincare and Everyday Picks"
+  description="A curated shelf of desk setup, skincare and everyday products Reema Roy has shortlisted, with prices as shown when each item was added. Amazon affiliate links."
+>
+  <PageHero crumbs={[{ label: 'Deals & Resources', href: '/deals/' }, { label: 'Curated finds' }]}>
+    <h1>Curated <em class="hl-grad">finds</em></h1>
+    <p class="lead">Desk setup, skincare and lifestyle products I have shortlisted. Prices are shown as they were when each item was added — always check the store for today’s price.</p>
+  </PageHero>
+
+  <section class="section section--blush finds" aria-labelledby="finds-title">
+    <div class="container">
+      <h2 id="finds-title" class="sr-only">All curated finds</h2>
+      <p class="notice notice--pink disclosure"><Icon name="info" size={16} /> <span><strong>Affiliate disclosure:</strong> links marked “Affiliate link” are Amazon affiliate links — if you buy through them I may earn a small commission at no extra cost to you.</span></p>
+      <div class="filters" role="group" aria-label="Filter finds by category" data-deal-filters>
+        <button type="button" class="filter" aria-pressed="true" data-filter="all">All ({deals.length})</button>
+        {dealCats.map((c) => <button type="button" class="filter" aria-pressed="false" data-filter={c}>{label(c)} ({deals.filter((d) => d.data.category === c).length})</button>)}
+      </div>
+      <p class="sr-only" aria-live="polite" data-deal-status></p>
+      <ul role="list" class="deals" data-deal-list>
+        {deals.map((d) => (
+          <li class="card card--hover card--link deal" data-category={d.data.category}>
+            <div class="deal__img"><img src={d.data.image} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300" /></div>
+            <div class="deal__body">
+              <p class="deal__meta"><span>{label(d.data.category)}</span><span>{d.data.platform}</span></p>
+              <h3><a class="card__link" href={d.data.link} target="_blank" rel={isAffiliate(d.data.link) ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}>{d.data.title}<span class="sr-only"> (opens {d.data.platform} in a new tab)</span></a></h3>
+              {short(d.data.description) && <p class="deal__desc">{short(d.data.description)}</p>}
+              <div class="deal__foot">
+                {d.data.price && <p class="deal__price">₹{d.data.price.toLocaleString('en-IN')}<small>{d.data.createdAt ? `as of ${formatDate(d.data.createdAt)}` : 'price when added'}</small></p>}
+                {isAffiliate(d.data.link) && <span class="deal__aff">Affiliate link</span>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="more-link">Looking for software and learning? <a class="link-arrow" href="/deals/toolkit/">See my toolkit <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-deal-filters]');
+  const items = document.querySelectorAll<HTMLElement>('[data-deal-list] > li');
+  const status = document.querySelector<HTMLElement>('[data-deal-status]');
+  const apply = (cat: string) => {
+    let n = 0;
+    items.forEach((li) => { const s = cat === 'all' || li.dataset.category === cat; li.hidden = !s; if (s) n++; });
+    wrap?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+    if (status) status.textContent = `${n} item${n === 1 ? '' : 's'} shown`;
+  };
+  wrap?.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]'); if (b) apply(b.dataset.filter!); });
+  // Support the old ?category= links from the previous site
+  const c = new URLSearchParams(location.search).get('category');
+  if (c && wrap?.querySelector(`[data-filter="${CSS.escape(c)}"]`)) apply(c);
+</script>
+
+<style>
+  .disclosure { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 1.25rem; }
+  .disclosure :global(svg) { flex: none; margin-top: 3px; }
+  .deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; padding: 0; margin-top: 2rem; }
+  .deals > li[hidden] { display: none; }
+  .deal { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .deal__img { aspect-ratio: 1; background: #fff; display: grid; place-items: center; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+  .deal__img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s var(--ease); }
+  .deal:hover .deal__img img { transform: scale(1.05); }
+  .deal__body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .deal__meta { display: flex; justify-content: space-between; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--magenta-600) !important; }
+  .deal__meta span:last-child { color: var(--text-muted); }
+  .deal h3 { font-family: var(--font-body); font-size: 0.98rem; font-weight: 650; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .deal__desc { font-size: var(--fs-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .deal__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.5rem; padding-top: 0.5rem; }
+  .deal__price { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--violet-800) !important; display: grid; line-height: 1.1; }
+  .deal__price small { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+  .deal__aff { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: var(--radius-pill); background: var(--violet-100); color: var(--violet-800); white-space: nowrap; }
+  .finds { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); }
+  .more-link { margin-top: 2rem; color: var(--text-muted); }
+</style>

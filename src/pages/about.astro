@@ -1,0 +1,336 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTABand from '../components/CTABand.astro';
+import site from '../data/site.json';
+import resume from '../data/resume.json';
+import { srcset } from '../lib/utils';
+
+const expertise = [
+  { icon: 'target', title: 'Technical project management', text: 'Agile delivery, release governance, RAID, risk and dependency management.' },
+  { icon: 'layers', title: 'ServiceNow & enterprise platforms', text: 'ODM, CMDB & Discovery, HAM, SAM and integration delivery at enterprise scale.' },
+  { icon: 'migrate', title: 'CMS implementation & migration', text: 'Enterprise CMS onboarding and safe moves between platforms.' },
+  { icon: 'layout', title: 'Website planning & development', text: 'Static and CMS-based websites with clean structure and fast performance.' },
+  { icon: 'compass', title: 'Digital strategy', text: 'Audits, roadmaps, platform selection and domain & hosting guidance.' },
+  { icon: 'flow', title: 'Release governance', text: 'SIT/UAT, scope and code locks, go/no-go checkpoints and production readiness.' },
+  { icon: 'kanban', title: 'Agile & Scrum delivery', text: 'Sprint planning, retrospectives, release tracking and delivery visibility in Jira.' },
+  { icon: 'users', title: 'Stakeholder management', text: 'Keeping engineering, QA, product and clients aligned on one plan.' },
+  { icon: 'spark', title: 'AI & automation', text: 'Workflow automation and practical AI for everyday productivity.' },
+];
+const timeline = [...resume.experience].reverse();
+const principles = [
+  { title: 'Clear communication over assumptions', text: 'Everyone should know what’s happening, what’s next and what’s blocking progress — without having to ask.' },
+  { title: 'Structured execution over chaos', text: 'Good delivery is mostly good structure: agreed scope, visible plans and honest status.' },
+  { title: 'Sustainable solutions over quick fixes', text: 'I’d rather recommend the simpler platform you can maintain than the impressive one you can’t.' },
+];
+---
+<BaseLayout
+  title="About Reema Roy | Technical Project Manager & Website Consultant"
+  description="The story behind Reema Roy — 8+ years turning complex technology into delivered results, from enterprise CMS programmes for 70+ publishers to ServiceNow platform delivery at MSD."
+  type="profile"
+>
+  <PageHero crumbs={[{ label: 'About' }]}>
+    <h1>Bridging <em class="hl-grad">business goals</em> and technical execution.</h1>
+    <div slot="aside" class="hero-portrait">
+      <img src={`${site.portrait}-800.webp`} srcset={srcset(site.portrait, [480, 800])} sizes="(max-width: 900px) 60vw, 300px" alt={site.portraitAlt} width="800" height="800" fetchpriority="high" />
+      <p class="hero-portrait__badge"><strong>8+ years</strong><span>of professional experience</span></p>
+    </div>
+    <p class="lead">I’m Reema Roy, a technical project manager based in Hyderabad. For more than eight years I’ve worked where business ambition meets technical reality — making sure good ideas become platforms that launch, work and last.</p>
+  </PageHero>
+
+  <!-- Story -->
+  <section class="section story">
+    <div class="container story__grid">
+      <aside class="glance" aria-label="At a glance">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Current role</dt><dd>{resume.experience[0].role}, {resume.experience[0].company}</dd></div>
+          <div><dt>Experience</dt><dd>8+ years · 6+ in technology &amp; delivery</dd></div>
+          <div><dt>Focus</dt><dd>ServiceNow &amp; enterprise platforms, SaaS and CMS delivery</dd></div>
+          <div><dt>Based in</dt><dd>{site.location} · working globally</dd></div>
+        </dl>
+        <ul role="list" class="glance__stats">
+          <li><strong>150+</strong><span>digital initiatives</span></li>
+          <li><strong>70+</strong><span>CMS implementations</span></li>
+          <li><strong>30+</strong><span>person teams led</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--sm" href="/resume/">View resume</a>
+          <a class="btn btn--secondary btn--sm" href="/contact/">Get in touch</a>
+        </div>
+      </aside>
+      <div class="story__text">
+        <p class="eyebrow">My story</p>
+        <h2>From the support desk to <em class="hl">enterprise delivery</em></h2>
+        <div class="prose">
+          <p>My career began in 2018 with the unglamorous foundations of delivery: <mark class="key">research, data and documentation</mark> at <mark class="key">SunTec India</mark>, then client support and seller training on the IndiaMART platform at <mark class="key">Emotion Digital</mark>. It taught me early that <mark class="key">projects succeed or fail on detail</mark> — and on how clearly people understand what’s being asked of them.</p>
+          <p>In 2020 I joined <mark class="key">Hocalwire</mark>, an enterprise CMS company serving digital publishers, and grew through <mark class="key">three roles in five years</mark> — from technical support to account management to leading SaaS delivery. I ran <mark class="key">Google News Initiative programmes</mark> that brought <mark class="key">70+ news publishers</mark> onto the platform, partnered with organisations such as Deccan Chronicle, LiveLaw and BoomLive, and led <mark class="key">teams of more than 30 people</mark>. At <mark class="key">BlinkCMS</mark> I moved closer to the business, leading sales and solution delivery for headless CMS and contributing to <mark class="key">3x growth in enterprise outreach</mark>.</p>
+          <p>At <mark class="key">Enfec</mark> I led delivery of SaaS learning platforms, including turning around an initiative that was <mark class="key">1.5 years behind schedule within 45 days</mark>. Today, as <mark class="key">Specialist, Technical Project Manager at MSD</mark>, I drive delivery governance across a <mark class="key">ServiceNow Operational Data Management</mark> portfolio — CMDB &amp; Discovery, asset management, integrations and AI-enabled initiatives.</p>
+          <p>Alongside that work, I help <mark class="key">founders and small businesses</mark> make better digital decisions, and <mark class="key">I write about what I learn</mark> so others can skip the hard lessons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning -->
+  <section class="section section--night positioning">
+    <div class="container positioning__grid">
+      <div class="positioning__intro">
+        <p class="eyebrow">What I do now</p>
+        <h2>Three things, <em class="hl-light">one approach</em></h2>
+        <div class="orbit" role="group" aria-label="Highlight one of the three things">
+          <span class="orbit__ring orbit__ring--1" aria-hidden="true"></span><span class="orbit__ring orbit__ring--2" aria-hidden="true"></span>
+          <span class="orbit__core"><img src={`${site.portrait}-480.webp`} alt="" width="120" height="120" loading="lazy" /></span>
+          <div class="orbit__spin">
+            <button type="button" class="orbit__node orbit__node--1" data-pick="0" aria-pressed="false"><Icon name="target" size={22} /><b>Deliver</b></button>
+            <button type="button" class="orbit__node orbit__node--2" data-pick="1" aria-pressed="false"><Icon name="compass" size={22} /><b>Advise</b></button>
+            <button type="button" class="orbit__node orbit__node--3" data-pick="2" aria-pressed="false"><Icon name="book" size={22} /><b>Share</b></button>
+          </div>
+        </div>
+      </div>
+      <ul role="list" class="positioning__list" data-picks>
+        <li><span class="pos__ic"><Icon name="target" size={24} /></span><span class="pos__n">01</span><div><h3>Lead technical delivery</h3><p>Delivery governance for enterprise platforms — from scope and planning through testing, release readiness and handover.</p></div></li>
+        <li><span class="pos__ic"><Icon name="compass" size={24} /></span><span class="pos__n">02</span><div><h3>Consult on websites &amp; platforms</h3><p>Independent help for founders and small businesses with websites, CMS choices and migrations.</p></div></li>
+        <li><span class="pos__ic"><Icon name="book" size={24} /></span><span class="pos__n">03</span><div><h3>Share what I learn</h3><p>Articles and videos on websites, performance, AI tools and building a career in tech.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Areas of expertise</p>
+        <h2>Where I add the <em class="hl">most value</em></h2>
+      </div>
+      <ul role="list" class="grid grid-3">
+        {expertise.map((e, i) => (
+          <li class="card card--hover expertise reveal" data-accent={['violet', 'magenta', 'plum', 'indigo'][i % 4]}>
+            <span class="icon-badge"><Icon name={e.icon} size={24} /></span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section section--lavender">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Career journey</p>
+        <h2>The path so <em class="hl">far</em></h2>
+      </div>
+      <ol class="journey" role="list">
+        {timeline.map((j, i) => (
+          <li class:list={['journey__item reveal', i % 2 ? 'is-right' : 'is-left', i === timeline.length - 1 && 'is-current']}>
+            <div class="journey__card">
+              {i === timeline.length - 1 && <span class="journey__now"><i></i> Current role</span>}
+              <span class="journey__date">{j.start} – {j.end}</span>
+              <h3>{j.role}</h3>
+              <p class="journey__org">{j.company} · {j.location}</p>
+              <p>{j.points[0]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p style="text-align:center;margin-top:2.5rem"><a class="btn btn--primary" href="/resume/">See the full resume <Icon name="arrow" size={18} class="arrow" /></a></p>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section">
+    <div class="container philosophy">
+      <div class="reveal">
+        <p class="eyebrow">How I work</p>
+        <h2>A simple <em class="hl">philosophy</em></h2>
+        <p class="lead" style="margin-top:1rem">What drives me is the moment a plan actually lands: a release that goes live without drama, a team that knows exactly what’s next, a client who finally feels in control of their own technology.</p>
+      </div>
+      <ol role="list" class="principles">
+        {principles.map((p, i) => (
+          <li class="card reveal"><span class="principles__n">{i + 1}</span><div><h3>{p.title}</h3><p>{p.text}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Achievements + tools -->
+  <section class="section section--blush">
+    <div class="container">
+      <div class="section-head">
+        <h2>Career <em class="hl">achievements</em></h2>
+      </div>
+      <ul role="list" class="wins">
+        {resume.achievements.map((a, i) => (
+          <li class="win reveal">
+            <span class="icon-badge icon-badge--grad"><Icon name={['layers', 'rocket', 'clock', 'users'][i]} size={24} /></span>
+            <strong data-count>{['150+', '70+', '45 days', '30+'][i]}</strong>
+            <p>{a}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="toolbox reveal">
+        <div class="toolbox__main">
+          <h2>Tools &amp; <em class="hl">platforms</em></h2>
+          <ul role="list" class="toolbox__chips">
+            {[...resume.tools, 'WordPress', 'Shopify', 'GitHub Pages', 'Google Analytics'].map((t, i) => <li style={`--i:${i}`}>{t}</li>)}
+          </ul>
+        </div>
+        <div class="toolbox__certs">
+          <h3><Icon name="graduation" size={22} /> Professional development</h3>
+          <ul role="list">
+            {resume.certifications.map((c) => <li><Icon name="award" size={18} /><span>{c.name}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Want to work <em>together?</em>" text="If you need help with a website, a migration or a delivery problem, I’d be glad to hear about it." />
+</BaseLayout>
+
+<script>
+  // "Three things": clicking an orbit icon (or a card) highlights the matching pair
+  const list = document.querySelector<HTMLElement>('[data-picks]');
+  const nodes = document.querySelectorAll<HTMLButtonElement>('[data-pick]');
+  if (list) {
+    const cards = list.querySelectorAll<HTMLElement>(':scope > li');
+    const pick = (i: number) => {
+      list.classList.add('has-active');
+      cards.forEach((c, n) => c.classList.toggle('is-active', n === i));
+      nodes.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.pick! === i)));
+    };
+    nodes.forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.pick!;
+      pick(i);
+      if (innerWidth <= 900) cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    cards.forEach((c, i) => c.addEventListener('click', () => pick(i)));
+  }
+</script>
+
+<style>
+  .story { padding-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .story__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
+  .hero-portrait { position: relative; width: min(100%, 300px, calc((100svh - 240px) * 0.91)); min-width: 180px; margin-left: auto; }
+  .hero-portrait img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 22%; border-radius: 999px 999px var(--radius-xl) var(--radius-xl); border: 6px solid #fff; box-shadow: var(--shadow-lg); }
+  .hero-portrait__badge { position: absolute; left: -1.5rem; bottom: 1.25rem; display: grid; padding: 0.7rem 1rem; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-md); line-height: 1.3; }
+  .hero-portrait__badge strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--violet-800); }
+  .hero-portrait__badge span { font-size: var(--fs-xs); color: var(--text-muted); }
+  .glance { position: sticky; top: 100px; padding: 1.5rem; border-radius: var(--radius-xl); background: var(--grad-soft); border: 1px solid var(--line); display: grid; gap: 1.1rem; }
+  .glance h2 { font-size: 1.3rem; }
+  .glance dl { display: grid; gap: 0.75rem; }
+  .glance dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--magenta-600); }
+  .glance dd { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+  .glance__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0; }
+  .glance__stats li { display: grid; text-align: center; padding: 0.7rem 0.4rem; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--line); line-height: 1.25; }
+  .glance__stats strong { font-family: var(--font-display); font-size: 1.45rem; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .glance__stats span { font-size: 0.72rem; color: var(--text-muted); }
+  .story__text h2 { margin: 0.5rem 0 1.1rem; }
+
+  .positioning__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3rem; align-items: start; }
+  .positioning h2 { margin-top: 0.7rem; }
+  .hl-light { color: var(--pink-300); font-style: italic; font-weight: 500; }
+  .positioning__list { display: grid; gap: 1rem; padding: 0; }
+  .positioning__list li { display: flex; gap: 1.25rem; padding: 1.4rem; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .positioning__list span { font-family: var(--font-display); font-size: 1.6rem; color: var(--pink-300); line-height: 1; }
+  .positioning__list h3 { font-size: 1.2rem; }
+  .positioning__list p { color: #d4cbee; margin-top: 0.3rem; }
+
+  .story__text :global(mark.key) { background: linear-gradient(transparent 58%, rgba(240, 42, 145, 0.22) 58%); color: var(--navy); font-weight: 650; padding: 0 0.12em; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .positioning__intro { display: grid; gap: 0; }
+  .orbit { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin-top: 1.5rem; }
+  .orbit__ring { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(255, 179, 218, 0.35); }
+  .orbit__ring--1 { inset: 0; }
+  .orbit__ring--2 { inset: 18%; border-color: rgba(255, 255, 255, 0.2); }
+  .orbit__core { position: absolute; inset: 34%; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 0 0 10px rgba(240, 42, 145, 0.25), 0 0 50px rgba(240, 42, 145, 0.5); animation: breathe 4s ease-in-out infinite; }
+  .orbit__core img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .orbit__spin { position: absolute; inset: 0; animation: spin 26s linear infinite; }
+  .orbit__node { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; display: grid; place-items: center; align-content: center; gap: 2px; border-radius: 50%; background: var(--grad-button); color: #fff; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4); animation: spin 26s linear infinite reverse; }
+  .orbit__node b { font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .orbit__node--1 { left: 50%; top: 0; } .orbit__node--2 { left: 93.3%; top: 75%; } .orbit__node--3 { left: 6.7%; top: 75%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 50% { transform: scale(1.04); } }
+  .positioning__list li { position: relative; align-items: center; overflow: hidden; transition: transform var(--dur) var(--ease), background-color var(--dur); }
+  .positioning__list li:hover { transform: translateX(6px); background: rgba(255, 255, 255, 0.1); }
+  .positioning__list .pos__ic { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 16px; background: var(--grad-button); color: #fff; box-shadow: 0 10px 22px -8px rgba(240, 42, 145, 0.7); }
+  .positioning__list .pos__n { position: absolute; right: 1.1rem; top: 0.8rem; font-size: 1.25rem; opacity: 0.45; color: var(--pink-300); }
+  @media (prefers-reduced-motion: reduce) { .orbit__spin, .orbit__node, .orbit__core { animation: none; } }
+  button.orbit__node { border: 2px solid transparent; padding: 0; cursor: pointer; font: inherit; }
+  button.orbit__node[aria-pressed='true'] { background: #fff; color: var(--magenta-600); border-color: var(--magenta-500); box-shadow: 0 0 0 8px rgba(240, 42, 145, 0.35), 0 0 34px rgba(240, 42, 145, 0.8); }
+  .orbit:hover .orbit__spin, .orbit:hover .orbit__node, .orbit:focus-within .orbit__spin, .orbit:focus-within .orbit__node { animation-play-state: paused; }
+  .positioning__list li.is-active, .positioning__list li.is-active:hover { transform: translateX(-10px) scale(1.03); background: linear-gradient(135deg, rgba(240, 42, 145, 0.4), rgba(139, 43, 226, 0.4)); border-color: var(--pink-300); box-shadow: 0 18px 40px -14px rgba(240, 42, 145, 0.7); }
+  .positioning__list.has-active li:not(.is-active) { opacity: 0.5; }
+  .positioning__list li { cursor: pointer; transition: transform var(--dur) var(--ease), background-color var(--dur), opacity var(--dur), box-shadow var(--dur); }
+  .expertise { display: grid; gap: 0.8rem; align-content: start; }
+
+
+  .journey { position: relative; display: grid; gap: 1.5rem; padding: 0; max-width: 980px; margin-inline: auto; }
+  .journey::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: linear-gradient(var(--violet-300), var(--magenta-500)); }
+  .journey__item { position: relative; width: 50%; }
+  .journey__item.is-left { padding-right: 2.5rem; }
+  .journey__item.is-right { margin-left: 50%; padding-left: 2.5rem; }
+  .journey__item::before { content: ''; position: absolute; top: 1.6rem; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--violet-600); }
+  .journey__item.is-left::before { right: -8px; }
+  .journey__item.is-right::before { left: -8px; }
+  .journey__item:last-child::before { background: var(--magenta-500); border-color: var(--magenta-500); box-shadow: 0 0 0 6px rgba(240, 42, 145, 0.18); }
+  .journey__card { background: #fff; padding: 1.4rem 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .journey__date { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--magenta-600); }
+  .journey__card h3 { font-size: 1.2rem; margin-top: 0.25rem; }
+  .journey__org { font-weight: 600; color: var(--violet-700); font-size: var(--fs-sm); margin: 0.15rem 0 0.6rem; }
+  .journey__card p:last-child { color: var(--text-muted); font-size: 0.95rem; }
+  .journey__item.is-current .journey__card { position: relative; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad-button) border-box; box-shadow: 0 22px 44px -18px rgba(240, 42, 145, 0.55); transform: scale(1.03); }
+  .journey__item.is-current::before { animation: jping 2.2s ease-out infinite; }
+  @keyframes jping { 70% { box-shadow: 0 0 0 14px rgba(240, 42, 145, 0); } }
+  .journey__now { display: flex; width: max-content; align-items: center; gap: 0.45rem; margin-bottom: 0.55rem; padding: 0.28rem 0.8rem; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+  .journey__now i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: jblink 1.4s ease-in-out infinite; }
+  @keyframes jblink { 50% { opacity: 0.3; } }
+
+  .philosophy { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: center; }
+  .philosophy h2 { margin-top: 0.7rem; }
+  .principles { display: grid; gap: 1rem; padding: 0; }
+  .principles li { display: flex; gap: 1.1rem; }
+  .principles__n { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--grad-button); color: #fff; font-weight: 700; }
+  .principles h3 { font-size: 1.15rem; }
+  .principles p { margin-top: 0.3rem; }
+
+
+  .wins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; padding: 0; }
+  .win { position: relative; display: grid; gap: 0.7rem; align-content: start; padding: 1.5rem 1.4rem; border-radius: var(--radius-xl); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .js .win.reveal.is-visible:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--violet-300); }
+  .win::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--grad-button); transform: scaleX(0.18); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .win:hover::after { transform: scaleX(1); }
+  .win:hover .icon-badge { transform: rotate(-8deg) scale(1.1); }
+  .win strong { font-family: var(--font-display); font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3rem); line-height: 1.05; width: max-content; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .win p { font-size: 0.95rem; }
+  .toolbox { display: grid; grid-template-columns: 1.3fr 0.7fr; margin-top: 2.5rem; border-radius: var(--radius-xl); overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .toolbox__main { padding: clamp(1.4rem, 1rem + 2vw, 2.4rem); }
+  .toolbox__chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.3rem; padding: 0; list-style: none; }
+  .toolbox__chips li { padding: 0.55rem 1.1rem; border-radius: var(--radius-pill); background: var(--violet-100); color: var(--violet-800); font-weight: 650; font-size: 0.93rem; transition: opacity 0.45s var(--ease) calc(var(--i) * 40ms), scale 0.45s var(--ease) calc(var(--i) * 40ms), translate 0.2s, background-color 0.2s, color 0.2s; }
+  .toolbox__chips li:hover { background: var(--violet-700); color: #fff; translate: 0 -3px; }
+  :global(.js) .toolbox:not(.is-visible) .toolbox__chips li { opacity: 0; scale: 0.7; }
+  .toolbox__certs { padding: clamp(1.4rem, 1rem + 2vw, 2.4rem); background: var(--grad-night); color: #ece6fb; }
+  .toolbox__certs h3 { display: flex; align-items: center; gap: 0.55rem; color: #fff; font-size: 1.2rem; }
+  .toolbox__certs ul { display: grid; gap: 0.7rem; margin-top: 1.2rem; padding: 0; list-style: none; }
+  .toolbox__certs li { display: flex; gap: 0.7rem; align-items: center; padding: 0.7rem 0.9rem; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.92rem; transition: translate 0.2s, background-color 0.2s; }
+  .toolbox__certs li:hover { translate: 5px 0; background: rgba(255, 255, 255, 0.16); }
+  .toolbox__certs :global(svg) { flex: none; color: var(--pink-300); }
+  @media (max-width: 1000px) { .wins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .wins { grid-template-columns: 1fr; } }
+
+  @media (max-width: 900px) {
+    .story__grid, .positioning__grid, .philosophy, .toolbox { grid-template-columns: 1fr; }
+    .glance { position: static; order: 2; }
+    .hero-portrait { margin: 0 auto; width: min(52vw, 210px); }
+    .hero-portrait__badge { left: -2.5rem; bottom: 0.75rem; padding: 0.5rem 0.75rem; }
+    .orbit { margin-inline: auto; width: min(80vw, 280px); }
+    .journey__item.is-current .journey__card { transform: none; }
+    .journey::before { left: 7px; }
+    .journey__item, .journey__item.is-right { width: 100%; margin-left: 0; padding: 0 0 0 2.25rem; }
+    .journey__item.is-left::before, .journey__item.is-right::before { left: 0; right: auto; }
+    .positioning__list li.is-active { transform: scale(1.02); }
+          }
+</style>

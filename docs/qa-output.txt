@@ -1,0 +1,59 @@
+PASS  Sitemap lists pages — 28 URLs
+PASS  Page /
+PASS  Page /about/
+PASS  Page /blog/
+PASS  Page /blog/amazon-great-indian-festival-2025-vs-flipkart-big-billion-days/
+PASS  Page /blog/chrome-core-web-vitals-spa-tracking/
+PASS  Page /blog/google-analytics-beginners-guide/
+PASS  Page /blog/hostinger-review-2025-affordable-web-hosting/
+PASS  Page /blog/how-to-use-ai-to-prep-for-job-interviews/
+PASS  Page /blog/main-domain-vs-subdomain-vs-separate-domain/
+PASS  Page /blog/seo-optimized-article-writing-in-wordpress/
+PASS  Page /blog/web-development-made-simple/
+PASS  Page /blog/why-choose-blinkcms-over-wordpress-for-business-growth/
+PASS  Page /blog/wordpress-auto-social-posting-jetpack-guide-2025/
+PASS  Page /blog/wordpress-vs-other-cms-core-web-vitals/
+PASS  Page /blog/wordpress-vs-others-leading-cms-core-web-vitals-2025/
+PASS  Page /contact/
+PASS  Page /deals/
+PASS  Page /portfolio/
+PASS  Page /portfolio/hocalwire-enterprise-cms-delivery/
+PASS  Page /portfolio/hpbl-news-data-migration/
+PASS  Page /portfolio/mystic-mansion-realty-real-estate-website-development/
+PASS  Page /portfolio/the-oorza-ecommerce-website-development/
+PASS  Page /privacy/
+PASS  Page /resume/
+PASS  Page /services/
+PASS  Page /terms/
+PASS  Page /work-with-me/
+PASS  Page /search/
+PASS  All internal links resolve — 36 checked
+PASS  Asset /assets/reema-roy-resume.pdf — 200
+PASS  Asset /rss.xml — 200
+PASS  Asset /search-index.json — 200
+PASS  Asset /robots.txt — 200
+PASS  Asset /sitemap-index.xml — 200
+PASS  Asset /CNAME — 200
+PASS  Asset /favicon.svg — 200
+PASS  Asset /images/og-default.jpg — 200
+PASS  Legacy redirect /projects/ — http://localhost:4322/portfolio/
+PASS  Legacy redirect /projects/hpbl-news-data-migration/ — http://localhost:4322/portfolio/hpbl-news-data-migration/
+(External links found: 94 — checked separately)
+PASS  Contact: enquiry type preselected from URL
+PASS  Contact: empty submit shows required errors — 4 errors
+PASS  Contact: focus moves to first invalid field
+PASS  Contact: invalid email rejected
+PASS  Contact: without access key it refuses and says NOT sent — The contact form isn’t connected yet, so your message was not sent. Please email
+PASS  Contact: loading state shown
+PASS  Contact: success state after provider confirms
+PASS  Contact: payload contains fields + honeypot
+PASS  Contact: error state when provider fails
+PASS  Portfolio filter — E-commerce
+PASS  Blog search — 1 shown
+PASS  Blog empty state
+PASS  Global search returns projects & articles — Project,Resource,Resource,Service
+PASS  Global search empty state
+PASS  Deals legacy ?category= filter — desk-setup
+PASS  First Tab focuses skip link
+
+56/56 checks passed

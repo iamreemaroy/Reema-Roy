@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const resources = await getCollection('resources');
+const deals = await getCollection('deals');
+const hasAffiliate = resources.some((r) => r.data.affiliateUrl);
+---
+<BaseLayout
+  title="Deals & Resources — My Toolkit and Curated Finds"
+  description="Tools Reema Roy uses for project delivery, websites and cloud, learning resources she has completed, and a curated shelf of everyday finds."
+>
+  <PageHero crumbs={[{ label: 'Deals & Resources' }]}>
+    <h1>Tools I trust, <em class="hl-grad">finds I love.</em></h1>
+    <p class="lead">Two shelves: the software I use in real delivery work, and a curated list of everyday picks. Pick one to start.</p>
+  </PageHero>
+
+  <section class="section hub" aria-label="Choose a page">
+    <div class="container">
+      <ul role="list" class="hub__grid">
+        <li>
+          <a class="hub__card" href="/deals/toolkit/">
+            <span class="icon-badge icon-badge--grad hub__ic"><Icon name="layers" size={30} /></span>
+            <h2>My toolkit</h2>
+            <p>Software, cloud services and learning I use for project delivery, websites and AI — with why I recommend each one.</p>
+            <span class="hub__meta">{resources.length} tools &amp; courses</span>
+            <span class="hub__go">Open my toolkit <Icon name="arrow" size={18} /></span>
+          </a>
+        </li>
+        <li>
+          <a class="hub__card hub__card--pink" href="/deals/curated-finds/">
+            <span class="icon-badge icon-badge--pink hub__ic"><Icon name="heart" size={30} /></span>
+            <h2>Curated finds</h2>
+            <p>Desk setup, skincare and everyday products I have shortlisted, with prices as they were when added.</p>
+            <span class="hub__meta">{deals.length} everyday picks · Amazon affiliate links</span>
+            <span class="hub__go">See curated finds <Icon name="arrow" size={18} /></span>
+          </a>
+        </li>
+      </ul>
+      <p class="notice notice--pink hub__note"><Icon name="info" size={16} /> <span><strong>Affiliate disclosure:</strong> some links on these pages{hasAffiliate ? '' : ' (the Amazon finds)'} are affiliate links. If you buy through them I may earn a small commission, at no extra cost to you. It never changes what I recommend.</span></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Old links: /deals/#toolkit, /deals/#finds and /deals/?category=… now live on their own pages
+  const h = location.hash;
+  const q = location.search;
+  if (h === '#toolkit') location.replace('/deals/toolkit/');
+  else if (h === '#finds' || q.includes('category=')) location.replace('/deals/curated-finds/' + q);
+</script>
+
+<style>
+  .hub { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); }
+  .hub__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; padding: 0; margin: 0; list-style: none; }
+  .hub__card { position: relative; display: grid; gap: 0.7rem; align-content: start; height: 100%; padding: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); border-radius: var(--radius-xl); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-md); text-decoration: none; color: var(--navy); overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur), border-color var(--dur); }
+  .hub__card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--grad-button); }
+  .hub__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--violet-300); }
+  .hub__ic { width: 64px; height: 64px; border-radius: 20px; }
+  .hub__card h2 { font-size: var(--fs-h3); }
+  .hub__card p { color: var(--text-muted); margin: 0; }
+  .hub__meta { font-size: var(--fs-sm); font-weight: 700; color: var(--magenta-600); }
+  .hub__go { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; padding: 0.65rem 1.3rem; width: max-content; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-weight: 700; transition: transform var(--dur) var(--ease); }
+  .hub__card:hover .hub__go { transform: translateX(5px); }
+  .hub__note { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 1.5rem; }
+  .hub__note :global(svg) { flex: none; margin-top: 3px; }
+  @media (max-width: 760px) { .hub__grid { grid-template-columns: 1fr; } }
+</style>

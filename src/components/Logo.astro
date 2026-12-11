@@ -1,0 +1,40 @@
+---
+interface Props { variant?: 'dark' | 'light' }
+const { variant = 'dark' } = Astro.props;
+---
+<a href="/" class:list={['logo', `logo--${variant}`]} aria-label="Reema Roy Technology & Digital Solutions — home">
+  <span class="logo__mark" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="42" height="42">
+      <defs>
+        <linearGradient id={`lg-${variant}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4B0F9C" />
+          <stop offset=".55" stop-color="#8B2BE2" />
+          <stop offset="1" stop-color="#F02A91" />
+        </linearGradient>
+      </defs>
+      <path d="M24 3C12.4 3 3 12.4 3 24v21h42V24C45 12.4 35.6 3 24 3Z" fill={`url(#lg-${variant})`} />
+      <text x="24" y="33" text-anchor="middle" font-family="Fraunces Variable, Georgia, serif" font-size="19" font-style="italic" font-weight="600" fill="#fff">RR</text>
+    </svg>
+  </span>
+  <span class="logo__text">
+    <span class="logo__name">Reema Roy</span>
+    <span class="logo__tag">Technology &amp; Digital Solutions</span>
+  </span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; flex: none; }
+  .logo__mark { display: block; transition: transform var(--dur) var(--ease); }
+  .logo:hover .logo__mark { transform: rotate(-4deg) scale(1.04); }
+  .logo__text { display: grid; line-height: 1.1; }
+  .logo__name { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: var(--navy); letter-spacing: -0.01em; }
+  .logo__tag { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--magenta-600); margin-top: 3px; }
+  .logo--light .logo__name { color: #fff; }
+  .logo--light .logo__tag { color: var(--pink-300); }
+  @media (max-width: 440px) {
+    .logo--dark .logo__tag { font-size: 0.64rem; letter-spacing: 0.06em; }
+    .logo--dark .logo__name { font-size: 1.2rem; }
+    .logo--dark .logo__mark svg { width: 36px; height: 36px; }
+  }
+  @media (max-width: 370px) { .logo--dark .logo__tag { display: none; } }
+</style>

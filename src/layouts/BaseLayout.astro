@@ -1,0 +1,146 @@
+---
+import '@fontsource-variable/fraunces/index.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/index.css';
+import '../styles/global.css';
+import jakartaUrl from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import frauncesItalicUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+const { prevUrl, nextUrl, title, description, image = '/images/og-default.jpg', imageAlt = 'Reema Roy — Technology & Digital Solutions', type = 'website', noindex = false, jsonLd = [], publishedTime, modifiedTime } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace(/^\/404\/$/, '/404/'), site.url).href;
+const ogImage = new URL(image, site.url).href;
+const fullTitle = title.includes('Reema Roy') ? title : `${title} | Reema Roy`;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: 'Reema Roy',
+  url: `${site.url}/`,
+  image: `${site.url}${site.portrait}-800.webp`,
+  jobTitle: 'Technical Project Manager',
+  worksFor: { '@type': 'Organization', name: 'MSD' },
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
+  sameAs: site.social.map((s) => s.url),
+  knowsAbout: ['Technical project management', 'ServiceNow delivery', 'Digital strategy', 'Website development', 'CMS implementation and migration', 'Digital product delivery', 'AI and business automation'],
+};
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: 'Reema Roy',
+  publisher: { '@id': `${site.url}/#person` },
+};
+const ld = [personLd, websiteLd, ...jsonLd];
+const gaId = import.meta.env.PUBLIC_GA_ID;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={jakartaUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesItalicUrl} as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {prevUrl && <link rel="prev" href={new URL(prevUrl, site.url).href} />}
+    {nextUrl && <link rel="next" href={new URL(nextUrl, site.url).href} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content="Reema Roy" />
+    <meta name="theme-color" content="#4B0F9C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Reema Roy — Insights" href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Reema Roy" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_IN" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@iamreemaroy" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true" data-progress></div>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {gaId && <ConsentBanner gaId={gaId} />}
+
+    <script>
+      // Reveal-on-scroll for elements with .reveal (skipped when reduced motion is preferred)
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+    <script>
+      // Scroll progress bar + count-up numbers (both skipped for reduced motion)
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const bar = document.querySelector<HTMLElement>('[data-progress]');
+        let tick = false;
+        const upd = () => { tick = false; const h = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.transform = `scaleX(${h > 0 ? Math.min(scrollY / h, 1) : 0})`; };
+        addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+        document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+          const m = el.textContent!.trim().match(/^(\d+)(.*)$/);
+          if (!m) return;
+          const end = +m[1], suffix = m[2];
+          const io = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return; io.disconnect();
+            const t0 = performance.now();
+            const step = (now: number) => { const p = Math.min((now - t0) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix; if (p < 1) requestAnimationFrame(step); };
+            requestAnimationFrame(step);
+          }, { threshold: 0.6 });
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

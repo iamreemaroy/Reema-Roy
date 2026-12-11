@@ -1,0 +1,50 @@
+[
+  {
+    "id": "digital-strategy",
+    "name": "Digital Strategy & Consulting",
+    "icon": "compass",
+    "accent": "violet",
+    "short": "Clarity before investment — understand what to fix, what to build and in what order.",
+    "problem": "Many businesses know something isn’t working, but not what to fix, prioritise or invest in.",
+    "deliverables": ["Digital transformation planning", "Technology evaluation", "Platform selection", "Digital roadmaps", "Business process improvement", "Website audits and improvement plans", "Domain and hosting consultation"],
+    "idealFor": ["Founders planning a new website or rebuild", "Businesses unsure why their website underperforms", "Teams that need technical clarity to make decisions"],
+    "projects": ["hpbl-news-data-migration"],
+    "enquiry": "Digital Strategy & Consulting"
+  },
+  {
+    "id": "website-platforms",
+    "name": "Website Development & Platform Solutions",
+    "icon": "layout",
+    "accent": "magenta",
+    "short": "Structured, fast, maintainable websites — and safe moves between platforms.",
+    "problem": "Websites that look fine but lack structure or performance are hard to scale, and poorly handled migrations break pages, lose data and damage SEO.",
+    "deliverables": ["Website planning", "Website development (static and CMS-based)", "CMS implementation", "Website and content migration", "Website maintenance", "Platform consulting"],
+    "idealFor": ["Startups, founders and personal brands", "Small and growing businesses", "Publishers and businesses changing CMS or hosting"],
+    "projects": ["mystic-mansion-realty-real-estate-website-development", "the-oorza-ecommerce-website-development", "hpbl-news-data-migration"],
+    "enquiry": "Website Development & Platform Solutions"
+  },
+  {
+    "id": "project-delivery",
+    "name": "Technical Project & Product Delivery",
+    "icon": "target",
+    "accent": "plum",
+    "short": "Predictable delivery — clear scope, honest timelines and teams that stay aligned.",
+    "problem": "Projects fail through unclear timelines, scope creep and misalignment between business and technical teams.",
+    "deliverables": ["Project planning", "Scope management", "Stakeholder coordination", "Delivery management", "Product implementation", "Cross-functional execution", "Risk and dependency management"],
+    "idealFor": ["Startups and tech-driven businesses", "Clients managing developers and vendors", "Organisations that need structured delivery"],
+    "projects": ["hocalwire-enterprise-cms-delivery"],
+    "enquiry": "Technical Project & Product Delivery"
+  },
+  {
+    "id": "ai-automation",
+    "name": "AI & Business Automation",
+    "icon": "spark",
+    "accent": "indigo",
+    "short": "Practical experiments that save time — without overcomplicating your stack.",
+    "problem": "Teams lose hours to repetitive work and aren’t sure where AI genuinely helps versus where it adds noise.",
+    "deliverables": ["AI workflow exploration", "Business process automation", "No-code and low-code solutions", "AI-powered productivity workflows", "Digital experimentation"],
+    "idealFor": ["Small teams with repetitive manual processes", "Founders curious about AI but unsure where to start", "Professionals who want AI-assisted productivity"],
+    "projects": [],
+    "enquiry": "AI & Business Automation"
+  }
+]

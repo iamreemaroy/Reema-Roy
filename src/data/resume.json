@@ -1,0 +1,111 @@
+{
+  "headline": "Technical Project Manager",
+  "focus": ["ServiceNow", "Enterprise Platform Delivery", "Agile Delivery"],
+  "summary": "Technical Project Manager with 8+ years of professional experience, including 6+ years across technology, SaaS, enterprise platforms, and technical delivery. At MSD, driving delivery governance across the ServiceNow Operational Data Management (ODM) portfolio, supporting CMDB & Discovery, Hardware Asset Management (HAM), Software Asset Management (SAM), OTM, cloud/OT integrations, and AI-enabled initiatives. Experienced in cross-functional coordination, Agile delivery, release governance, RAID and dependency management, executive reporting, and workflow standardization.",
+  "achievements": [
+    "Contributed to 150+ CMS, LMS, and digital transformation initiatives",
+    "Led 70+ enterprise CMS implementations under Google News Initiative programs",
+    "Helped recover a 1.5-year-delayed SaaS product initiative within 45 days through Agile governance and execution restructuring",
+    "Led cross-functional delivery teams of 30+ members across technical and operational functions"
+  ],
+  "competencies": [
+    "Technical Project & Program Management", "ServiceNow & Operational Data Management (ODM)", "CMDB & Discovery",
+    "Hardware Asset Management (HAM)", "Software Asset Management (SAM)", "OTM & Cloud/OT Integrations",
+    "Agile / Scrum Delivery", "Release & Deployment Governance", "RAID, Risk & Dependency Management",
+    "SIT / UAT & Go/No-Go Readiness", "Jira & Delivery Reporting", "Stakeholder & Executive Management",
+    "Enterprise SaaS Delivery", "Workflow Standardization & AI-enabled Automation", "SDLC", "Program Governance"
+  ],
+  "experience": [
+    {
+      "role": "Specialist, Technical Project Manager",
+      "company": "MSD",
+      "start": "Jul 2026",
+      "end": "Present",
+      "location": "Hyderabad, India",
+      "points": [
+        "Drive technical project and delivery governance across MSD’s ServiceNow Operational Data Management (ODM) portfolio, supporting CMDB & Discovery, HAM, SAM, OTM, enterprise integrations, and AI-enabled initiatives",
+        "Govern end-to-end delivery from scope and planning through testing, release readiness, deployment, and operational handover",
+        "Coordinate Product, Engineering, QA, Platform, Operations, Security, IAM, and business stakeholders to establish ownership and maintain execution alignment",
+        "Manage RAID, dependencies, milestones, release gates, and executive reporting to strengthen delivery visibility and accountability",
+        "Oversee release readiness activities, including scope/code locks, SIT/UAT, go/no-go checkpoints, production readiness, and post-release follow-through",
+        "Improve Jira delivery visibility, governance, workflow standardization, and AI-enabled automation to reduce manual tracking and improve stakeholder visibility"
+      ]
+    },
+    {
+      "role": "Technical Project Manager",
+      "company": "Enfec",
+      "start": "Nov 2025",
+      "end": "Jul 2026",
+      "location": "Hyderabad, India",
+      "points": [
+        "Led end-to-end delivery of SaaS-based LMS platforms supporting live instructor-led learning ecosystems",
+        "Recovered a 1.5-year-delayed product initiative within 45 days by restructuring Agile governance, sprint execution, and stakeholder alignment",
+        "Managed cross-functional teams across Engineering, UX, QA, Content, and Operations to accelerate delivery and go-live readiness",
+        "Established Agile delivery practices covering sprint planning, release tracking, dependency management, retrospectives, risk mitigation, and execution accountability"
+      ]
+    },
+    {
+      "role": "Senior Manager",
+      "company": "BlinkCMS",
+      "start": "Jun 2025",
+      "end": "Oct 2025",
+      "location": "India",
+      "points": [
+        "Led sales and solution delivery for headless CMS solutions across ecommerce, media, and publishing sectors",
+        "Managed client success from onboarding through launch, coordinating cross-functional implementation teams",
+        "Built and scaled the enterprise outreach pipeline, contributing to 3x growth in enterprise outreach",
+        "Partnered with Product on roadmap planning and feature enhancements; supported D2C brands with integrations, SEO, and scalable architecture"
+      ]
+    },
+    {
+      "role": "Senior Technical Support Manager",
+      "company": "Hocalwire",
+      "start": "Apr 2020",
+      "end": "May 2025",
+      "location": "Noida, India",
+      "points": [
+        "Progressed through three roles with increasing responsibilities across technical support, account management, enterprise SaaS operations, and delivery management",
+        "Directed enterprise SaaS implementation and onboarding initiatives across digital publishing and media platforms",
+        "Led cross-functional teams of 30+ members to improve delivery governance, operational scalability, and customer success outcomes",
+        "Spearheaded Google News Initiative (GNI) implementation programs including 70+ enterprise CMS deployments and onboarding initiatives",
+        "Collaborated with engineering and infrastructure teams on AWS CloudFront, S3, CDN optimization, and cloud-hosted platform operations",
+        "Standardized onboarding workflows, operational governance frameworks, and implementation processes across enterprise delivery programs",
+        "Partnered with leading media organizations including Deccan Chronicle, LiveLaw, BoomLive, and NewsTrack on digital transformation initiatives",
+        "Improved workflow visibility and delivery execution through automation and scalable operational practices"
+      ]
+    },
+    {
+      "role": "Project Delivery Executive",
+      "company": "Emotion Digital",
+      "start": "Oct 2019",
+      "end": "Apr 2020",
+      "location": "Noida, India",
+      "points": [
+        "Provided CRM support for webERP on the IndiaMART platform, designed customized catalogs, and trained clients on Seller Panel usage",
+        "Managed client communications, quality checks, and Advanced Excel analysis to support operational improvements"
+      ]
+    },
+    {
+      "role": "Specific Project Lead",
+      "company": "SunTec India",
+      "start": "Feb 2018",
+      "end": "Jul 2019",
+      "location": "Greater Delhi Area",
+      "points": [
+        "Conducted project research and data analysis using Advanced Excel, including PivotTables and VLOOKUP; maintained documentation and reports",
+        "Coordinated with cross-functional teams to streamline workflows, improve data management, and meet project deadlines and quality standards"
+      ]
+    }
+  ],
+  "education": [
+    { "degree": "Master of Public Administration", "school": "Indira Gandhi National Open University (IGNOU)", "years": "2017 – 2019" },
+    { "degree": "Bachelor of Arts", "school": "University of Delhi", "years": "2014 – 2017" }
+  ],
+  "certifications": [
+    { "name": "Project Management Foundations: Risk", "issuer": "LinkedIn Learning", "year": "" },
+    { "name": "Project Management Skills for Leaders", "issuer": "LinkedIn Learning", "year": "" },
+    { "name": "Project Management Foundations: Schedules", "issuer": "LinkedIn Learning", "year": "" },
+    { "name": "Project Management 101: PMP Certification Training", "issuer": "", "year": "" }
+  ],
+  "tools": ["ServiceNow", "Jira", "Confluence", "AWS", "CloudFront", "S3", "Salesforce", "Smartsheet", "Lucidchart", "Cloudflare", "Freshdesk", "Advanced Excel"]
+}

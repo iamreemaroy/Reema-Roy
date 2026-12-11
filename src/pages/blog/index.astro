@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../components/BlogListing.astro';
+import { sortPosts } from '../../lib/utils';
+import { blogTopics, PER_PAGE } from '../../lib/blog';
+
+const all = sortPosts(await getCollection('blog'));
+const featured = all.find((p) => p.data.featured) ?? all[0];
+const rest = all.filter((p) => p !== featured);
+const totalPages = Math.max(1, Math.ceil(rest.length / PER_PAGE));
+---
+<BlogListing posts={rest.slice(0, PER_PAGE)} featured={featured} page={1} totalPages={totalPages} basePath="/blog/" topics={blogTopics(all)} total={rest.length} />

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ashwani-mishra",
+    "quote": "Reema has worked with Hocalwire for more than 4 years and she has contributed to the growth of organization in commendable manner. She started her career as an executive and climbed the ladder to become Sr Manager in mere few years which was applaudable. She has handled significant parallel projects and teams and delivered beyond expectation. She was great at managing support team as well as client interactions. I wish her all the very best for all her future endeavours.",
+    "name": "Ashwani Mishra",
+    "role": "Co-Founder & CEO, BlinkCMS & Hocalwire",
+    "source": "LinkedIn recommendation",
+    "link": "https://www.linkedin.com/in/ashwanimishrahocalwire/",
+    "featured": true
+  },
+  {
+    "id": "praveen-kumar-sahu",
+    "quote": "I had the pleasure of working closely with Reema on the development of news9live.com, and her contributions were crucial to the project’s success. From start to end of the lifecycle, she was deeply involved in every key aspect. Reema demonstrated exceptional problem-solving, attention to detail, and consistently delivered high-quality work. She also played a key role in training the editorial team. I highly recommend her for future projects.",
+    "name": "Praveen Kumar Sahu",
+    "role": "Product Lead – Platform, Growth & Monetization, TV9",
+    "source": "LinkedIn recommendation",
+    "link": "https://www.linkedin.com/in/praveensahu/",
+    "featured": true
+  },
+  {
+    "id": "hpbl-news-founder",
+    "quote": "As the founder of HPBL News, I faced immense challenges migrating our data from a custom CMS to a new website. There was no one to assist with this complex transition—until I found Reema Roy. Their expertise, dedication, and seamless execution made the process smooth and hassle-free. I highly recommend Reema Roy to anyone in need of reliable IT solutions!",
+    "name": "HPBL News",
+    "role": "Founder",
+    "source": "Client testimonial",
+    "featured": true
+  },
+  {
+    "id": "mystic-mansion-realty-founder",
+    "quote": "Reema Roy has been instrumental in customizing my eCommerce website and seamlessly integrating the payment gateway. Their expertise, prompt support, and attention to detail made the entire process smooth and hassle-free. I highly recommend their services to anyone looking for reliable IT solutions. Thank you, Reema Roy, for your exceptional work!",
+    "name": "Mystic Mansion Realty",
+    "role": "Founder",
+    "source": "Client testimonial",
+    "featured": false
+  },
+  {
+    "id": "ncr-today-senior-editor",
+    "quote": "The expert support and seamless website development services helped NCR Today establish a strong foothold in the competitive news media industry. Their efficient solutions in CMS integration and digital strategy allowed us to streamline operations and focus on delivering quality content. Highly recommended for anyone looking to scale their online presence!",
+    "name": "NCR Today",
+    "role": "Senior Editor",
+    "source": "Client testimonial",
+    "featured": false
+  }
+]

@@ -1,0 +1,6 @@
+# robots.txt for https://www.reemaroy.com
+User-agent: *
+Allow: /
+Disallow: /search/
+
+Sitemap: https://www.reemaroy.com/sitemap-index.xml

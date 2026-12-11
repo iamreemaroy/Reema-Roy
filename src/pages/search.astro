@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Search" description="Search Reema Roy’s articles, portfolio projects and services." noindex>
+  <PageHero crumbs={[{ label: 'Search' }]}>
+    <h1>Find <em class="hl-grad">anything</em> on the site.</h1>
+    <form class="search-box" role="search" action="/search/" data-search-form>
+      <label for="q" class="sr-only">Search articles, projects and services</label>
+      <Icon name="search" size={22} />
+      <input id="q" name="q" type="search" class="input" placeholder="Try “migration”, “WordPress” or “AI”…" autocomplete="off" data-search-input />
+      <button type="submit" class="btn btn--primary btn--sm">Search</button>
+    </form>
+    <div class="filters search-types" role="group" aria-label="Filter results by type" data-search-types>
+      {['All', 'Article', 'Project', 'Service'].map((t, i) => <button type="button" class="filter" aria-pressed={i === 0 ? 'true' : 'false'} data-type={t}>{t === 'All' ? 'Everything' : `${t}s`}</button>)}
+    </div>
+  </PageHero>
+
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container">
+      <p class="search-status" aria-live="polite" data-search-status>Start typing to search.</p>
+      <ol role="list" class="results" data-search-results></ol>
+      <div class="empty-state" data-search-empty hidden>
+        <h3>No results found</h3>
+        <p>Try a shorter or different word — or browse the <a href="/blog/">blog</a> or <a href="/portfolio/">portfolio</a>.</p>
+      </div>
+      <div class="suggest" data-search-suggest>
+        <p>Popular topics</p>
+        <ul role="list" class="chip-list">
+          {['Migration', 'WordPress', 'Core Web Vitals', 'AI', 'Hosting', 'Project management', 'E-commerce'].map((s) => <li><button type="button" class="chip chip--outline" data-suggest={s}>{s}</button></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  type Item = { type: string; title: string; url: string; text: string; meta: string; keywords: string; external?: boolean };
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-search-form]')!;
+  const list = document.querySelector<HTMLOListElement>('[data-search-results]')!;
+  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+  const empty = document.querySelector<HTMLElement>('[data-search-empty]')!;
+  const suggest = document.querySelector<HTMLElement>('[data-search-suggest]')!;
+  const types = document.querySelector<HTMLElement>('[data-search-types]')!;
+  let data: Item[] = [];
+  let type = 'All';
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD');
+
+  const run = () => {
+    const q = norm(input.value.trim());
+    const terms = q.split(/\s+/).filter(Boolean);
+    list.innerHTML = '';
+    if (!terms.length) { status.textContent = 'Start typing to search.'; empty.hidden = true; suggest.hidden = false; return; }
+    suggest.hidden = true;
+    const scored = data
+      .filter((d) => type === 'All' || d.type === type)
+      .map((d) => {
+        const title = norm(d.title), body = norm(`${d.text} ${d.meta} ${d.keywords}`);
+        let score = 0;
+        for (const t of terms) {
+          if (title.includes(t)) score += 5;
+          else if (body.includes(t)) score += 1;
+          else return { d, score: 0 };
+        }
+        return { d, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score);
+    status.textContent = `${scored.length} result${scored.length === 1 ? '' : 's'} for “${input.value.trim()}”`;
+    empty.hidden = scored.length > 0;
+    list.innerHTML = scored.map(({ d }) => `
+      <li class="result">
+        <span class="result__type result__type--${d.type.toLowerCase()}">${esc(d.type)}</span>
+        <h2><a href="${esc(d.url)}"${d.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(d.title)}${d.external ? '<span class="sr-only"> (opens in a new tab)</span>' : ''}</a></h2>
+        <p>${esc(d.text)}</p>
+        <span class="result__meta">${esc(d.meta)}</span>
+      </li>`).join('');
+  };
+
+  const sync = () => {
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  };
+
+  fetch('/search-index.json').then((r) => r.json()).then((items: Item[]) => {
+    data = items;
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) input.value = q;
+    run();
+  }).catch(() => { status.textContent = 'Search is temporarily unavailable. Please browse the blog or portfolio instead.'; });
+
+  let t: number | undefined;
+  input.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(() => { run(); sync(); }, 120); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(); sync(); });
+  types.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-type]');
+    if (!b) return;
+    type = b.dataset.type!;
+    types.querySelectorAll('[data-type]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    run();
+  });
+  suggest.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-suggest]');
+    if (b) { input.value = b.dataset.suggest!; run(); sync(); input.focus(); }
+  });
+  input.focus();
+</script>
+
+<style>
+  .search-box { position: relative; display: flex; gap: 0.5rem; align-items: center; margin-top: 1.75rem; max-width: none; width: 100%; padding: 0.4rem 0.4rem 0.4rem 3.2rem; border-radius: var(--radius-pill); background: #fff; border: 1.5px solid var(--violet-200); box-shadow: var(--shadow-md); }
+  .search-box:focus-within { border-color: var(--violet-600); box-shadow: 0 0 0 4px rgba(139, 43, 226, 0.15), var(--shadow-md); }
+  .search-box :global(svg) { position: absolute; left: 1.1rem; color: var(--violet-600); }
+  .search-box .input { border: 0; padding: 0.5rem 0; box-shadow: none !important; min-width: 0; }
+  .search-types { margin-top: 1.25rem; }
+  .search-status { font-weight: 650; color: var(--navy); margin-bottom: 1.25rem; }
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; }
+  @media (max-width: 860px) { .results { grid-template-columns: 1fr; } }
+  .results :global(li) { min-width: 0; }
+  :global([data-search-empty]) { text-align: left; }
+  :global(.result) { padding: 1.25rem 1.4rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-xs); display: grid; gap: 0.4rem; }
+  :global(.result h2) { font-size: 1.2rem; }
+  :global(.result h2 a) { color: var(--navy); text-decoration: none; }
+  :global(.result h2 a:hover) { color: var(--violet-700); text-decoration: underline; }
+  :global(.result p) { color: var(--text-muted); font-size: 0.95rem; }
+  :global(.result__type) { justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: var(--violet-100); color: var(--violet-800); }
+  :global(.result__type--project) { background: var(--pink-100); color: var(--magenta-600); }
+  :global(.result__type--resource) { background: #ebe8ff; color: #3b2bb0; }
+  :global(.result__type--service) { background: #f7e6fb; color: #8a1f9e; }
+  :global(.result__meta) { font-size: var(--fs-xs); color: var(--violet-700); font-weight: 600; }
+  .suggest p { font-weight: 650; margin-bottom: 0.75rem; color: var(--navy); }
+  .suggest button { cursor: pointer; padding: 0.5rem 0.9rem; min-height: 44px; font-size: var(--fs-sm); }
+  .suggest button:hover { border-color: var(--violet-300); color: var(--violet-800); }
+</style>

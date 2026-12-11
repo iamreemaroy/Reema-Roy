@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CTABand from '../components/CTABand.astro';
+import site from '../data/site.json';
+import resume from '../data/resume.json';
+import { srcset } from '../lib/utils';
+const linkedin = site.social.find((s) => s.icon === 'linkedin')!;
+---
+<BaseLayout
+  title="Resume — Reema Roy, Technical Project Manager"
+  description="Resume of Reema Roy: Technical Project Manager with 8+ years of experience in ServiceNow and enterprise platform delivery, SaaS, Agile execution and CMS platforms."
+  type="profile"
+>
+  <PageHero crumbs={[{ label: 'Resume' }]}>
+    <h1>Technical <em class="hl-grad">Project Manager</em></h1>
+    <p class="lead rs-lead">8+ years delivering enterprise platforms, SaaS and CMS programmes — now driving ServiceNow delivery governance at MSD.</p>
+    <ul role="list" class="chip-list resume-focus">{resume.focus.map((f) => <li class="chip">{f}</li>)}</ul>
+    <ul role="list" class="rs-stats" aria-label="Experience at a glance">
+      <li><strong>8+</strong><span>years</span></li>
+      <li><strong>150+</strong><span>initiatives</span></li>
+      <li><strong>70+</strong><span>CMS rollouts</span></li>
+      <li><strong>30+</strong><span>person teams led</span></li>
+    </ul>
+    <div class="btn-row rs-btns">
+      <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf"><Icon name="download" size={18} /> Download resume (PDF)</a>
+      <a class="btn btn--secondary" href={site.resumePdf} target="_blank" rel="noopener">View PDF<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <div slot="aside" class="rs-card-wrap">
+      <span class="rs-ring" aria-hidden="true"></span>
+      <svg class="rs-spark rs-spark--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
+      <svg class="rs-spark rs-spark--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
+      <span class="rs-back rs-back--2" aria-hidden="true"></span><span class="rs-back rs-back--1" aria-hidden="true"></span>
+      <div class="rs-card">
+        <div class="rs-card__top">
+          <img src={`${site.portrait}-480.webp`} srcset={srcset(site.portrait, [480, 800])} sizes="110px" alt={site.portraitAlt} width="110" height="110" fetchpriority="high" />
+          <span class="rs-card__badge"><i></i> Currently at MSD</span>
+        </div>
+        <div class="rs-card__body">
+          <p class="rs-card__name">Reema Roy</p>
+          <p class="rs-card__role">{resume.experience[0].role}</p>
+          <p class="rs-card__loc"><Icon name="pin" size={15} /> {site.location}</p>
+          <ul role="list" class="rs-card__links">
+            <li><a href={`mailto:${site.email}`}><span class="rs-ic"><Icon name="mail" size={16} /></span>{site.email}</a></li>
+            <li><a href={linkedin.url} target="_blank" rel="noopener noreferrer"><span class="rs-ic"><Icon name="linkedin" size={16} /></span>linkedin.com/{linkedin.handle}</a></li>
+            <li><a href="/"><span class="rs-ic"><Icon name="link" size={16} /></span>reemaroy.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </PageHero>
+
+  <div class="section">
+    <div class="container resume">
+      <div class="resume__main">
+        <section class="resume__block" aria-labelledby="summary">
+          <h2 id="summary"><span class="icon-badge icon-badge--grad"><Icon name="info" size={22} /></span> Professional summary</h2>
+          <div class="summary-card"><span class="summary-card__q" aria-hidden="true">“</span><p class="resume__summary">{resume.summary}</p></div>
+        </section>
+
+        <section class="resume__block" aria-labelledby="achievements">
+          <h2 id="achievements"><span class="icon-badge icon-badge--grad"><Icon name="award" size={22} /></span> Career highlights</h2>
+          <ul role="list" class="achievements">
+            {resume.achievements.map((a, i) => (
+              <li class="reveal"><strong>{['150+', '70+', '45 days', '30+'][i]}</strong><span>{a}</span></li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="resume__block" aria-labelledby="experience">
+          <h2 id="experience"><span class="icon-badge icon-badge--grad"><Icon name="briefcase" size={22} /></span> Professional experience</h2>
+          <ol role="list" class="jobs">
+            {resume.experience.map((j, i) => (
+              <li class:list={['job reveal', i === 0 && 'is-current']}>
+                <span class="job__logo" aria-hidden="true">{j.company.charAt(0)}</span>
+                <div class="job__head">
+                  <div>
+                    {i === 0 && <span class="job__now"><i></i> Current role</span>}
+                    <h3>{j.role}</h3>
+                    <p class="job__company">{j.company}</p>
+                  </div>
+                  <p class="job__when">{j.start} – {j.end}<span>{j.location}</span></p>
+                </div>
+                <ul class="checklist">{j.points.map((p) => <li>{p}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <aside class="resume__side">
+        <section class="card" aria-labelledby="skills">
+          <h2 id="skills"><Icon name="spark" size={20} /> Core competencies</h2>
+          <ul role="list" class="chip-list">{resume.competencies.map((c) => <li class="chip">{c}</li>)}</ul>
+        </section>
+        <section class="card" aria-labelledby="tools">
+          <h2 id="tools"><Icon name="layers" size={20} /> Tools &amp; technologies</h2>
+          <ul role="list" class="chip-list">{resume.tools.map((t) => <li class="chip chip--outline">{t}</li>)}</ul>
+        </section>
+        <section class="card" aria-labelledby="education">
+          <h2 id="education"><Icon name="graduation" size={20} /> Education</h2>
+          <ul role="list" class="edu">
+            {resume.education.map((e) => (
+              <li><Icon name="graduation" size={22} /><div><strong>{e.degree}</strong><span>{e.school}</span><span class="edu__years">{e.years}</span></div></li>
+            ))}
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="certs">
+          <h2 id="certs"><Icon name="award" size={20} /> Professional development</h2>
+          <ul role="list" class="edu">
+            {resume.certifications.map((c) => (
+              <li><Icon name="award" size={22} /><div><strong>{c.name}</strong>{(c.issuer || c.year) && <span>{[c.issuer, c.year].filter(Boolean).join(' · ')}</span>}{(c as any).url && <a href={(c as any).url} target="_blank" rel="noopener noreferrer">View credential<span class="sr-only"> for {c.name} (opens in a new tab)</span></a>}</div></li>
+            ))}
+          </ul>
+        </section>
+        <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf" style="width:100%"><Icon name="download" size={18} /> Download PDF</a>
+      </aside>
+    </div>
+  </div>
+
+  <CTABand title="Hiring, or need a <em>delivery lead?</em>" text="I’m open to conversations about program and delivery roles, as well as independent consulting projects." primary={{ label: 'Get in touch', href: '/contact/?type=Job%20opportunity' }} secondary={{ label: 'See my work', href: '/portfolio/' }} />
+</BaseLayout>
+
+<style>
+  .resume-focus { margin-top: 1rem; }
+  .resume-focus .chip { background: #fff; font-size: var(--fs-sm); padding: 0.4rem 0.9rem; }
+  .rs-lead { margin-top: 0.8rem; max-width: 52ch; font-size: clamp(1.02rem, min(1.35vw, 2.8svh), 1.25rem); }
+  .rs-btns { margin-top: clamp(1rem, 2.6svh, 1.5rem); }
+  .rs-stats { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: clamp(0.9rem, 2.4svh, 1.4rem) 0 0; padding: 0; list-style: none; }
+  .rs-stats li { display: flex; align-items: baseline; gap: 0.45rem; padding: 0.5rem 1rem; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-xs); color: var(--text-muted); font-size: var(--fs-sm); }
+  .rs-stats strong { font-family: var(--font-display); font-size: 1.3rem; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .rs-card-wrap { position: relative; max-width: 430px; margin-left: auto; width: 100%; }
+  .rs-ring { position: absolute; inset: -22px -22px 30px 34px; border-radius: 36px; border: 2px dashed rgba(139, 43, 226, 0.35); transform: translate(16px, -10px); animation: rsdrift 9s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes rsdrift { to { translate: 6px -6px; } }
+  .rs-spark { position: absolute; fill: var(--magenta-500); animation: rstwinkle 3.2s ease-in-out infinite; z-index: 2; }
+  .rs-spark--1 { width: 26px; left: -14px; top: 12%; }
+  .rs-spark--2 { width: 16px; right: -6px; bottom: 18%; fill: var(--violet-600); animation-delay: 1s; }
+  @keyframes rstwinkle { 50% { scale: 1.35; opacity: 0.6; } }
+  .rs-back { position: absolute; inset: 0; border-radius: var(--radius-xl); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-md); }
+  .rs-back--1 { transform: rotate(-3.5deg) translate(-12px, 8px); background: linear-gradient(145deg, #fff, var(--pink-100)); }
+  .rs-back--2 { transform: rotate(3deg) translate(14px, 12px); background: linear-gradient(145deg, #fff, var(--violet-100)); }
+  .rs-card { position: relative; z-index: 1; border-radius: var(--radius-xl); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); overflow: hidden; animation: rsrise 0.8s var(--ease) both; }
+  @keyframes rsrise { from { transform: translateY(22px); } to { transform: none; } }
+  .rs-card__top { position: relative; height: clamp(84px, 13svh, 112px); background: var(--grad-night); background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.4px), var(--grad-night); background-size: 16px 16px, auto; }
+  .rs-card__top::after { content: ''; position: absolute; right: -40px; top: -50px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 42, 145, 0.55), transparent 70%); }
+  .rs-card__top img { position: absolute; left: 1.4rem; bottom: calc(clamp(52px, 8svh, 66px) * -1); z-index: 1; width: clamp(92px, 15svh, 120px); height: clamp(92px, 15svh, 120px); border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 5px solid #fff; box-shadow: 0 0 0 5px rgba(240, 42, 145, 0.25), var(--shadow-md); }
+  .rs-card__badge { position: absolute; right: 1rem; top: 1rem; z-index: 1; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: #fff; color: var(--magenta-600); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+  .rs-card__badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta-500); animation: rsblink 1.4s ease-in-out infinite; }
+  @keyframes rsblink { 50% { opacity: 0.25; } }
+  .rs-card__body { padding: clamp(3.4rem, 9svh, 4.3rem) 1.4rem 1.2rem; }
+  .rs-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+  .rs-card__tags li { padding: 0.22rem 0.7rem; border-radius: var(--radius-pill); background: var(--violet-100); color: var(--violet-800); font-size: 0.74rem; font-weight: 700; }
+  .rs-card__name { font-family: var(--font-display); font-size: clamp(1.4rem, 3.4svh, 1.7rem); font-weight: 600; color: var(--navy); margin: 0; line-height: 1.15; }
+  .rs-card__role { margin: 0.15rem 0 0; font-weight: 650; color: var(--violet-700); }
+  .rs-card__loc { display: flex; align-items: center; gap: 0.35rem; margin: 0.2rem 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+  .rs-card__links { display: grid; gap: 0.25rem; margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+  .rs-card__links a { display: flex; align-items: center; gap: 0.7rem; min-height: 38px; padding: 0.15rem 0.4rem; margin-inline: -0.4rem; border-radius: var(--radius-md); color: var(--ink); font-size: 0.92rem; text-decoration: none; overflow-wrap: anywhere; transition: background-color var(--dur), transform var(--dur); }
+  .rs-card__links a:hover { background: var(--violet-100); transform: translateX(4px); }
+  .rs-ic { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--grad-button); color: #fff; }
+  @media (max-width: 560px) { .rs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; } .rs-stats li { justify-content: center; padding: 0.45rem 0.6rem; } }
+  @media (max-width: 900px) { .rs-card-wrap { margin-inline: 0; max-width: 480px; } .rs-ring { display: none; } .rs-back--1 { transform: rotate(-2deg) translate(-6px, 6px); } .rs-back--2 { transform: rotate(2deg) translate(8px, 8px); } }
+  @media (prefers-reduced-motion: reduce) { .rs-ring, .rs-spark, .rs-card, .rs-card__badge i { animation: none; } }
+
+  .resume { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(2rem, 1rem + 3vw, 3.5rem); align-items: start; }
+  .resume__main { display: grid; gap: clamp(2.5rem, 2rem + 1.5vw, 3.5rem); }
+  .resume__block > h2 { display: flex; align-items: center; gap: 0.8rem; font-size: var(--fs-h3); margin-bottom: 1.25rem; }
+  .summary-card { position: relative; padding: 1.6rem 1.8rem 1.6rem 2rem; border-radius: var(--radius-xl); background: var(--grad-soft); border: 1px solid var(--line); overflow: hidden; }
+  .summary-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--grad-button); }
+  .summary-card__q { position: absolute; right: 1.4rem; top: -0.6rem; font-family: var(--font-display); font-size: 7rem; line-height: 1; color: var(--violet-200); opacity: 0.7; }
+  .resume__summary { font-size: 1.08rem; line-height: 1.75; }
+  .achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0; }
+  .achievements li { position: relative; display: grid; gap: 0.35rem; padding: 1.2rem 1.3rem 1.2rem 1.5rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+  .achievements li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--grad-button); }
+  .achievements li:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .achievements strong { font-family: var(--font-display); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem); line-height: 1; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; width: max-content; }
+  .achievements span { color: var(--navy); font-weight: 600; font-size: 0.95rem; line-height: 1.45; }
+  .jobs { position: relative; display: grid; gap: 1.5rem; padding: 0 0 0 3.2rem; }
+  .jobs::before { content: ''; position: absolute; left: 21px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(var(--magenta-500), var(--violet-300)); }
+  .job { position: relative; padding: 1.5rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+  .job:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+  .job__logo { position: absolute; left: -3.2rem; top: 1.2rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 2px solid var(--violet-300); color: var(--violet-700); font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; box-shadow: var(--shadow-sm); }
+  .job.is-current { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad-button) border-box; box-shadow: 0 22px 44px -20px rgba(240, 42, 145, 0.5); }
+  .job.is-current .job__logo { background: var(--grad-button); color: #fff; border-color: #fff; box-shadow: 0 0 0 5px rgba(240, 42, 145, 0.2); }
+  .job__now { display: inline-flex; align-items: center; gap: 0.45rem; margin-bottom: 0.5rem; padding: 0.28rem 0.8rem; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+  .job__now i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: rblink 1.4s ease-in-out infinite; }
+  @keyframes rblink { 50% { opacity: 0.3; } }
+  .job__when { background: var(--violet-100); padding: 0.4rem 0.8rem; border-radius: var(--radius-md); }
+  .job__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
+  .job h3 { font-size: 1.2rem; }
+  .job__company { font-weight: 650; color: var(--violet-700); }
+  .job__when { text-align: right; font-weight: 650; font-size: var(--fs-sm); color: var(--navy); display: grid; }
+  .job__when span { font-weight: 500; color: var(--text-muted); }
+  .job .checklist { font-size: 0.97rem; }
+
+  .resume__side { position: sticky; top: 100px; display: grid; gap: 1rem; }
+  .resume__side h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; margin-bottom: 1rem; }
+  .resume__side h2 :global(svg) { color: var(--magenta-600); }
+  .resume__side .card { border-top: 4px solid var(--violet-600); }
+  .resume__side .card:nth-child(2) { border-top-color: var(--magenta-500); }
+  .resume__side .card:nth-child(4) { border-top-color: var(--magenta-500); }
+  .resume__side :global(.chip:not(.chip--outline)) { background: var(--violet-100); color: var(--violet-800); transition: background-color var(--dur), color var(--dur); }
+  .resume__side :global(.chip:hover) { background: var(--grad-button); color: #fff; }
+  .edu { display: grid; gap: 1rem; padding: 0; }
+  .edu li { display: flex; gap: 0.75rem; }
+  .edu :global(svg) { color: var(--violet-600); flex: none; }
+  .edu div { display: grid; font-size: 0.93rem; line-height: 1.45; }
+  .edu strong { color: var(--navy); }
+  .edu span { color: var(--text-muted); }
+  .edu__years { font-weight: 650; color: var(--magenta-600) !important; font-size: var(--fs-xs); }
+  .edu a { font-size: var(--fs-sm); font-weight: 650; margin-top: 0.2rem; }
+
+  @media (max-width: 1000px) {
+    .resume { grid-template-columns: 1fr; }
+    .resume__side { position: static; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .achievements { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0; }
+    .job__when { text-align: left; }
+    .job { position: relative; padding: 1.5rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+  .job:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+  .job__logo { position: absolute; left: -3.2rem; top: 1.2rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #fff; border: 2px solid var(--violet-300); color: var(--violet-700); font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; box-shadow: var(--shadow-sm); }
+  .job.is-current { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad-button) border-box; box-shadow: 0 22px 44px -20px rgba(240, 42, 145, 0.5); }
+  .job.is-current .job__logo { background: var(--grad-button); color: #fff; border-color: #fff; box-shadow: 0 0 0 5px rgba(240, 42, 145, 0.2); }
+  .job__now { display: inline-flex; align-items: center; gap: 0.45rem; margin-bottom: 0.5rem; padding: 0.28rem 0.8rem; border-radius: var(--radius-pill); background: var(--grad-button); color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+  .job__now i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: rblink 1.4s ease-in-out infinite; }
+  @keyframes rblink { 50% { opacity: 0.3; } }
+  .job__when { background: var(--violet-100); padding: 0.4rem 0.8rem; border-radius: var(--radius-md); }
+  }
+</style>

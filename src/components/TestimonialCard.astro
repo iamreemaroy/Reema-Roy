@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { t: CollectionEntry<'testimonials'>; clamp?: boolean }
+const { t, clamp = false } = Astro.props;
+const d = t.data;
+const initials = d.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+---
+<figure class:list={['card testimonial', clamp && 'is-clamped']}>
+  <Icon name="quote" size={30} class="testimonial__icon" />
+  <blockquote><p>{d.quote}</p></blockquote>
+  <figcaption>
+    <span class="testimonial__avatar" aria-hidden="true">{initials}</span>
+    <span>
+      <strong>{d.link ? <a href={d.link} target="_blank" rel="noopener noreferrer">{d.name}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a> : d.name}</strong>
+      <span class="testimonial__role">{d.role}</span>
+      <span class="testimonial__src">{d.source}{d.note && ` · ${d.note}`}</span>
+    </span>
+  </figcaption>
+</figure>
+<style>
+  .testimonial { display: flex; flex-direction: column; gap: 1.1rem; height: 100%; }
+  .testimonial :global(.testimonial__icon) { color: var(--magenta-500); opacity: 0.85; }
+  .testimonial blockquote { font-size: 1.02rem; line-height: 1.7; color: var(--ink); flex: 1; }
+  .is-clamped blockquote p { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+  figcaption { display: flex; gap: 0.85rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--line); }
+  figcaption > span:last-child { display: grid; line-height: 1.35; }
+  figcaption strong { color: var(--navy); font-size: 0.98rem; }
+  figcaption strong a { color: inherit; text-decoration: none; }
+  figcaption strong a:hover { color: var(--violet-700); text-decoration: underline; }
+  .testimonial__avatar { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--grad-button); color: #fff; font-weight: 700; font-size: 0.9rem; }
+  .testimonial__role { font-size: var(--fs-sm); color: var(--text-muted); }
+  .testimonial__src { font-size: var(--fs-xs); color: var(--violet-700); font-weight: 600; margin-top: 2px; }
+</style>

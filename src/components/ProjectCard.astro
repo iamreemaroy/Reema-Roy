@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3'; size?: 'default' | 'large' }
+const { project, headingLevel = 'h3', size = 'default' } = Astro.props;
+const p = project.data;
+const H = headingLevel;
+const base = p.cover.replace(/-\d+\.webp$/, '');
+const responsive = /-(1200)\.webp$/.test(p.cover);
+---
+<article class:list={['card card--hover card--link project-card', `project-card--${size}`]} data-accent={p.accent} data-category={p.category}>
+  <div class:list={['project-card__media', p.coverFit === 'contain' && 'is-contain']}>
+    <img
+      src={p.cover}
+      srcset={responsive ? `${base}-640.webp 640w, ${base}-1200.webp 1200w` : undefined}
+      sizes={responsive ? '(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 560px' : undefined}
+      alt={p.coverAlt}
+      loading="lazy"
+      decoding="async"
+      width="1200"
+      height="640"
+    />
+    <span class="chip project-card__cat">{p.category}</span>
+  </div>
+  <div class="project-card__body">
+    <p class="project-card__meta">{p.client} · {p.year}{p.engagement === 'employment' && ' · Employment'}</p>
+    <H class="project-card__title"><a class="card__link" href={`/portfolio/${project.id}/`}>{p.title}</a></H>
+    <p>{p.summary}</p>
+    <span class="link-arrow" aria-hidden="true">Read case study <Icon name="arrow" size={16} /></span>
+  </div>
+</article>
+<style>
+  .project-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .project-card__media { position: relative; aspect-ratio: 16 / 9; background: var(--acc-soft); overflow: hidden; }
+  .project-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.6s var(--ease); }
+  .project-card__media.is-contain { display: grid; place-items: center; background: linear-gradient(140deg, var(--acc-soft), #fff); }
+  .project-card__media.is-contain img { width: auto; height: 62%; max-width: 70%; object-fit: contain; border-radius: 12px; mix-blend-mode: multiply; }
+  .project-card:hover .project-card__media img { transform: scale(1.035); }
+  .project-card__cat { position: absolute; left: 1rem; top: 1rem; background: rgba(255, 255, 255, 0.94); color: var(--acc); box-shadow: var(--shadow-xs); }
+  .project-card__body { padding: 1.4rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .project-card__meta { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc) !important; }
+  .project-card__title { font-size: var(--fs-h4); line-height: 1.25; }
+  .project-card__body .link-arrow { margin-top: auto; padding-top: 0.4rem; color: var(--acc); }
+  .project-card--large .project-card__title { font-size: var(--fs-h3); }
+</style>

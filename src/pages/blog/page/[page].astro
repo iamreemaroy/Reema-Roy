@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../../components/BlogListing.astro';
+import { sortPosts } from '../../../lib/utils';
+import { blogTopics, PER_PAGE } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const all = sortPosts(await getCollection('blog'));
+  const featured = all.find((p) => p.data.featured) ?? all[0];
+  const rest = all.filter((p) => p !== featured);
+  const totalPages = Math.ceil(rest.length / PER_PAGE);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => i + 2).map((n) => ({
+    params: { page: String(n) },
+    props: { page: n, totalPages, posts: rest.slice((n - 1) * PER_PAGE, n * PER_PAGE), total: rest.length, topics: blogTopics(all) },
+  }));
+}
+const { page, totalPages, posts, total, topics } = Astro.props;
+---
+<BlogListing posts={posts} page={page} totalPages={totalPages} basePath="/blog/" topics={topics} total={total} />

@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import site from '../data/site.json';
+
+const cols = [
+  { title: 'Explore', links: [['Home', '/'], ['About', '/about/'], ['Resume', '/resume/'], ['Contact', '/contact/']] },
+  { title: 'Work', links: [['Services', '/services/'], ['Portfolio', '/portfolio/'], ['Work With Me', '/work-with-me/'], ['Start a project', '/contact/?type=project']] },
+  { title: 'Resources', links: [['Blog & insights', '/blog/'], ['Search', '/search/'], ['Resume (PDF)', site.resumePdf]] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo variant="light" />
+        <p>Helping businesses turn complex digital challenges into clear plans, reliable platforms and well-delivered projects.</p>
+        <ul role="list" class="social">
+          {site.social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`${s.name} (opens in a new tab)`}>
+                <Icon name={s.icon} size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={`Footer — ${c.title}`} class="site-footer__col">
+          <h2>{c.title}</h2>
+          <ul role="list">
+            {c.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} Reema Roy. All rights reserved.</p>
+      <ul role="list">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><button type="button" class="link-btn" data-consent-open hidden>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--grad-night); color: #d9d1f0; padding-top: clamp(3rem, 2rem + 4vw, 5rem); position: relative; overflow: hidden; }
+  .site-footer::before { content: ''; position: absolute; width: 520px; height: 520px; right: -160px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 42, 145, 0.28), transparent 65%); pointer-events: none; }
+  .site-footer .container { position: relative; }
+  .site-footer__top { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2.5rem; padding-bottom: 3rem; }
+  .site-footer__brand p { margin-top: 1.1rem; max-width: 34ch; color: #cfc5ea; font-size: 0.95rem; }
+  .site-footer h2 { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink-300); font-weight: 700; margin-bottom: 1rem; }
+  .site-footer__col ul { display: grid; gap: 0.15rem; padding: 0; }
+  .site-footer a { color: #e9e3fa; text-decoration: none; display: inline-block; padding-block: 0.3rem; }
+  .site-footer a:hover { color: #fff; text-decoration: underline; }
+  .social { display: flex; gap: 0.6rem; margin-top: 1.5rem; padding: 0; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); transition: background-color var(--dur), transform var(--dur); }
+  .social a:hover { background: var(--magenta-500); transform: translateY(-2px); text-decoration: none; }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.88rem; color: #bfb4de; }
+  .site-footer__bottom ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0; }
+  .site-footer__bottom a { color: #d9d1f0; padding-block: 0.2rem; }
+  .link-btn { background: none; border: 0; padding: 0.2rem 0; color: #d9d1f0; font-size: inherit; }
+  .link-btn:hover { color: #fff; text-decoration: underline; }
+  @media (max-width: 900px) {
+    .site-footer__top { grid-template-columns: repeat(3, 1fr); }
+    .site-footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .site-footer__top { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  }
+</style>

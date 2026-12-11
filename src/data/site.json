@@ -1,0 +1,61 @@
+{
+  "name": "Reema Roy",
+  "tagline": "Technology & Digital Solutions",
+  "url": "https://www.reemaroy.com",
+  "description": "Reema Roy is a technical project manager with 8+ years of experience, helping businesses plan, build and deliver digital platforms, websites and CMS projects with clarity and structure.",
+  "email": "royreema1997@gmail.com",
+  "location": "Hyderabad, India",
+  "locationNote": "Based in Hyderabad, working with clients globally",
+  "responseTime": "I review every message within 24–48 hours.",
+  "portrait": "/images/portrait/reema-roy",
+  "portraitAlt": "Reema Roy, smiling, wearing a black blazer and white shirt",
+  "resumePdf": "/assets/reema-roy-resume.pdf",
+  "social": [
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/reemaroyofficial/",
+      "icon": "linkedin",
+      "handle": "in/reemaroyofficial"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@reemaroyofficial",
+      "icon": "youtube",
+      "handle": "@reemaroyofficial"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/reemaroyofficial",
+      "icon": "instagram",
+      "handle": "@reemaroyofficial"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/iamreemaroy",
+      "icon": "x",
+      "handle": "@iamreemaroy"
+    }
+  ],
+  "youtube": {
+    "channelId": "UCIUIOY0BiVPAYTPDKCMJOLg",
+    "url": "https://www.youtube.com/@reemaroyofficial"
+  },
+  "stats": [
+    {
+      "value": "8+",
+      "label": "Years of professional experience, 6+ in technology & delivery"
+    },
+    {
+      "value": "150+",
+      "label": "CMS, LMS & digital transformation initiatives contributed to"
+    },
+    {
+      "value": "70+",
+      "label": "Enterprise CMS implementations under Google News Initiative programmes"
+    },
+    {
+      "value": "30+",
+      "label": "Person cross-functional delivery teams led"
+    }
+  ]
+}

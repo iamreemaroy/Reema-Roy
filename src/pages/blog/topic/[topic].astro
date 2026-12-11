@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BlogListing from '../../../components/BlogListing.astro';
+import { sortPosts } from '../../../lib/utils';
+import { blogTopics } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const all = sortPosts(await getCollection('blog'));
+  const topics = blogTopics(all);
+  return topics.map((t) => ({
+    params: { topic: t.slug },
+    props: { t, posts: all.filter((p) => p.data.category === t.label), topics },
+  }));
+}
+const { t, posts, topics } = Astro.props;
+---
+<BlogListing posts={posts} page={1} totalPages={1} basePath={`/blog/topic/${t.slug}/`} topics={topics} activeTopic={t.slug} total={posts.length} heading={t.label} intro={`Practical, plain-language articles by Reema Roy on ${t.label.toLowerCase()} — guides, comparisons and tips for websites, CMS platforms and digital work.`} />

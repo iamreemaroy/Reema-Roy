@@ -1,0 +1,137 @@
+[
+  {
+    "id": "jira",
+    "name": "Jira",
+    "description": "Issue and sprint tracking for Agile teams — backlogs, boards, sprint planning and release tracking in one place.",
+    "category": "Project Delivery",
+    "context": "Part of my day-to-day delivery toolkit for sprint planning, dependency tracking and release coordination.",
+    "url": "https://www.atlassian.com/software/jira",
+    "icon": "kanban"
+  },
+  {
+    "id": "confluence",
+    "name": "Confluence",
+    "description": "A shared team workspace for requirements, runbooks, decisions and project documentation.",
+    "category": "Project Delivery",
+    "context": "I use it to keep scope, decisions and onboarding documentation visible to every stakeholder.",
+    "url": "https://www.atlassian.com/software/confluence",
+    "icon": "book"
+  },
+  {
+    "id": "smartsheet",
+    "name": "Smartsheet",
+    "description": "Spreadsheet-style work management for timelines, trackers and executive reporting.",
+    "category": "Project Delivery",
+    "context": "Useful when stakeholders want a familiar grid view of milestones and status reporting.",
+    "url": "https://www.smartsheet.com/",
+    "icon": "grid"
+  },
+  {
+    "id": "lucidchart",
+    "name": "Lucidchart",
+    "description": "Diagramming for process flows, system architecture and migration plans.",
+    "category": "Project Delivery",
+    "context": "My go-to for mapping workflows and content-migration plans before any build starts.",
+    "url": "https://www.lucidchart.com/",
+    "icon": "flow"
+  },
+  {
+    "id": "wordpress",
+    "name": "WordPress",
+    "description": "The world’s most widely used CMS — flexible, well supported and easy for editorial teams to run.",
+    "category": "Websites & CMS",
+    "context": "I’ve planned and delivered WordPress builds and migrations, including moving HPBL News onto WordPress.",
+    "url": "https://wordpress.org/",
+    "icon": "layout"
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "description": "Hosted e-commerce platform with payments, inventory and storefront themes built in.",
+    "category": "Websites & CMS",
+    "context": "A dependable choice for small brands that want to sell online without managing servers.",
+    "url": "https://www.shopify.com/",
+    "icon": "cart"
+  },
+  {
+    "id": "google-analytics",
+    "name": "Google Analytics 4",
+    "description": "Free website analytics to understand traffic sources, engagement and conversions.",
+    "category": "Websites & CMS",
+    "context": "I wrote a beginner’s guide to GA4 — read it on the blog before you set up your first property.",
+    "url": "https://marketingplatform.google.com/about/analytics/",
+    "icon": "chart"
+  },
+  {
+    "id": "pagespeed-insights",
+    "name": "PageSpeed Insights",
+    "description": "Google’s free tool for measuring Core Web Vitals and page performance on mobile and desktop.",
+    "category": "Websites & CMS",
+    "context": "The quickest way to check whether a website is fast enough for real visitors and search engines.",
+    "url": "https://pagespeed.web.dev/",
+    "icon": "gauge"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "description": "DNS, CDN, SSL and security protection — much of it available on a free plan.",
+    "category": "Cloud & Infrastructure",
+    "context": "I use it for DNS and performance on websites I manage, including this one.",
+    "url": "https://www.cloudflare.com/",
+    "icon": "shield"
+  },
+  {
+    "id": "aws",
+    "name": "Amazon Web Services",
+    "description": "Cloud infrastructure — I’ve worked most closely with CloudFront and S3 for content delivery.",
+    "category": "Cloud & Infrastructure",
+    "context": "Collaborated with engineering teams on CloudFront, S3 and CDN optimisation for media platforms.",
+    "url": "https://aws.amazon.com/",
+    "icon": "cloud"
+  },
+  {
+    "id": "github-pages",
+    "name": "GitHub Pages",
+    "description": "Free static website hosting straight from a GitHub repository, with custom domain support.",
+    "category": "Cloud & Infrastructure",
+    "context": "This website is hosted on GitHub Pages — a great low-cost option for portfolios and small business sites.",
+    "url": "https://pages.github.com/",
+    "icon": "code"
+  },
+  {
+    "id": "hostinger",
+    "name": "Hostinger",
+    "description": "Budget-friendly shared and WordPress hosting for small websites.",
+    "category": "Cloud & Infrastructure",
+    "context": "I reviewed it in depth on the blog — read the review before you buy.",
+    "url": "https://www.reemaroy.com/blog/hostinger-review-2025-affordable-web-hosting/",
+    "icon": "server"
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "description": "General-purpose AI assistant for drafting, research, summarising and practice conversations.",
+    "category": "AI Tools",
+    "context": "Featured in my guides on AI interview preparation and SEO article writing.",
+    "url": "https://chatgpt.com/",
+    "icon": "spark"
+  },
+  {
+    "id": "linkedin-learning-pm",
+    "name": "Career Essentials in Project Management",
+    "description": "A Microsoft and LinkedIn learning path covering project management fundamentals.",
+    "category": "Learning",
+    "context": "I completed this certification in 2025 — a solid starting point if you’re moving into project roles.",
+    "url": "https://www.linkedin.com/learning/certificates/85dbf44baae02f43a29df882a95000a2bf01fb7643a41bb6d62e077b1d0a1ddf",
+    "icon": "award"
+  },
+  {
+    "id": "linkedin-learning-m365",
+    "name": "Managing Projects with Microsoft 365",
+    "description": "A PMI-recognised course on running projects with Microsoft 365 tools.",
+    "category": "Learning",
+    "context": "Completed in 2025 — practical if your organisation already runs on Microsoft 365.",
+    "url": "https://www.linkedin.com/learning/certificates/b775ab5d111ee2ab82edc06f376aa9b4976b7b0aef74345fcac382193925d758",
+    "icon": "award"
+  }
+]

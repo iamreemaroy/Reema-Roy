@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const resources = await getCollection('resources');
+const catOrder = ['Project Delivery', 'Websites & CMS', 'Cloud & Infrastructure', 'AI Tools', 'Learning', 'Templates'];
+const resourceCats = catOrder.filter((c) => resources.some((r) => r.data.category === c));
+const hasAffiliate = resources.some((r) => r.data.affiliateUrl);
+---
+<BaseLayout
+  title="My Toolkit — Tools I Use for Project Delivery, Websites and AI"
+  description="The software, cloud services and learning resources Reema Roy uses for project delivery, websites and AI work, and why she recommends each one."
+>
+  <PageHero crumbs={[{ label: 'Deals & Resources', href: '/deals/' }, { label: 'My toolkit' }]}>
+    <h1>My <em class="hl-grad">toolkit</em></h1>
+    <p class="lead">Software I use in real delivery work, learning I have completed, and why each one earns its place.</p>
+  </PageHero>
+
+  <section class="section toolkit" aria-labelledby="toolkit-title">
+    <div class="container">
+      <div class="toolkit__head">
+        <div>
+          <h2 id="toolkit-title">{resources.length} tools &amp; <em class="hl">courses</em></h2>
+          <p>Recommended because I have used them in real projects.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter toolkit by category" data-res-filters>
+          <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+          {resourceCats.map((c) => <button type="button" class="filter" aria-pressed="false" data-filter={c}>{c}</button>)}
+        </div>
+      </div>
+      <p class="notice notice--pink disclosure"><Icon name="info" size={16} /> <span><strong>Affiliate disclosure:</strong> {hasAffiliate ? 'links marked “Affiliate link” are affiliate links — if you sign up or buy through them I may earn a small commission, at no extra cost to you. ' : ''}I only recommend tools I have used myself.</span></p>
+      <p class="sr-only" aria-live="polite" data-res-status></p>
+      <ul role="list" class="res-grid" data-res-list>
+        {resourceCats.flatMap((cat) => resources.filter((r) => r.data.category === cat)).map((r) => {
+          const aff = !!r.data.affiliateUrl;
+          return (
+            <li class="card card--hover card--link res-card" data-category={r.data.category}>
+              <div class="res-card__top">
+                <span class="icon-badge res-card__icon"><Icon name={r.data.icon} size={20} /></span>
+                <div>
+                  <h3><a class="card__link" href={r.data.affiliateUrl ?? r.data.url} target="_blank" rel={aff ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}>{r.data.name}<span class="sr-only"> (opens in a new tab)</span></a></h3>
+                  <span class="res-card__cat">{r.data.category}</span>
+                </div>
+                <Icon name="external" size={15} class="res-card__ext" />
+              </div>
+              <p>{r.data.description}</p>
+              <p class="res-card__why">{r.data.context}</p>
+              <div class="res-card__tags">
+                {r.data.offer && <p class="chip chip--pink">{r.data.offer}</p>}
+                {aff && <span class="res-card__aff">Affiliate link</span>}
+              </div>
+            </li>
+          );
+        })}
+        <li class="res-card res-card--soon">
+          <span class="icon-badge icon-badge--pink res-card__icon"><Icon name="sparkles" size={20} /></span>
+          <h3>Templates — coming soon</h3>
+          <p>Project-planning and website-launch templates are in progress. <a href="/contact/?type=Content%20or%20collaboration">Tell me what you’d find useful.</a></p>
+        </li>
+      </ul>
+      <p class="more-link">Looking for everyday products? <a class="link-arrow" href="/deals/curated-finds/">See curated finds <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const rWrap = document.querySelector<HTMLElement>('[data-res-filters]');
+  const rItems = document.querySelectorAll<HTMLElement>('[data-res-list] > li[data-category]');
+  const rStatus = document.querySelector<HTMLElement>('[data-res-status]');
+  rWrap?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+    if (!b) return;
+    const cat = b.dataset.filter!;
+    let n = 0;
+    rItems.forEach((li) => { const s = cat === 'all' || li.dataset.category === cat; li.hidden = !s; if (s) n++; });
+    rWrap.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (rStatus) rStatus.textContent = `${n} tool${n === 1 ? '' : 's'} shown`;
+  });
+</script>
+
+<style>
+  .toolkit { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); }
+  .toolkit__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+  .toolkit__head p { color: var(--text-muted); margin-top: 0.35rem; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 1rem; padding: 0; }
+  .res-grid > li[hidden] { display: none; }
+  .res-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.2rem 1.2rem; }
+  .res-card__top { display: flex; gap: 0.75rem; align-items: center; }
+  .res-card__top > div { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+  .res-card__icon { width: 42px; height: 42px; border-radius: 12px; }
+  .res-card h3 { font-size: 1.08rem; }
+  .res-card__cat { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--magenta-600); }
+  .res-card :global(.res-card__ext) { color: var(--violet-300); flex: none; align-self: flex-start; }
+  .res-card p { font-size: 0.9rem; line-height: 1.5; }
+  .res-card__why { font-size: 0.84rem !important; color: #5d2147 !important; padding-top: 0.55rem; border-top: 1px dashed var(--line); margin-top: auto; }
+  .res-card--soon { background: var(--pink-100); border: 2px dashed var(--pink-300); border-radius: var(--radius-lg); box-shadow: none; }
+  .res-card--soon h3 { font-size: 1.08rem; }
+  .disclosure { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 1.25rem; }
+  .disclosure :global(svg) { flex: none; margin-top: 3px; }
+  .res-card__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .res-card__tags:empty { display: none; }
+  .res-card__aff { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); background: var(--violet-100); color: var(--violet-800); }
+  .more-link { margin-top: 2rem; color: var(--text-muted); }
+</style>
