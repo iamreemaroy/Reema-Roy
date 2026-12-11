@@ -10,6 +10,7 @@
   "portrait": "/images/portrait/reema-roy",
   "portraitAlt": "Reema Roy, smiling, wearing a black blazer and white shirt",
   "resumePdf": "/assets/reema-roy-resume.pdf",
+  "showResumePdf": false,
   "social": [
     {
       "name": "LinkedIn",

@@ -24,8 +24,17 @@ const linkedin = site.social.find((s) => s.icon === 'linkedin')!;
       <li><strong>30+</strong><span>person teams led</span></li>
     </ul>
     <div class="btn-row rs-btns">
-      <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf"><Icon name="download" size={18} /> Download resume (PDF)</a>
-      <a class="btn btn--secondary" href={site.resumePdf} target="_blank" rel="noopener">View PDF<span class="sr-only"> (opens in a new tab)</span></a>
+      {site.showResumePdf ? (
+        <>
+          <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf"><Icon name="download" size={18} /> Download resume (PDF)</a>
+          <a class="btn btn--secondary" href={site.resumePdf} target="_blank" rel="noopener">View PDF<span class="sr-only"> (opens in a new tab)</span></a>
+        </>
+      ) : (
+        <>
+          <a class="btn btn--primary" href="/contact/?type=Job%20opportunity">Get in touch <Icon name="arrow" size={18} class="arrow" /></a>
+          <a class="btn btn--secondary" href="#experience">See my experience</a>
+        </>
+      )}
     </div>
     <div slot="aside" class="rs-card-wrap">
       <span class="rs-ring" aria-hidden="true"></span>
@@ -114,7 +123,7 @@ const linkedin = site.social.find((s) => s.icon === 'linkedin')!;
             ))}
           </ul>
         </section>
-        <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf" style="width:100%"><Icon name="download" size={18} /> Download PDF</a>
+        {site.showResumePdf && <a class="btn btn--primary" href={site.resumePdf} download="Reema-Roy-Resume.pdf" style="width:100%"><Icon name="download" size={18} /> Download PDF</a>}
       </aside>
     </div>
   </div>

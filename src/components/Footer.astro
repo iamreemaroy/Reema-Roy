@@ -6,7 +6,7 @@ import site from '../data/site.json';
 const cols = [
   { title: 'Explore', links: [['Home', '/'], ['About', '/about/'], ['Resume', '/resume/'], ['Contact', '/contact/']] },
   { title: 'Work', links: [['Services', '/services/'], ['Portfolio', '/portfolio/'], ['Work With Me', '/work-with-me/'], ['Start a project', '/contact/?type=project']] },
-  { title: 'Resources', links: [['Blog & insights', '/blog/'], ['Search', '/search/'], ['Resume (PDF)', site.resumePdf]] },
+  { title: 'Resources', links: [['Blog & insights', '/blog/'], ['Search', '/search/'], ...(site.showResumePdf ? [['Resume (PDF)', site.resumePdf]] : [])] },
 ];
 const year = new Date().getFullYear();
 ---
