@@ -1,6 +1,6 @@
 # ReemaRoy.com — project notes for Claude
 
-Personal brand site for **Reema Roy — Technology & Digital Solutions**. Astro 7 static site, hosted on GitHub Pages (repo `iamreemaroy/Reema-Roy`, Cloudflare DNS). **Nothing is deployed yet** — never commit, push, deploy or touch DNS without Reema's explicit OK.
+Personal brand site for **Reema Roy — Technology & Digital Solutions**. Astro 7 static site, hosted on GitHub Pages (repo `iamreemaroy/Reema-Roy`, Cloudflare DNS). **LIVE since 12 Dec 2026** at https://www.reemaroy.com (GitHub Pages via Actions, branch `main`; old site tagged `pre-astro-2026-11-29`). Never commit, push, deploy or touch DNS without Reema's explicit OK; every push to `main` redeploys. `gh` is installed and signed in as iamreemaroy. Resume PDF buttons are hidden (`showResumePdf: false` in `src/data/site.json`) until Reema sends the corrected PDF.
 
 ## Working style (keep credit use low)
 - Reema is not a developer: explain in plain language, keep replies short.
