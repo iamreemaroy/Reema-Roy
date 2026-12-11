@@ -15,7 +15,7 @@ const ga = !!import.meta.env.PUBLIC_GA_ID;
 
   <h2 id="analytics">Analytics and cookies</h2>
   {ga ? (
-    <p>The website uses Google Analytics to understand which pages are visited. It sets cookies that help count visitors, and your IP address is anonymised. I don’t use it for advertising. You can switch analytics off at any time using “Turn off analytics” in the footer, or by using a browser that sends a “Global Privacy Control” signal, or Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out add-on</a>. Google’s use of this data is described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
+    <p>The website uses Google Analytics to understand which pages are visited. It sets cookies that help count visitors, and your IP address is anonymised. I don’t use it for advertising. If your browser sends a “Global Privacy Control” signal, analytics is not loaded. You can also use Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out add-on</a>. Google’s use of this data is described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
   ) : (
     <p>The website currently does not use analytics or advertising cookies. If analytics are added in future, they will only load after you give consent and this policy will be updated.</p>
   )}

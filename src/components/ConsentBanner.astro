@@ -1,8 +1,7 @@
 ---
 /**
- * Google Analytics, switched on by default (only rendered when PUBLIC_GA_ID is set).
- * Visitors can switch it off with "Turn off analytics" in the footer; a browser
- * "Global Privacy Control" signal is also respected. IP addresses are anonymised.
+ * Google Analytics, always on (only rendered when PUBLIC_GA_ID is set).
+ * IP addresses are anonymised. A browser "Global Privacy Control" signal is respected automatically.
  */
 interface Props { gaId: string }
 const { gaId } = Astro.props;
@@ -11,16 +10,9 @@ const { gaId } = Astro.props;
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-analytics]');
-  const KEY = 'rr-analytics-off';
   const w = window as any;
-  const isOff = () => {
-    try { if (localStorage.getItem(KEY) === '1') return true; } catch { /* storage blocked */ }
-    return (navigator as any).globalPrivacyControl === true;
-  };
-  const setOff = (off: boolean) => { try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* storage blocked */ } };
-  const loadGA = (id: string) => {
-    if (w.__gaLoaded) return;
-    w.__gaLoaded = true;
+  if (root && (navigator as any).globalPrivacyControl !== true) {
+    const id = root.dataset.ga!;
     const s = document.createElement('script');
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
@@ -29,23 +21,5 @@ const { gaId } = Astro.props;
     w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag('js', new Date());
     w.gtag('config', id, { anonymize_ip: true });
-  };
-  if (root) {
-    const id = root.dataset.ga!;
-    w[`ga-disable-${id}`] = isOff();
-    if (!isOff()) loadGA(id);
-    const btn = document.querySelector<HTMLButtonElement>('[data-consent-open]');
-    if (btn) {
-      const label = () => { btn.textContent = w[`ga-disable-${id}`] ? 'Turn on analytics' : 'Turn off analytics'; };
-      btn.hidden = false;
-      label();
-      btn.addEventListener('click', () => {
-        const off = !w[`ga-disable-${id}`];
-        w[`ga-disable-${id}`] = off;
-        setOff(off);
-        if (!off) loadGA(id);
-        label();
-      });
-    }
   }
 </script>
