@@ -1,69 +1,51 @@
 ---
 /**
- * Only rendered when PUBLIC_GA_ID is set. Google Analytics is loaded
- * exclusively after the visitor accepts; declining stores the choice
- * and loads nothing.
+ * Google Analytics, switched on by default (only rendered when PUBLIC_GA_ID is set).
+ * Visitors can switch it off with "Turn off analytics" in the footer; a browser
+ * "Global Privacy Control" signal is also respected. IP addresses are anonymised.
  */
 interface Props { gaId: string }
 const { gaId } = Astro.props;
 ---
-<div class="consent" data-consent data-ga={gaId} role="region" aria-label="Cookie consent" hidden>
-  <p>
-    I use Google Analytics to understand which pages are useful. It sets cookies only if you allow it.
-    <a href="/privacy/#analytics">Learn more</a>
-  </p>
-  <div class="consent__actions">
-    <button type="button" class="btn btn--secondary btn--sm" data-consent-choice="deny">Decline</button>
-    <button type="button" class="btn btn--primary btn--sm" data-consent-choice="allow">Allow analytics</button>
-  </div>
-</div>
+<span data-analytics data-ga={gaId} hidden></span>
 
 <script>
-  const box = document.querySelector<HTMLElement>('[data-consent]');
-  const KEY = 'rr-consent';
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const write = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked */ } };
+  const root = document.querySelector<HTMLElement>('[data-analytics]');
+  const KEY = 'rr-analytics-off';
+  const w = window as any;
+  const isOff = () => {
+    try { if (localStorage.getItem(KEY) === '1') return true; } catch { /* storage blocked */ }
+    return (navigator as any).globalPrivacyControl === true;
+  };
+  const setOff = (off: boolean) => { try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* storage blocked */ } };
   const loadGA = (id: string) => {
-    if ((window as any).__gaLoaded) return;
-    (window as any).__gaLoaded = true;
+    if (w.__gaLoaded) return;
+    w.__gaLoaded = true;
     const s = document.createElement('script');
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
     document.head.appendChild(s);
-    const w = window as any;
     w.dataLayer = w.dataLayer || [];
     w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag('js', new Date());
     w.gtag('config', id, { anonymize_ip: true });
   };
-  if (box) {
-    const id = box.dataset.ga!;
-    const choice = read();
-    if (choice === 'allow') loadGA(id);
-    if (!choice) box.hidden = false;
-    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const v = b.dataset.consentChoice!;
-        write(v);
-        box.hidden = true;
-        if (v === 'allow') loadGA(id);
-      })
-    );
-    const opener = document.querySelector<HTMLButtonElement>('[data-consent-open]');
-    if (opener) {
-      opener.hidden = false;
-      opener.addEventListener('click', () => { box.hidden = false; box.querySelector('button')?.focus(); });
+  if (root) {
+    const id = root.dataset.ga!;
+    w[`ga-disable-${id}`] = isOff();
+    if (!isOff()) loadGA(id);
+    const btn = document.querySelector<HTMLButtonElement>('[data-consent-open]');
+    if (btn) {
+      const label = () => { btn.textContent = w[`ga-disable-${id}`] ? 'Turn on analytics' : 'Turn off analytics'; };
+      btn.hidden = false;
+      label();
+      btn.addEventListener('click', () => {
+        const off = !w[`ga-disable-${id}`];
+        w[`ga-disable-${id}`] = off;
+        setOff(off);
+        if (!off) loadGA(id);
+        label();
+      });
     }
   }
 </script>
-
-<style>
-  .consent {
-    position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem; margin-inline: auto; max-width: 640px;
-    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
-    padding: 1rem 1.25rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
-    font-size: var(--fs-sm);
-  }
-  .consent p { flex: 1 1 280px; }
-  .consent__actions { display: flex; gap: 0.5rem; }
-</style>
