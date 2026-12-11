@@ -1,7 +1,7 @@
 ---
 /**
  * Google Analytics, always on (only rendered when PUBLIC_GA_ID is set).
- * IP addresses are anonymised. A browser "Global Privacy Control" signal is respected automatically.
+ * IP addresses are anonymised. No exceptions.
  */
 interface Props { gaId: string }
 const { gaId } = Astro.props;
@@ -11,7 +11,7 @@ const { gaId } = Astro.props;
 <script>
   const root = document.querySelector<HTMLElement>('[data-analytics]');
   const w = window as any;
-  if (root && (navigator as any).globalPrivacyControl !== true) {
+  if (root) {
     const id = root.dataset.ga!;
     const s = document.createElement('script');
     s.async = true;

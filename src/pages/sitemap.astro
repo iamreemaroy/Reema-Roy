@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import services from '../data/services.json';
+import { sortPosts } from '../lib/utils';
+import { blogTopics } from '../lib/blog';
+
+const posts = sortPosts(await getCollection('blog'));
+const projects = (await getCollection('projects')).sort((a, b) => (+b.data.year.slice(0, 4) - +a.data.year.slice(0, 4)) || a.data.order - b.data.order);
+const topics = blogTopics(posts);
+const main = [
+  ['Home', '/'], ['About', '/about/'], ['Services', '/services/'], ['Portfolio', '/portfolio/'], ['Blog', '/blog/'],
+  ['Resume', '/resume/'], ['Work With Me', '/work-with-me/'], ['Contact', '/contact/'], ['Search', '/search/'],
+];
+const legal = [['Privacy Policy', '/privacy/'], ['Terms of Use', '/terms/']];
+---
+<BaseLayout
+  title="Sitemap — All Pages on reemaroy.com"
+  description="A complete list of every page on reemaroy.com: services, portfolio case studies, blog articles by topic, resume, contact and legal pages."
+>
+  <PageHero crumbs={[{ label: 'Sitemap' }]}>
+    <h1>Site<em class="hl-grad">map</em></h1>
+    <p class="lead">Every page on this website in one place, so nothing is hard to find.</p>
+  </PageHero>
+
+  <section class="section map">
+    <div class="container">
+      <div class="map__grid">
+        <nav class="card map__card" aria-labelledby="m-main">
+          <h2 id="m-main">Main pages</h2>
+          <ul role="list">{main.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+        </nav>
+
+        <nav class="card map__card" aria-labelledby="m-services">
+          <h2 id="m-services">Services</h2>
+          <ul role="list">
+            <li><a href="/services/">All services</a></li>
+            {services.map((s) => <li><a href={`/services/#${s.id}`}>{s.name}</a></li>)}
+          </ul>
+        </nav>
+
+        <nav class="card map__card" aria-labelledby="m-portfolio">
+          <h2 id="m-portfolio">Portfolio</h2>
+          <ul role="list">
+            <li><a href="/portfolio/">All projects</a></li>
+            {projects.map((p) => <li><a href={`/portfolio/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </nav>
+
+        <nav class="card map__card" aria-labelledby="m-legal">
+          <h2 id="m-legal">Legal</h2>
+          <ul role="list">{legal.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+        </nav>
+
+        <nav class="card map__card map__card--wide" aria-labelledby="m-blog">
+          <h2 id="m-blog">Blog</h2>
+          <ul role="list" class="map__topics">
+            <li><a href="/blog/">All articles</a></li>
+            {topics.map((t) => <li><a href={t.href}>{t.label} <small>({t.count})</small></a></li>)}
+          </ul>
+          <ul role="list" class="map__articles">
+            {posts.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .map { padding-top: clamp(1.25rem, 3.5svh, 2.5rem); }
+  .map__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+  .map__card { display: grid; gap: 0.8rem; align-content: start; }
+  .map__card--wide { grid-column: 1 / -1; }
+  .map__card h2 { font-size: 1.3rem; }
+  .map__card ul { display: grid; gap: 0.15rem; padding: 0; margin: 0; list-style: none; }
+  .map__card a { display: inline-block; padding: 0.4rem 0; color: var(--navy); font-weight: 600; text-decoration: none; }
+  .map__card a:hover { color: var(--violet-700); text-decoration: underline; }
+  .map__card small { color: var(--text-muted); font-weight: 500; }
+  .map__topics { grid-template-columns: repeat(auto-fit, minmax(190px, max-content)); gap: 0.4rem 1.5rem; padding-bottom: 0.7rem !important; border-bottom: 1px solid var(--line); }
+  .map__articles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .map__articles a { font-weight: 500; }
+  @media (max-width: 900px) { .map__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .map__grid { grid-template-columns: 1fr; } .map__articles { grid-template-columns: 1fr; } .map__card a { padding: 0.6rem 0; } }
+</style>
