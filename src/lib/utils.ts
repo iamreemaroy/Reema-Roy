@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
 
 export const formatDate = (d: Date) =>
@@ -21,5 +22,7 @@ export const srcset = (base: string, widths: number[]) => widths.map((w) => `${b
 export const blogSrcset = (src?: string) => {
   if (!src || !src.startsWith('/assets/blog/img/') || !src.endsWith('.webp')) return undefined;
   const base = src.replace('/assets/blog/img/', '/assets/blog/img/sized/').replace(/\.webp$/, '');
+  // Images uploaded through the CMS have no generated sizes: use the original then.
+  if (!existsSync(`public${base}-480.webp`) || !existsSync(`public${base}-960.webp`)) return undefined;
   return `${base}-480.webp 480w, ${base}-960.webp 960w`;
 };
