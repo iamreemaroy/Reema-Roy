@@ -1,81 +1,114 @@
 ---
 slug: google-analytics-beginners-guide
-title: "Google Analytics - What, Why & How : Everything Every New User Should Know"
+title: "Google Analytics for Beginners: What, Why and How"
 seoTitle: "Google Analytics 4 for Beginners: A Simple Guide"
 description: "New to Google Analytics? Learn what it is, how GA4 works and why it matters, with simple setup steps and practical tips for beginners."
 date: 2025-09-02T12:59:00.000Z
 author: Reema Roy
 category: Website Development
 tags:
-  - Google Analytics  Google Analytics GA4  Google Analytics for beginners  GA4
-    setup guide  Website analytics tool  Google Analytics tutorial
+  - Google Analytics
+  - GA4
+  - Website analytics
+  - GA4 setup
+  - Beginners
 image: /assets/blog/img/google-analytics.webp
 imageAlt: "Cover image for “Google Analytics - What, Why & How : Everything
   Every New User Should Know”"
 featured: false
+updated: 2026-12-13T02:30:00.000Z
 ---
-## Introduction
 
-Google Analytics is a **free yet powerful analytics tool by Google** that tracks and reports website traffic, user behavior, and key performance indicators like bounce rate, session duration, visitor count, and demographics. It integrates seamlessly with platforms like Google Ads and social networks—making it invaluable for SEO, content optimization, and marketing strategies.
+Google Analytics is a free tool that shows how people find and use your website or app: how many visit, where they come from, what they view and which actions they take. The current version is Google Analytics 4 (GA4).
 
-## What is Google Analytics?
+## From Universal Analytics to GA4
 
-At its core, Google Analytics provides insights into:
+The older version, Universal Analytics, organised data mainly around sessions. It stopped processing new data in July 2023. GA4 records **events** instead: a page view, a scroll, a download and a purchase are all events. One property can cover both a website and an app.
 
-* **Pageviews**, **sessions**, and **user demographics**
-* Device types, referral sources, and user locations
-* Real-time and historical data access 
+## The words you will meet
 
-Originally launched after Google acquired Urchin, Google Analytics was made free, revolutionizing site analytics for webmasters.
+| Term | Meaning |
+|---|---|
+| Event | Something that happened, such as a click or page view |
+| Key event | An event you mark as important, such as a contact form sent |
+| Session | A period during which someone uses your site |
+| Engaged session | A session longer than 10 seconds, with a key event, or with 2 or more page views |
+| Engagement rate | The share of sessions that were engaged |
+| Bounce rate | The share of sessions that were not engaged |
 
-## Evolution: From Universal Analytics to GA4
+These definitions come from [Google's engagement rate help page](https://support.google.com/analytics/answer/12195621). What older guides call "conversions" inside Analytics are now [key events](https://support.google.com/analytics/answer/9267568).
 
-**Universal Analytics (UA)**, the older version, was session-based, focusing on web-only data. As of July 1, 2023, UA stopped processing new data—Google Analytics 4 (GA4) took over as the default platform.
+## Who counts as a user?
 
-### GA4 Highlights:
+[Google describes several user measures](https://support.google.com/analytics/answer/12253918):
 
-* Event-based tracking (everything is an event—clicks, page scrolls, conversions)
-* Unified tracking across websites and apps in one property
-* Enhanced privacy features, predictive metrics, and integration with tools like BigQuery 
-* Better suited for modern multi-platform analytics needs
+- **Total users:** everyone who triggered any event in the period.
+- **Active users:** those who engaged with the site or app.
+- **New users:** people visiting for the first time.
+- **Returning users:** people who had started at least one earlier session.
 
-## Why Use Google Analytics?
+Because these are counted differently, they will not always add up neatly. That is normal.
 
-1. **It's Free:** Accessible to businesses of all sizes without cost.
-2. **Comprehensive Insight Suite:** From demographics and behavior to conversions and campaign ROI.
-3. **Highly Customizable:** You can set custom events, dashboards, and measurement strategies tailored to your needs.
-4. **Cross-Platform Tracking:** GA4 bridges website and app analytics into a unified view.
-5. **Seamless Integrations:** Works well with Google Ads, Search Console, and Looker Studio for data visualization.
+## How to set it up
 
-## How It Works: Core Concepts
+Following [Google's setup guide](https://support.google.com/analytics/answer/9304153):
 
-* **Tracking Setup:** GA adds a JavaScript snippet or integrates via Tag Manager to your site, placing cookies to monitor behavior.
-* **Event-Based Model:** GA4 replaces UA’s session model with an event-driven model, where every interaction (scroll, click, purchase) is tracked as an “event”.
-* **User Metrics Breakdown:**
-* **Total Users:** Unique users engaging with your site/app during a timeframe
-* **Active Users:** Users who had engaged sessions (e.g., 10+ seconds duration, conversions) 
-* **New Users:** First-time visitors generating first_visit or first_open events 
-* **Returning Users:** Users with existing GA cookies who revisit within the timeframe
+1. Go to analytics.google.com and create an account.
+2. Create a property, choosing your time zone and currency.
+3. Add a **web data stream** with your website address.
+4. Install the Google tag immediately after the `<head>` on every page, or add it through Google Tag Manager or your website platform.
+5. Check the Realtime report. Data can take up to 30 minutes to start appearing.
 
-**Note:** In GA4, a user might appear as both new and returning depending on the date range due to how cookies and reporting structures work.
+## Turn on enhanced measurement
 
-## Getting Started: Setup Steps
+[Enhanced measurement](https://support.google.com/analytics/answer/9216061) collects common actions without extra code, including page views, scrolls to near the bottom of a page, clicks to other websites, site searches, video plays, file downloads and form interactions. Check which options are on, so you know what you are collecting.
 
-1. **Create a GA4 Property** in the Admin panel of Google Analytics.
-2. **Configure a Data Stream**—whether for a website or app.
-3. **Install Tracking:**
-4. Add measurement code directly or use Google Tag Manager.
-5. **Enable Enhanced Measurement** (auto-tracking for scrolls, videos, site search).
-6. **Set Up Custom Events** and conversions to track business goals (form fills, purchases).
-7. **Test in DebugView** and check real-time reports to confirm data flow.
+## Privacy comes first
 
-## Common Newbie Questions (FAQ)
+Analytics uses cookies. Tell visitors what you collect in your privacy policy, ask for consent where the law requires it, and never send names, email addresses or other personal details into Analytics.
 
-* **Is GA4 free?** Yes, the standard version is completely free. Premium GA360 is also available for enterprise users.
-* **Should I still use UA?** No, UA is discontinued; GA4 is now the standard and future-proof version.
-* **Why do numbers differ?** Definitions of “new,” “active,” and “returning” users differ depending on date ranges and cookie states.
-* **Can I integrate with Looker or custom reports?** Absolutely. Use Looker Studio for flexible visualization with GA data.
+## A worked example
 
-## Final Thoughts
+A freelance designer wants to know which pages bring enquiries. They set up GA4 and mark the "contact form sent" event as a key event. After a month, they see that a portfolio page gets modest traffic but leads to many of the enquiries, while a popular blog post leads to none. They link to the portfolio from that post and check again the following month.
 
-Google Analytics (especially GA4) is now an indispensable, free tool for capturing a full spectrum of user behavior across web and app platforms. Its shift to an event-driven model offers richer, customizable insights—perfect for data-driven growth in today’s landscape.
+The lesson: decide what success looks like first, then measure it.
+
+## Reports to open first
+
+- **Realtime:** confirms that data is arriving and shows current activity.
+- **Acquisition:** shows the channels that bring visitors, such as search, social media, referrals or direct visits.
+- **Engagement:** shows which pages and events people interact with.
+
+Menu names can differ between accounts, so use the search box in Analytics if you cannot find one.
+
+## Beginner mistakes to avoid
+
+- Installing the tag twice, which can count page views twice.
+- Marking too many events as key events, so none of them stands out.
+- Forgetting to check the site again after a redesign or platform change.
+- Reading one day of numbers as a trend. Compare weeks or months instead.
+
+## A simple weekly check
+
+- Where did visitors come from?
+- Which pages did they land on?
+- Were key events recorded?
+- Did anything change sharply, and why?
+- What is one thing to improve this week?
+
+## Common questions
+
+**Is GA4 free?** Yes, the standard version is free. A paid enterprise version, Analytics 360, also exists.
+
+**Why do numbers differ from other tools?** Tools define visits and users differently, and cookie choices and blockers affect what gets recorded.
+
+**Can I make my own reports?** Yes. You can customise reports in Analytics, or connect it to Google's Data Studio (called Looker Studio for a few years).
+
+**Does it replace Search Console?** No. Search Console shows how your site appears in Google Search. Analytics shows what people do after they arrive. They work well together.
+
+## Sources
+
+- [Analytics Help: set up Analytics for a website](https://support.google.com/analytics/answer/9304153)
+- [Analytics Help: user metrics](https://support.google.com/analytics/answer/12253918)
+- [Analytics Help: engagement rate and bounce rate](https://support.google.com/analytics/answer/12195621)
+- [Analytics Help: enhanced measurement](https://support.google.com/analytics/answer/9216061)
