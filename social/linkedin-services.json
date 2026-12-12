@@ -20,7 +20,7 @@
   {
     "id": "strategy",
     "date": "2026-12-22T12:30:00.000Z",
-    "approved": false,
+    "approved": true,
     "title": "Digital strategy and consulting",
     "summary": "Understand what to fix, what to build and in what order.",
     "link": "/services/#digital-strategy",
