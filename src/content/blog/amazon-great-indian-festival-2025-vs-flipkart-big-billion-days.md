@@ -112,6 +112,6 @@ Both sales are positioned to be *mega* — huge discounts, wide product range, p
 
 - - -
 
-**Affiliate Disclosure:** This article contains affiliate links. If you click through and make a purchase, I may earn a small commission at no extra cost to you. This helps support Reema Roy and keeps this content free.
+**Affiliate Disclosure:** This article contains affiliate links. If you click through and make a purchase, I may earn a small commission at no extra cost to you. This helps support this website and keeps this content free.
 
 - - -

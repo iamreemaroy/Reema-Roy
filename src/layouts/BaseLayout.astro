@@ -29,7 +29,8 @@ const { prevUrl, nextUrl, title, description, image = '/images/og-default.jpg', 
 
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/').replace(/^\/404\/$/, '/404/'), site.url).href;
 const ogImage = new URL(image, site.url).href;
-const fullTitle = title.includes('Reema Roy') ? title : `${title} | Reema Roy`;
+// Article titles carry the name only when the article is about Reema.
+const fullTitle = type === 'article' || title.includes('Reema Roy') ? title : `${title} | Reema Roy`;
 
 const personLd = {
   '@context': 'https://schema.org',
