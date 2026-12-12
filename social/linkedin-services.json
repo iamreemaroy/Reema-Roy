@@ -1,8 +1,8 @@
 [
   {
     "id": "website",
-    "date": "2026-12-15T02:30:00.000Z",
-    "approved": false,
+    "date": "2026-12-15T12:30:00.000Z",
+    "approved": true,
     "title": "Website development and migration",
     "summary": "Planning, building and moving websites that are fast and easy to maintain.",
     "link": "/services/#website-platforms",
@@ -10,7 +10,7 @@
   },
   {
     "id": "delivery",
-    "date": "2026-12-18T02:30:00.000Z",
+    "date": "2026-12-18T12:30:00.000Z",
     "approved": false,
     "title": "Technical project and product delivery",
     "summary": "Clear scope, honest timelines and teams that stay aligned.",
@@ -19,7 +19,7 @@
   },
   {
     "id": "strategy",
-    "date": "2026-12-22T02:30:00.000Z",
+    "date": "2026-12-22T12:30:00.000Z",
     "approved": false,
     "title": "Digital strategy and consulting",
     "summary": "Understand what to fix, what to build and in what order.",
@@ -28,7 +28,7 @@
   },
   {
     "id": "automation",
-    "date": "2026-12-29T02:30:00.000Z",
+    "date": "2026-12-29T12:30:00.000Z",
     "approved": false,
     "title": "AI and business automation",
     "summary": "Practical experiments that save time without overcomplicating your tools.",
