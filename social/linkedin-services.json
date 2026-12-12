@@ -11,7 +11,7 @@
   {
     "id": "delivery",
     "date": "2026-12-18T12:30:00.000Z",
-    "approved": false,
+    "approved": true,
     "title": "Technical project and product delivery",
     "summary": "Clear scope, honest timelines and teams that stay aligned.",
     "link": "/services/#project-delivery",
