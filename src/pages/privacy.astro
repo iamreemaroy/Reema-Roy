@@ -3,39 +3,42 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import site from '../data/site.json';
 const ga = !!import.meta.env.PUBLIC_GA_ID;
 ---
-<LegalLayout title="Privacy Policy" description="How reemaroy.com handles personal information submitted through the contact form, analytics and third-party links." updated="12 December 2026">
-  <p>This policy explains what information reemaroy.com (“the website”, operated by Reema Roy, Hyderabad, India) collects, why, and what choices you have.</p>
+<LegalLayout title="Privacy Policy" description="How reemaroy.com collects and uses information: the contact form, Google Analytics cookies, affiliate links, third-party services and your rights." updated="12 December 2026">
+  <p>This policy explains what information reemaroy.com (“the website”) collects, why, and what choices you have. The website is run by me, Reema Roy, an individual based in Hyderabad, India. You can reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
   <h2 id="contact-form">Information you send me</h2>
-  <p>When you use the contact form, you provide your name, email address, subject, enquiry type, optional budget range and message. This information is used only to read and reply to your enquiry.</p>
-  <p>Form submissions are delivered to my inbox by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>, a form-to-email service, which processes the submission in order to send it. The message is then stored in my email account. I don’t sell, rent or share your details, and I don’t add you to any mailing list.</p>
-  <p>You can also email me directly at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-
-  <p>Your message is kept only as long as needed to handle your enquiry and for my records. You can ask me to delete it at any time. Web3Forms may process the submission on servers outside India.</p>
+  <p>When you use the contact form, you give me your name, email address, subject, enquiry type, an optional budget range and your message. The form also records the page address you sent it from. I use this only to read and reply to your enquiry.</p>
+  <p>The form is delivered to my inbox by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>, a form-to-email service, which processes your submission in order to send it and may do so on servers outside India. The message is then stored in my email account. I keep it only as long as needed to handle your enquiry and for my records, and you can ask me to delete it at any time. I don’t sell, rent or share your details, and I don’t add you to any mailing list.</p>
 
   <h2 id="analytics">Analytics and cookies</h2>
   {ga ? (
-    <p>The website uses Google Analytics to understand which pages are visited. It sets cookies that help count visitors, and your IP address is anonymised. I don’t use it for advertising. You can block it with Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">opt-out add-on</a>. Google’s use of this data is described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.</p>
+    <>
+      <p>The website uses Google Analytics (GA4) to understand which pages are visited and how people find the website. It sets cookies (named <code>_ga</code> and <code>_ga_…</code>, which last up to two years) and collects information such as the pages you view, your browser and device type, your approximate location (for example your country or city) and how you arrived. Your IP address is anonymised. This information is not used to identify you personally, and I don’t use it for advertising.</p>
+      <p>Google processes this data on its servers, which may be outside India, and keeps it for the period set in my Analytics account. Google’s use of the data is described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>. You can block Google Analytics on all websites with Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">browser add-on</a> or your browser’s tracking settings.</p>
+    </>
   ) : (
-    <p>The website currently does not use analytics or advertising cookies. If analytics are added in future, they will only load after you give consent and this policy will be updated.</p>
+    <p>The website currently does not use analytics or advertising cookies. If analytics are added in future, this policy will be updated.</p>
   )}
-  <p>The website may store a small preference in your browser (for example, your cookie choice). This is not used to identify you.</p>
+  <p>Apart from analytics, the website does not set any cookies of its own and does not store information in your browser.</p>
 
   <h2>Advertising</h2>
-  <p>The website does not currently show third-party advertising. If I add advertising in future (for example Google AdSense), advertising partners may use cookies to show and measure ads. I will update this policy before that happens and ask for your consent where the law requires it.</p>
+  <p>The website does not currently show third-party advertising. If I add advertising in future (for example Google AdSense), advertising partners may use cookies to show and measure ads. I will update this policy before that happens.</p>
+
+  <h2>Affiliate links and third-party content</h2>
+  <p>Some links in articles are affiliate links (for example, to Amazon). If you click one, the other website may set its own cookies so that a purchase can be credited to me. I do not receive your personal details from them. Other links lead to websites run by other people, which have their own privacy policies.</p>
+  <p>Some pages show video thumbnails from YouTube. Loading these images means your browser connects to YouTube’s servers.</p>
 
   <h2>Hosting and server logs</h2>
   <p>The website is hosted on GitHub Pages and served through Cloudflare. Like most hosting providers, they may process technical information such as your IP address and browser type to deliver and protect the website.</p>
 
-  <h2>Third-party content and links</h2>
-  <p>Some pages show thumbnails from YouTube. Loading these images means your browser connects to that service. Links to other websites are governed by those websites’ own privacy policies.</p>
-  <p>Some links in articles are affiliate links (for example, Amazon). If you click one, the other website may set its own cookies so that a purchase can be credited to me. I do not receive your personal details from them.</p>
+  <h2>Security</h2>
+  <p>I take reasonable steps to protect the information you send me, but no method of sending or storing information online is completely secure.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask me to access, correct or delete the personal information you have sent me through the contact form by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. I will respond within a reasonable time. I aim to handle personal information in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023. If you are not satisfied with my response, you can raise a complaint with the relevant data protection authority.</p>
 
   <h2>Children</h2>
   <p>This website is meant for adults and is not directed at children under 18. I do not knowingly collect personal information from children.</p>
-
-  <h2>Your rights</h2>
-  <p>You can ask me to access, correct or delete the personal information you’ve sent through the contact form by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. I’ll respond within a reasonable time. I aim to handle personal information in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the updated version will be published on this page with a new “last updated” date.</p>
