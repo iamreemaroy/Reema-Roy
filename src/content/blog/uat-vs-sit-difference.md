@@ -11,6 +11,7 @@ tags:
   - SIT
   - Software testing
   - Release management
+linkedin: "Passing system testing doesn't mean users can do their job with it.\n\nWhat SIT and UAT each check, and why you need both:"
 image: /assets/blog/img/uat-vs-sit-difference.webp
 imageAlt: "Illustrated cover: UAT vs SIT: What Each Test Stage Is For"
 ---

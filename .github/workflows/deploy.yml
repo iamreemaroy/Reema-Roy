@@ -45,3 +45,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Only the daily 09:00 IST run posts, so an ordinary site update never posts twice.
+  linkedin:
+    needs: deploy
+    if: github.event_name == 'schedule'
+    uses: ./.github/workflows/linkedin.yml
+    secrets: inherit

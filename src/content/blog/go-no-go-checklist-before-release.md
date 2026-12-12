@@ -11,6 +11,7 @@ tags:
   - Release management
   - Software delivery
   - Checklist
+linkedin: "Release day is a bad time to discover that everyone assumed someone else had checked.\n\nA short go/no-go checklist, with who decides and how to plan a rollback:"
 image: /assets/blog/img/go-no-go-checklist-before-release.webp
 imageAlt: "Illustrated cover: Go/No-Go Checklist Before a Software Release"
 ---

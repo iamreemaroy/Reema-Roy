@@ -1,0 +1,38 @@
+[
+  {
+    "id": "website",
+    "date": "2026-12-15T02:30:00.000Z",
+    "approved": false,
+    "title": "Website development and migration",
+    "summary": "Planning, building and moving websites that are fast and easy to maintain.",
+    "link": "/services/#website-platforms",
+    "text": "A website can look fine and still be hard to grow. And a rushed move to a new platform can break pages and hurt search visibility.\n\nI help founders and small businesses plan, build and migrate websites that are fast and easy to maintain.\n\nPlanning a rebuild or a move? Send me a message.\n\n#Websites #WebsiteMigration #SmallBusiness"
+  },
+  {
+    "id": "delivery",
+    "date": "2026-12-18T02:30:00.000Z",
+    "approved": false,
+    "title": "Technical project and product delivery",
+    "summary": "Clear scope, honest timelines and teams that stay aligned.",
+    "link": "/services/#project-delivery",
+    "text": "Projects often slip because of unclear scope, shifting timelines and teams that aren't aligned.\n\nI help with planning, scope, stakeholder coordination and risk, so delivery is easier to predict.\n\nIf you're managing developers or vendors and need structure, let's talk.\n\n#ProjectManagement #ProductDelivery #Startups"
+  },
+  {
+    "id": "strategy",
+    "date": "2026-12-22T02:30:00.000Z",
+    "approved": false,
+    "title": "Digital strategy and consulting",
+    "summary": "Understand what to fix, what to build and in what order.",
+    "link": "/services/#digital-strategy",
+    "text": "Many businesses know something isn't working, but not what to fix first.\n\nI help you work that out before you spend: website audits, platform selection and a practical digital roadmap.\n\nNot sure where to start? Send me a message.\n\n#DigitalStrategy #Founders #SmallBusiness"
+  },
+  {
+    "id": "automation",
+    "date": "2026-12-29T02:30:00.000Z",
+    "approved": false,
+    "title": "AI and business automation",
+    "summary": "Practical experiments that save time without overcomplicating your tools.",
+    "link": "/services/#ai-automation",
+    "text": "Repetitive work eats hours, and it isn't always clear where AI helps and where it just adds noise.\n\nI help small teams try practical automation and no-code tools, starting with one task worth improving.\n\nWhich task would you hand off first?\n\n#Automation #AI #Productivity"
+  }
+]

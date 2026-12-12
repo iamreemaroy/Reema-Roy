@@ -11,6 +11,7 @@ tags:
   - Project management
   - Status report
   - Risk management
+linkedin: "AI can draft a status report in seconds. It can also invent a date that sounds completely believable.\n\nPrompts that reduce the guessing, plus what to check:"
 image: /assets/blog/img/ai-prompts-for-status-reports-and-risk-logs.webp
 imageAlt: "Illustrated cover: AI Prompts for Status Reports and Risk Logs"
 ---

@@ -1,0 +1,40 @@
+# Posts new articles and approved services posts to LinkedIn. See docs/LINKEDIN.md.
+name: LinkedIn post
+
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Article address to post (leave empty for what is due today)'
+        required: false
+      service:
+        description: 'Or a services post id'
+        required: false
+      dry_run:
+        description: 'Only show the post, do not send it'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          set -- 
+          if [ -n "$SLUG" ]; then set -- "$@" --slug "$SLUG"; fi
+          if [ -n "$SERVICE" ]; then set -- "$@" --service "$SERVICE"; fi
+          if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
+          node scripts/linkedin-post.mjs "$@"
+        env:
+          SLUG: ${{ inputs.slug }}
+          SERVICE: ${{ inputs.service }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}

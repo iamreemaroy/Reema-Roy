@@ -11,6 +11,7 @@ tags:
   - 302 redirect
   - Technical SEO
   - Website management
+linkedin: "301 or 302? One question settles most cases: is the old address coming back?\n\nRedirects explained for site owners:"
 image: /assets/blog/img/301-vs-302-redirects-explained.webp
 imageAlt: "Illustrated cover: 301 vs 302 Redirects Explained for Site Owners"
 ---

@@ -11,6 +11,7 @@ tags:
   - Project communication
   - RAG status
   - Project templates
+linkedin: "A status report should tell the reader three things fast: are we on track, what changed and what do you need from me?\n\nA one-page template:"
 image: /assets/blog/img/weekly-project-status-report.webp
 imageAlt: "Illustrated cover: How to Write a Weekly Project Status Report"
 ---

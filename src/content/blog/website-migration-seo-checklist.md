@@ -11,6 +11,7 @@ tags:
   - Technical SEO
   - Redirects
   - Search Console
+linkedin: "Moving your website? The traffic you lose is usually decided before launch day.\n\nA migration checklist covering URL mapping, redirects and testing:"
 image: /assets/blog/img/website-migration-seo-checklist.webp
 imageAlt: "Illustrated cover: Website Migration Checklist: Protect Your SEO"
 ---

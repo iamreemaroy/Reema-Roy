@@ -11,6 +11,7 @@ tags:
   - Risk management
   - Project management
   - Project templates
+linkedin: "Risks, assumptions, issues and dependencies get lost when they live in people's heads. A RAID log keeps them in one place.\n\nA simple guide with a template:"
 image: /assets/blog/img/raid-log-guide-with-template.webp
 imageAlt: "Cover reading RAID Log: A Simple Guide With a Template"
 ---

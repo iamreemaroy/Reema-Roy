@@ -35,7 +35,7 @@ const problems = [
   (words < 750 || words > 2000) && `length must be 750-2000 words (${words})`,
   (d.image !== cover.slice('public'.length) || !d.imageAlt) && 'cover image path or description missing',
   files.some((f) => !existsSync(f)) && 'cover files missing: run scripts/make-cover.mjs',
-  /\bReema\b/i.test([d.title, d.seoTitle, d.description, d.imageAlt, body].join(' ')) && "uses the owner's name",
+  /\bReema\b/i.test([d.title, d.seoTitle, d.description, d.imageAlt, d.linkedin, body].join(' ')) && "uses the owner's name",
   /\b(MSD|Merck)\b/.test(text) && 'mentions the employer',
   /\b(I|I'm|I've|I'd|my|My)\b|I’(m|ve|d)\b/.test(prose) && 'claims personal experience (first person)',
   /<\/?[a-zA-Z]/.test(prose.replace(/`[^`\n]*`/g, '')) && 'contains raw HTML',
