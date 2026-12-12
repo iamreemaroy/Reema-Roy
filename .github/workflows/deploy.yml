@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '30 3 * * 1' # weekly rebuild (Mondays 09:00 IST) to refresh YouTube videos
+    - cron: '30 3 * * *' # daily 09:00 IST: publishes scheduled articles and refreshes YouTube videos
 
 permissions:
   contents: read

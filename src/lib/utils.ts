@@ -11,7 +11,7 @@ export const readingTime = (text = '') => {
 };
 
 export const sortPosts = (posts: CollectionEntry<'blog'>[]) =>
-  posts.filter((p) => !p.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  posts.filter((p) => !p.data.draft && p.data.date.valueOf() <= Date.now()).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 export const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
