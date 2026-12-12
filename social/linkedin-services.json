@@ -29,7 +29,7 @@
   {
     "id": "automation",
     "date": "2026-12-29T12:30:00.000Z",
-    "approved": false,
+    "approved": true,
     "title": "AI and business automation",
     "summary": "Practical experiments that save time without overcomplicating your tools.",
     "link": "/services/#ai-automation",
