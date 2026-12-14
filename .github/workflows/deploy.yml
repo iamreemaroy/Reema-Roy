@@ -51,4 +51,6 @@ jobs:
     needs: deploy
     if: github.event_name == 'schedule'
     uses: ./.github/workflows/linkedin.yml
+    with:
+      only: articles
     secrets: inherit

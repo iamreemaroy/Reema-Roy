@@ -5,7 +5,7 @@ import { sortPosts } from '../../lib/utils';
 import { blogTopics, PER_PAGE } from '../../lib/blog';
 
 const all = sortPosts(await getCollection('blog'));
-const featured = all.find((p) => p.data.featured) ?? all[0];
+const featured = all[0]; // newest published article
 const rest = all.filter((p) => p !== featured);
 const totalPages = Math.max(1, Math.ceil(rest.length / PER_PAGE));
 ---

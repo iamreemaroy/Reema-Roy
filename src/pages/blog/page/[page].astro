@@ -6,7 +6,7 @@ import { blogTopics, PER_PAGE } from '../../../lib/blog';
 
 export async function getStaticPaths() {
   const all = sortPosts(await getCollection('blog'));
-  const featured = all.find((p) => p.data.featured) ?? all[0];
+  const featured = all[0]; // newest published article
   const rest = all.filter((p) => p !== featured);
   const totalPages = Math.ceil(rest.length / PER_PAGE);
   return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => i + 2).map((n) => ({

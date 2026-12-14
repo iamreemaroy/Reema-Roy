@@ -152,11 +152,11 @@ const nums = Array.from({ length: totalPages }, (_, i) => i + 1);
   .topics .filter { min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
   .topics .filter[aria-current='page'] { background: var(--grad-button); color: #fff; border-color: transparent; }
 
-  .latest { display: grid; grid-template-columns: 1.1fr 1fr; border-radius: var(--radius-xl); overflow: hidden; background: var(--grad-night); color: #d4cbee; box-shadow: var(--shadow-lg); position: relative; transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
+  .latest { display: grid; grid-template-columns: 1.35fr 1fr; border-radius: var(--radius-xl); overflow: hidden; background: var(--grad-night); color: #d4cbee; box-shadow: var(--shadow-lg); position: relative; transition: transform var(--dur) var(--ease), box-shadow var(--dur); }
   .latest:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
   .latest :global(.card__link)::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   .latest :global(.card__link) { color: inherit; text-decoration: none; }
-  .latest__media { position: relative; min-height: 280px; background: var(--violet-700); overflow: hidden; }
+  .latest__media { position: relative; aspect-ratio: 16 / 9; align-self: center; background: var(--violet-700); overflow: hidden; }
   .latest__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
   .latest:hover .latest__media img { transform: scale(1.04); }
   .latest__body { padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.8rem; align-content: center; justify-items: start; }
@@ -172,7 +172,7 @@ const nums = Array.from({ length: totalPages }, (_, i) => i + 1);
   .blog-count { margin: 0; color: var(--text-muted); font-size: var(--fs-sm); }
   .blog-list > li { display: flex; }
   .blog-list > li > :global(*) { flex: 1; }
-  @media (max-width: 860px) { .latest { grid-template-columns: 1fr; } .latest__media { min-height: 0; aspect-ratio: 16 / 9; } }
+  @media (max-width: 860px) { .latest { grid-template-columns: 1fr; } }
   .pager { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.25rem; }
   .pager__nums { display: flex; gap: 0.4rem; padding: 0; margin: 0; list-style: none; }
   .pager__num { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--violet-200); background: #fff; color: var(--violet-800); font-weight: 700; text-decoration: none; transition: background-color var(--dur), color var(--dur); }

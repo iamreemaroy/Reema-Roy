@@ -2,7 +2,13 @@
 name: LinkedIn post
 
 on:
+  schedule:
+    - cron: '30 12 * * *' # 18:00 IST: services posts, well apart from the 09:00 article
   workflow_call:
+    inputs:
+      only:
+        type: string
+        required: false
   workflow_dispatch:
     inputs:
       slug:
@@ -27,13 +33,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
       - run: |
           set -- 
           if [ -n "$SLUG" ]; then set -- "$@" --slug "$SLUG"; fi
           if [ -n "$SERVICE" ]; then set -- "$@" --service "$SERVICE"; fi
+          if [ -n "$ONLY" ]; then set -- "$@" --only "$ONLY"; fi
           if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
           node scripts/linkedin-post.mjs "$@"
         env:
+          ONLY: ${{ inputs.only || (github.event_name == 'schedule' && 'services') || '' }}
           SLUG: ${{ inputs.slug }}
           SERVICE: ${{ inputs.service }}
           DRY_RUN: ${{ inputs.dry_run }}
