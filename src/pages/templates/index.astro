@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import raid from '../../../public/assets/templates/raid-log.csv?raw';
+import gonogo from '../../../public/assets/templates/go-no-go-checklist.csv?raw';
+import status from '../../../public/assets/templates/weekly-status-report.csv?raw';
+
+// The little previews show the real rows of each download.
+const rows = (csv: string) => csv.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map((line) => [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"')));
+const preview = (csv: string, cols: number[]) => rows(csv).slice(0, 5).map((r) => cols.map((c) => r[c]));
+
+const templates = [
+  { file: 'raid-log', name: 'RAID log', text: 'Track risks, assumptions, issues and dependencies in one list.', guide: 'raid-log-guide-with-template', icon: 'target', accent: 'violet', table: preview(raid, [0, 1, 8]) },
+  { file: 'go-no-go-checklist', name: 'Go/No-Go checklist', text: 'Decide whether a release is ready, with evidence and an owner for each check.', guide: 'go-no-go-checklist-before-release', icon: 'check', accent: 'magenta', table: preview(gonogo, [0, 3]) },
+  { file: 'weekly-status-report', name: 'Weekly status report', text: 'A one-page Red, Amber, Green update for stakeholders.', guide: 'weekly-project-status-report', icon: 'briefcase', accent: 'indigo', table: preview(status, [0, 1]) },
+];
+// Public address of the Brevo signup form (adds to the “Templates” list). Not a secret.
+const brevo = 'https://b87b9ce9.sibforms.com/serve/MUIFAIGoxWA2RcbabxgE4ddUDLAUQLO_UhEwpUwMHTgd6hIDiAstWtdqNHZsFteUB1MAYUKHXQI9IMBxsPSqcsikcYRgkA8kn5uqjwBiMIsOVQwv4dBWhIvwn7Qt2D7X98-AX75GTAmLQnBwDKKMBnNxAYnPnS3WoVaGCcpMhnL-ONt5NV6-75xflMNZo20UbezJ0HN9fOyR5-fVAQ==';
+---
+<BaseLayout title="Free Project Templates — RAID Log, Go/No-Go, Status Report" description="Free downloadable project templates: a RAID log, a go/no-go checklist and a weekly status report. They open in Excel or Google Sheets.">
+  <PageHero crumbs={[{ label: 'Free templates' }]}>
+    <h1>Free <em class="hl-grad">project templates</em></h1>
+    <p class="lead">Download and use them straight away. They open in Excel or Google Sheets, with example rows you can replace.</p>
+    <ul class="tp-points" role="list">{['No signup needed', 'Excel and Google Sheets', 'Example rows included'].map((t) => <li><Icon name="check" size={16} /> {t}</li>)}</ul>
+    <div slot="aside" class="tp-stack" aria-hidden="true">
+      {templates.map((t, i) => <div class="tp-sheet" style={`--i:${i}`} data-accent={t.accent}><span><Icon name={t.icon} size={18} /></span><strong>{t.name}</strong><i></i><i></i><i></i></div>)}
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <ul class="tp-grid" role="list">
+        {templates.map((t) => (
+          <li class="card tp-card" data-accent={t.accent}>
+            <div class="tp-preview">
+              <table>
+                <thead><tr>{t.table[0].map((c) => <th>{c}</th>)}</tr></thead>
+                <tbody>{t.table.slice(1).map((r) => <tr>{r.map((c) => <td><span class:list={['cell', ['Green', 'Amber', 'Red', 'Open', 'In progress'].includes(c) && `pill pill--${c.split(' ')[0].toLowerCase()}`]}>{c}</span></td>)}</tr>)}</tbody>
+              </table>
+            </div>
+            <div class="tp-body">
+              <h2><span class="tp-ic"><Icon name={t.icon} size={20} /></span> {t.name}</h2>
+              <p>{t.text}</p>
+              <div class="tp-actions">
+                <a class="btn btn--primary" href={`/assets/templates/${t.file}.csv`} download>Download free</a>
+                <a class="link-arrow" href={`/blog/${t.guide}/`}>How to use it <Icon name="arrow" size={16} /></a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="tp-band">
+        <div>
+          <h2>Get new templates <em>by email</em></h2>
+          <p>Leave your email and I’ll send new templates when they are ready. Ask to be removed at any time.</p>
+        </div>
+        <form class="tp-form" data-signup data-action={brevo} novalidate>
+          <div class="tp-row">
+            <label class="sr-only" for="tp-email">Email</label>
+            <input id="tp-email" class="input" type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="160" />
+            <button class="btn btn--primary" type="submit">Sign up</button>
+          </div>
+          <label class="tp-ok"><input type="checkbox" required /> <span>Yes, email me new templates. See the <a href="/privacy/">privacy policy</a>.</span></label>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <p class="tp-msg" role="status" data-msg data-email={site.email}></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-signup]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const button = form.querySelector('button')!;
+    const data = new FormData(form);
+    if (data.get('botcheck')) return;
+    // Say what is missing in the page itself, where it is easy to see.
+    const email = form.querySelector<HTMLInputElement>('#tp-email')!;
+    if (!email.value.trim() || !email.validity.valid) { msg.textContent = 'Please enter your full email address, like name@example.com.'; email.focus(); return; }
+    const ok = form.querySelector<HTMLInputElement>('.tp-ok input')!;
+    if (!ok.checked) { msg.textContent = 'Please tick the box above, then press Sign up.'; ok.focus(); return; }
+    msg.textContent = 'Sending…';
+    const fail = () => { msg.textContent = `Sorry, that didn’t send. Please email ${msg.dataset.email}.`; };
+    button.disabled = true;
+    try {
+      const body = new FormData();
+      body.set('EMAIL', email.value.trim());
+      body.set('email_address_check', '');
+      body.set('locale', 'en');
+      const res = await fetch(`${form.dataset.action}?isAjax=1`, { method: 'POST', body });
+      if (!res.ok || !(await res.json()).success) return fail();
+      form.reset();
+      msg.textContent = 'Thank you, you’re on the list.';
+    } catch { fail(); } finally { button.disabled = false; }
+  });
+</script>
+<style>
+  .tp-points { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .tp-points li { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.85rem; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--violet-200); font-size: var(--fs-sm); font-weight: 650; color: var(--violet-800); }
+
+  .tp-stack { position: relative; height: 230px; }
+  .tp-sheet { position: absolute; width: 62%; left: calc(var(--i) * 19%); top: calc(var(--i) * 34px); display: grid; gap: 0.55rem; padding: 1rem; border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-lg); rotate: calc((var(--i) - 1) * 5deg); animation: tpfloat 5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.6s); }
+  .tp-sheet span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--acc); color: #fff; }
+  .tp-sheet strong { font-size: 0.9rem; color: var(--navy); }
+  .tp-sheet i { display: block; height: 8px; border-radius: 4px; background: var(--acc-soft); }
+  .tp-sheet i:last-child { width: 60%; }
+  @keyframes tpfloat { 50% { translate: 0 -8px; } }
+  @media (max-width: 900px) { .tp-stack { display: none; } }
+
+  .tp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .tp-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .tp-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .tp-preview { height: 210px; overflow: hidden; padding: 1.1rem 1.1rem 0; background: var(--acc-soft); }
+  .tp-preview table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: var(--shadow-md); font-size: 0.78rem; }
+  .tp-preview th { background: var(--acc); color: #fff; text-align: left; padding: 0.5rem 0.65rem; }
+  .tp-preview td { padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .pill { font-weight: 700; }
+  .pill--green { color: var(--success); } .pill--amber { color: #9a5b00; } .pill--red { color: var(--danger); } .pill--open, .pill--in { color: var(--violet-700); }
+  .tp-body { flex: 1; display: flex; flex-direction: column; gap: 0.7rem; padding: 1.25rem; }
+  .tp-body h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; }
+  .tp-ic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--acc); color: #fff; }
+  .tp-body p { flex: 1; }
+  .tp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+
+  .tp-band { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: var(--radius-xl); background: var(--grad-brand); color: #f6efff; box-shadow: var(--shadow-lg); }
+  .tp-band h2 { color: #fff; }
+  .tp-band h2 em { color: var(--pink-300); font-weight: 500; }
+  .tp-band p { margin: 0.6rem 0 0; }
+  .tp-form { display: grid; gap: 0.75rem; min-width: 0; }
+  .tp-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tp-row .input { flex: 1 1 220px; min-width: 0; color: var(--navy); caret-color: var(--violet-700); }
+  .tp-row .input::placeholder { color: var(--muted); }
+  .tp-row .btn { background: #fff; color: var(--violet-800); }
+  .tp-ok { display: flex; gap: 0.6rem; align-items: flex-start; min-height: 44px; font-size: var(--fs-sm); }
+  .tp-ok input { width: 20px; height: 20px; flex: none; }
+  .tp-ok a { color: #fff; }
+  .tp-band .tp-msg { margin: 0; font-weight: 700; color: #fff; }
+  .tp-msg:empty { display: none; }
+  @media (max-width: 900px) { .tp-grid, .tp-band { grid-template-columns: 1fr; } }
+</style>

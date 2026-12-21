@@ -1,0 +1,5 @@
+﻿ID,Type,Description,Impact,Likelihood,Owner,Next action,Review date,Status
+R1,Risk,Test environment may not be ready before testing starts,High,Medium,Platform lead,Confirm setup date,18 Dec,Open
+A1,Assumption,Users will keep their current login method,Medium,—,Business analyst,Confirm with security team,20 Dec,Open
+I1,Issue,Data export is missing two required fields,High,—,Data owner,Agree the fix and retest,16 Dec,In progress
+D1,Dependency,Payment integration needs access from the finance team,High,—,Project manager,Raise access request,15 Dec,Open

@@ -1,0 +1,11 @@
+﻿Area,Question,Evidence,Owner
+Scope,Is everything in the release listed and agreed?,Release notes or ticket list,Product owner
+Testing,"Have the planned tests run, with no blocking defects open?",Test report,Test lead
+Acceptance,Have the intended users or their representative accepted it?,Sign-off record,Business owner
+Data,Are data changes tested and backed up?,Migration test and backup check,Data owner
+Security,Are required security checks complete?,Scan or review result,Security contact
+Deployment,Are the steps written and rehearsed?,Run book,Release lead
+Rollback,"Can the change be reversed, and who decides?",Rollback steps,Release lead
+Monitoring,Will someone notice if it breaks?,Alerts and dashboard,Operations
+Support,Does the support team know what is changing?,Briefing note,Support lead
+Communication,Do affected people know the time and impact?,Message sent,Project manager

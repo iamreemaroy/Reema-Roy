@@ -3,12 +3,13 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import site from '../data/site.json';
 const ga = !!import.meta.env.PUBLIC_GA_ID;
 ---
-<LegalLayout title="Privacy Policy" description="How reemaroy.com collects and uses information: the contact form, Google Analytics cookies, affiliate links, third-party services and your rights." updated="12 December 2026">
+<LegalLayout title="Privacy Policy" description="How reemaroy.com collects and uses information: the contact form, Google Analytics cookies, affiliate links, third-party services and your rights." updated="21 December 2026">
   <p>This policy explains what information reemaroy.com (“the website”) collects, why, and what choices you have. The website is run by me, Reema Roy, an individual based in Hyderabad, India. You can reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
   <h2 id="contact-form">Information you send me</h2>
   <p>When you use the contact form, you give me your name, email address, subject, enquiry type, an optional budget range and your message. The form also records the page address you sent it from. I use this only to read and reply to your enquiry.</p>
   <p>The form is delivered to my inbox by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>, a form-to-email service, which processes your submission in order to send it and may do so on servers outside India. The message is then stored in my email account. I keep it only as long as needed to handle your enquiry and for my records, and you can ask me to delete it at any time. I don’t sell, rent or share your details, and I don’t add you to any mailing list.</p>
+  <p>If you sign up on the <a href="/templates/">free templates page</a>, your email address is stored with Brevo, the email service I use, and I use it only to send you new templates. You can ask at any time and I will remove it.</p>
 
   <h2 id="analytics">Analytics and cookies</h2>
   {ga ? (
