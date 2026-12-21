@@ -69,7 +69,10 @@ const brevo = 'https://b87b9ce9.sibforms.com/serve/MUIFAIGoxWA2RcbabxgE4ddUDLAUQ
           </div>
           <label class="tp-ok"><input type="checkbox" required /> <span>Yes, email me new templates. See the <a href="/privacy/">privacy policy</a>.</span></label>
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-          <p class="tp-msg" role="status" data-msg data-email={site.email}></p>
+          <div class="tp-result">
+            <p class="tp-msg" role="status" data-msg data-email={site.email}></p>
+            <p class="tp-next">Check your inbox in a minute or two.</p>
+          </div>
         </form>
       </div>
     </div>
@@ -100,6 +103,7 @@ const brevo = 'https://b87b9ce9.sibforms.com/serve/MUIFAIGoxWA2RcbabxgE4ddUDLAUQ
       if (!res.ok || !(await res.json()).success) return fail();
       form.reset();
       msg.textContent = 'Thank you, you’re on the list.';
+      form.classList.add('is-done');
     } catch { fail(); } finally { button.disabled = false; }
   });
 </script>
@@ -146,4 +150,22 @@ const brevo = 'https://b87b9ce9.sibforms.com/serve/MUIFAIGoxWA2RcbabxgE4ddUDLAUQ
   .tp-band .tp-msg { margin: 0; font-weight: 700; color: #fff; }
   .tp-msg:empty { display: none; }
   @media (max-width: 900px) { .tp-grid, .tp-band { grid-template-columns: 1fr; } }
+
+  .tp-next { display: none; }
+  .tp-result:has(.tp-msg:empty) { display: none; }
+  /* Phones: centred text, then email, tick box and button. After signup the form becomes a thank-you card. */
+  @media (max-width: 600px) {
+    .tp-band { gap: 1.1rem; padding: 1.6rem 1.25rem; text-align: center; }
+    .tp-band h2 { text-wrap: balance; }
+    .tp-row { display: contents; }
+    .tp-row .input { order: 1; width: 100%; }
+    .tp-ok { order: 2; text-align: left; }
+    .tp-row .btn { order: 3; width: 100%; justify-content: center; min-height: 52px; }
+    .tp-result { order: 4; }
+    .tp-band:has(.is-done) > div > p, .tp-form.is-done .tp-row > *, .tp-form.is-done .tp-ok { display: none; }
+    .tp-form.is-done .tp-result { padding: 1.4rem 1.1rem; border-radius: var(--radius-lg); background: #fff; color: var(--navy); }
+    .tp-form.is-done .tp-result::before { content: '✓'; display: block; width: 52px; height: 52px; margin: 0 auto 0.6rem; border-radius: 50%; background: var(--grad-brand); color: #fff; font-size: 1.7rem; line-height: 52px; }
+    .tp-band .is-done .tp-msg { color: var(--navy); font-size: 1.1rem; }
+    .tp-band .is-done .tp-next { display: block; margin: 0.35rem 0 0; color: var(--muted); font-size: var(--fs-sm); }
+  }
 </style>
