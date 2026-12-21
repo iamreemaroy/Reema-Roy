@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostCard from '../../components/PostCard.astro';
+import CTABand from '../../components/CTABand.astro';
 import Icon from '../../components/Icon.astro';
 import site from '../../data/site.json';
 import { sortPosts, formatDate, readingTime, blogSrcset } from '../../lib/utils';
@@ -110,6 +111,8 @@ const ld = {
       </aside>
     </div>
   </article>
+
+  <CTABand title="Stuck on something like this?" text="Book a free first call and we’ll work out the simplest next step." primary={{ label: 'Book a free first call', href: '/contact/?type=project' }} secondary={{ label: 'See services', href: '/services/' }} />
 
   <section class="section section--lavender post-related" aria-labelledby="related-title">
     <div class="container">

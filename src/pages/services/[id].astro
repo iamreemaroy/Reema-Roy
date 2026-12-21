@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CTABand from '../../components/CTABand.astro';
+import services from '../../data/services.json';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const contact = `/contact/?type=${encodeURIComponent(s.enquiry)}`;
+const ld = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.short, provider: { '@id': 'https://www.reemaroy.com/#person' }, areaServed: 'Worldwide' };
+const steps = [
+  ['Send a few lines', 'Use the contact form to say where you are and what you need.'],
+  ['Free first call', 'We talk it through and work out the simplest next step.'],
+  ['Agree the plan', 'You get a clear scope and timeline before any work starts.'],
+];
+---
+<BaseLayout title={`${s.name} — Services`} description={s.short} jsonLd={[ld]}>
+  <PageHero crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name }]}>
+    <h1>{s.name}</h1>
+    <p class="lead">{s.short}</p>
+    <p>{s.problem}</p>
+    <div class="btn-row sv-btns">
+      <a class="btn btn--primary" href={contact}>Book a free first call <Icon name="arrow" size={18} class="arrow" /></a>
+      <a class="btn btn--secondary" href="/services/">All services</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container sv-grid">
+      <div class="card">
+        <h2><span class="icon-badge"><Icon name="users" size={18} /></span> Who it’s for</h2>
+        <ul class="checklist">{s.idealFor.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h2><span class="icon-badge"><Icon name="check" size={18} /></span> What you get</h2>
+        <ul class="checklist">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--lavender">
+    <div class="container">
+      <div class="section-head"><h2>How to <em class="hl-grad">start</em></h2></div>
+      <ol class="sv-steps" role="list">
+        {steps.map(([t, d], i) => <li class="card"><strong>{i + 1}. {t}</strong><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <CTABand title="Start with a free first call" text="Tell me what you’re working on and we’ll find the clearest next step." primary={{ label: 'Book a free first call', href: contact }} />
+</BaseLayout>
+<style>
+  .sv-btns { margin-top: 1.4rem; }
+  .sv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .sv-grid h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; margin-bottom: 1rem; }
+  .sv-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sv-steps p { margin: 0.4rem 0 0; color: var(--text-muted); }
+  @media (max-width: 760px) { .sv-grid, .sv-steps { grid-template-columns: 1fr; } }
+</style>

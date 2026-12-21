@@ -67,7 +67,7 @@ const serviceLd = {
           <h2 id={`${s.id}-title`}>{s.name}</h2>
           <p class="svc__short">{s.short}</p>
           <blockquote class="svc__problem"><strong>The problem it solves</strong>{s.problem}</blockquote>
-          <a class="btn btn--light" href={`/contact/?type=${encodeURIComponent(s.enquiry)}`}>Enquire about this service <Icon name="arrow" size={18} class="arrow" /></a>
+          <a class="btn btn--light" href={`/services/${s.id}/`}>See details and book a call <Icon name="arrow" size={18} class="arrow" /></a>
         </div>
         <div class="svc__details">
           <div class="card svc__card reveal">
