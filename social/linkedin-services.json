@@ -34,5 +34,14 @@
     "summary": "Practical experiments that save time without overcomplicating your tools.",
     "link": "/services/#ai-automation",
     "text": "Repetitive work eats hours, and it isn't always clear where AI helps and where it just adds noise.\n\nI help small teams try practical automation and no-code tools, starting with one task worth improving.\n\nWhich task would you hand off first?\n\n#Automation #AI #Productivity"
+  },
+  {
+    "id": "templates",
+    "date": "2026-12-19T12:30:00.000Z",
+    "approved": true,
+    "title": "Free project templates",
+    "summary": "A RAID log, a Go/No-Go checklist and a weekly status report.",
+    "link": "/templates/",
+    "text": "Three project templates I'd be happy for you to copy.\n\nA lot of project trouble starts small: a risk nobody wrote down, a release check nobody owned, or a status update nobody could read quickly.\n\nSo I've put three simple templates on my website:\n\n🛡️ RAID log: risks, assumptions, issues and dependencies in one list\n🚀 Go/No-Go checklist: is the release ready, with an owner for each check?\n📈 Weekly status report: a one-page Red, Amber, Green update\n\nThey open in Excel or Google Sheets, include example rows you can replace, and need no signup.\n\nWhich one would help your team most right now?\n\n#ProjectManagement #DeliveryManagement #ProjectTemplates"
   }
 ]
