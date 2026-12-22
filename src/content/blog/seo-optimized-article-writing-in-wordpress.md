@@ -6,7 +6,7 @@ seoTitle: "How to Write SEO-Optimized Articles in WordPress"
 description: "A step-by-step guide to writing and publishing SEO-optimized articles in WordPress: choosing a topic, structuring, publishing and promotion."
 date: 2025-09-04T11:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - SEO article writing
   - WordPress SEO guide

@@ -5,7 +5,7 @@ seoTitle: "Core Web Vitals Explained in Plain English"
 description: "What LCP, INP and CLS mean, the scores Google calls good, how to check your own pages and which fixes to try first. A guide for website owners."
 date: 2026-12-22T02:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - Core Web Vitals
   - SEO

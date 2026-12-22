@@ -5,7 +5,7 @@ seoTitle: "301 vs 302 Redirects Explained Simply"
 description: "What 301, 302, 307 and 308 redirects mean, when to use a permanent or temporary one, and the mistakes that confuse visitors and search engines."
 date: 2026-12-19T02:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - 301 redirect
   - 302 redirect

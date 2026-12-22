@@ -5,7 +5,7 @@ seoTitle: "How to Write Release Notes, With a Template"
 description: "Write clear release notes: what to include, how to group changes, how to flag breaking changes and versions, with a template and a worked example."
 date: 2026-12-26T02:30:00.000Z
 author: Reema Roy
-category: Technology
+category: Project Management
 tags:
   - Release Notes
   - Changelog

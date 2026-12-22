@@ -5,7 +5,7 @@ seoTitle: "Google-Extended Explained: What It Controls"
 description: "Google-Extended, the Search Console AI setting and nosnippet do different jobs. See what each one controls, how to set it, and how to choose for your site."
 date: 2026-12-23T02:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - Google-Extended
   - AI Overviews

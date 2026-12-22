@@ -5,7 +5,7 @@ seoTitle: "Robots.txt vs Noindex: Which One to Use"
 description: "Robots.txt controls crawling and noindex controls indexing. Learn which to use, why combining them can backfire, and how to check that your choice worked."
 date: 2026-12-25T02:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - SEO
   - Technical SEO

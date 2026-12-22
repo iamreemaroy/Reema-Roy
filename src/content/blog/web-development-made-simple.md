@@ -5,7 +5,7 @@ seoTitle: "Web Development Made Simple for Beginners"
 description: "Web development in simple steps: front-end (HTML, CSS, JavaScript), back-end (Node.js, Python, databases) and how APIs connect the two."
 date: 2025-08-26T10:00:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - web development
   - front-end development

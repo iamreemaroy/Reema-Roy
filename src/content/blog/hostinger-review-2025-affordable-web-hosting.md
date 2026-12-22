@@ -4,8 +4,9 @@ title: "Hostinger Review 2025: A Deep Dive - Beyond the Basics"
 seoTitle: "Hostinger Review 2025: Is It Worth It?"
 description: "An honest Hostinger review for 2025: pricing, speed, uptime, AI tools, pros and cons, and whether it suits beginners and small businesses."
 date: 2025-08-28T06:29:00.000Z
+draft: true
 author: Reema Roy
-category: Digital Strategy
+category: Websites & SEO
 tags:
   - Hostinger Review 2025
   - Best affordable web hosting

@@ -18,15 +18,11 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     author: z.string().default('Reema Roy'),
-    category: z.enum([
-      'Technology',
-      'AI & Automation',
-      'Project Management',
-      'Digital Strategy',
-      'Website Development',
-      'Product Building',
-      'Career & Learning',
-    ]),
+    // Old category names still work, so articles written with them are filed under the new ones.
+    category: z.preprocess(
+      (v) => ({ 'Website Development': 'Websites & SEO', 'Digital Strategy': 'Websites & SEO', Technology: 'Websites & SEO', 'Product Building': 'Project Management' } as Record<string, string>)[v as string] ?? v,
+      z.enum(['Project Management', 'Websites & SEO', 'AI & Automation', 'Career & Learning']),
+    ),
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
     imageAlt: z.string().optional(),

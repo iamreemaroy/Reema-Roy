@@ -5,7 +5,7 @@ seoTitle: "Website Migration SEO Checklist"
 description: "A website migration checklist to protect search traffic: URL mapping, 301 redirects, Search Console, testing and monitoring, based on Google guidance."
 date: 2026-12-18T02:30:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - Website migration
   - Technical SEO

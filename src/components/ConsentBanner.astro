@@ -1,25 +1,61 @@
 ---
 /**
- * Google Analytics, always on (only rendered when PUBLIC_GA_ID is set).
- * IP addresses are anonymised. No exceptions.
+ * Google Analytics with a cookie choice (only rendered when PUBLIC_GA_ID is set).
+ * Analytics cookies are off until the visitor presses Accept (Google consent mode).
+ * IP addresses are anonymised. The choice is remembered in the browser and can be changed from the privacy page.
  */
 interface Props { gaId: string }
 const { gaId } = Astro.props;
 ---
 <span data-analytics data-ga={gaId} hidden></span>
+<div class="cb" role="region" aria-label="Cookie choice" data-consent hidden>
+  <p><strong>Cookies</strong>This website uses Google Analytics cookies to count visits and see which pages help. It works the same whichever you choose. <a href="/privacy/#analytics">Privacy policy</a></p>
+  <div class="cb__btns">
+    <button type="button" class="btn btn--primary" data-choice="granted">Accept</button>
+    <button type="button" class="btn btn--secondary" data-choice="denied">Reject</button>
+  </div>
+</div>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-analytics]');
+  const box = document.querySelector<HTMLElement>('[data-consent]');
   const w = window as any;
-  if (root) {
+  if (root && box) {
     const id = root.dataset.ga!;
+    const KEY = 'rr-cookie-choice';
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    // Everything starts denied; Accept switches analytics on.
+    w.gtag('consent', 'default', {
+      analytics_storage: read() === 'granted' ? 'granted' : 'denied',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    });
     const s = document.createElement('script');
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
     document.head.appendChild(s);
-    w.dataLayer = w.dataLayer || [];
-    w.gtag = function () { w.dataLayer.push(arguments); };
     w.gtag('js', new Date());
     w.gtag('config', id, { anonymize_ip: true });
+
+    if (!read()) box.hidden = false;
+    box.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.choice!;
+      try { localStorage.setItem(KEY, v); } catch { /* private mode: the choice lasts for this page only */ }
+      w.gtag('consent', 'update', { analytics_storage: v });
+      box.hidden = true;
+    }));
+    document.querySelectorAll('[data-cookie-settings]').forEach((el) => el.addEventListener('click', () => { box.hidden = false; box.querySelector<HTMLButtonElement>('button')?.focus(); }));
   }
 </script>
+
+<style>
+  .cb { position: fixed; inset: auto 0.75rem 0.75rem; z-index: 90; display: grid; gap: 0.8rem; max-width: 34rem; padding: 1rem 1.1rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--violet-200); box-shadow: var(--shadow-lg); color: var(--text); font-size: var(--fs-sm); }
+  .cb[hidden] { display: none; }
+  .cb p { margin: 0; }
+  .cb strong { display: block; margin-bottom: 0.15rem; font-size: 1rem; color: var(--navy); }
+  .cb a { color: var(--violet-700); font-weight: 600; }
+  .cb__btns { display: flex; gap: 0.6rem; }
+  .cb__btns .btn { flex: 1; }
+  @media (min-width: 700px) { .cb { inset: auto auto 1.25rem 1.25rem; } }
+</style>

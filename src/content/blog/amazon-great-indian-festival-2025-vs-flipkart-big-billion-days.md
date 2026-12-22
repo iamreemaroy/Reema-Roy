@@ -5,8 +5,9 @@ title: Amazon Great Indian Festival vs Flipkart Big Billion Days 2025 — What Y
 seoTitle: "Amazon vs Flipkart Sale 2025: Dates & Deals"
 description: "Amazon Great Indian Festival vs Flipkart Big Billion Days 2025: sale dates, early access, bank offers and tips to save more on mobiles and fashion."
 date: 2025-09-19T09:18:00.000Z
+draft: true
 author: Reema Roy
-category: Technology
+category: Websites & SEO
 tags:
   - Amazon Great Indian Festival 2025
   - Flipkart Big Billion Days 2025

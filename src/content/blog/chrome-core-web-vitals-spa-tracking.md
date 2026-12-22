@@ -5,7 +5,7 @@ seoTitle: "Soft Navigations: Core Web Vitals for SPAs"
 description: "Chrome now measures soft navigations by default. What that means for Core Web Vitals on single-page apps, and how to start measuring each screen."
 date: 2025-08-04T06:57:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - Core Web Vitals
   - Single-page applications

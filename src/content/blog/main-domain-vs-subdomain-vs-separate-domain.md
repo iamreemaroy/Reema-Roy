@@ -5,7 +5,7 @@ seoTitle: "Main Domain vs Subdomain vs Separate Domain"
 description: "Main domain folder, subdomain or separate domain? Compare the trade-offs, what Google says, real-world examples and a simple way to decide."
 date: 2025-08-25T10:08:00.000Z
 author: Reema Roy
-category: Digital Strategy
+category: Websites & SEO
 tags:
   - main domain vs subdomain
   - separate domain vs subdomain

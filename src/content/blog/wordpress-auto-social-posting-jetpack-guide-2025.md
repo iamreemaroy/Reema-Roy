@@ -4,8 +4,9 @@ title: "Mastering Auto Social Posting in WordPress: Updated Guide (2025)"
 seoTitle: "Auto Social Posting in WordPress: Jetpack Guide"
 description: "Automate social sharing in WordPress with Jetpack Social: 2025 updates, setup steps, best practices and alternatives like Blog2Social and FS Poster."
 date: 2025-09-04T11:51:00.000Z
+draft: true
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - WordPress auto social posting
   - Jetpack Social 2025

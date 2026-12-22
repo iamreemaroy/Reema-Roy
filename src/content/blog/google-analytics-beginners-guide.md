@@ -5,7 +5,7 @@ seoTitle: "Google Analytics 4 for Beginners: A Simple Guide"
 description: "New to Google Analytics? Learn what it is, how GA4 works and why it matters, with simple setup steps and practical tips for beginners."
 date: 2025-09-02T12:59:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - Google Analytics
   - GA4

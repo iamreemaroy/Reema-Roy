@@ -5,7 +5,7 @@ seoTitle: "Technical Project Manager vs Project Manager"
 description: "How a technical project manager differs from a general project manager: focus, skills, daily work and which role fits which kind of project or career."
 date: 2026-12-24T02:30:00.000Z
 author: Reema Roy
-category: Project Management
+category: Career & Learning
 tags:
   - Technical project manager
   - Project manager

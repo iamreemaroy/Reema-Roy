@@ -39,7 +39,7 @@ content:
         type: select
         required: true
         options:
-          values: [Technology, "AI & Automation", Project Management, Digital Strategy, Website Development, Product Building, "Career & Learning"]
+          values: [Project Management, "Websites & SEO", "AI & Automation", "Career & Learning"]
       - { name: tags, label: Tags, type: string, list: true }
       - { name: image, label: Cover image, type: image, options: { media: blog-images } }
       - { name: imageAlt, label: Cover image description (alt text), type: string }

@@ -5,7 +5,7 @@ seoTitle: "WordPress vs Other CMS: Core Web Vitals in 2025"
 description: "See how WordPress compares with Wix, Duda, Squarespace and others on Google's Core Web Vitals in 2025, why it lags, and how to optimize it for speed."
 date: 2025-09-17T09:56:00.000Z
 author: Reema Roy
-category: Website Development
+category: Websites & SEO
 tags:
   - wordpress core web vitals
   - wordpress vs wix speed
