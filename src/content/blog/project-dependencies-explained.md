@@ -3,7 +3,7 @@ slug: project-dependencies-explained
 title: "Project Dependencies Explained: Types and How to Manage Them"
 seoTitle: "Project Dependencies: Types and Examples"
 description: "What project dependencies are, the four task relationships, how to tell logical from external ones, and a simple way to track them before they cause delays."
-date: 2026-12-23T02:30:00.000Z
+date: 2026-12-29T02:30:00.000Z
 author: Reema Roy
 category: Project Management
 tags:
