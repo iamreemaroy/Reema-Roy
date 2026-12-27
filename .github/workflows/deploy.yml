@@ -7,7 +7,12 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '30 3 * * *' # daily 09:00 IST: publishes scheduled articles and refreshes YouTube videos
+    # Five daily rebuilds, one per time zone, each publishing the articles dated just before it:
+    - cron: '0 1 * * *'   # 09:00 Singapore / Australia (west)
+    - cron: '30 3 * * *'  # 09:00 IST: also refreshes YouTube videos and posts to LinkedIn
+    - cron: '0 8 * * *'   # 09:00 Central Europe / UK
+    - cron: '0 14 * * *'  # 09:00 US East
+    - cron: '0 17 * * *'  # 09:00 US West
 
 permissions:
   contents: read
@@ -46,10 +51,10 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Only the daily 09:00 IST run posts, so an ordinary site update never posts twice.
+  # Only the 09:00 IST run posts (one article per day), so a site update or the other rebuilds never post twice.
   linkedin:
     needs: deploy
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' && github.event.schedule == '30 3 * * *'
     uses: ./.github/workflows/linkedin.yml
     with:
       only: articles

@@ -64,6 +64,8 @@ if (slug) {
   const slugs = readdirSync('src/content/blog').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
   const only = opt('--only');
   queue = [...(only === 'services' ? [] : slugs.map(article)), ...(only === 'articles' ? [] : services())].filter((p) => p.date <= Date.now() && Date.now() - p.date < 24 * 3600e3);
+  // With several articles a day, post only the earliest one due, so LinkedIn is not flooded.
+  if (only === 'articles') queue = queue.sort((x, y) => x.date - y.date).slice(0, 1);
 }
 queue = queue.filter((p) => {
   if (p.draft) console.log(`Skipped ${p.name}: ${p.id ? 'not approved yet' : 'a draft, or deleted in the admin'}.`);
