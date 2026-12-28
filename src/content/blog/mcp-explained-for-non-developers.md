@@ -31,13 +31,13 @@ In everyday terms, an AI assistant on its own only knows what it was trained on 
 
 ## Why it matters at work
 
-Before a shared standard, every AI product needed a custom connection to every tool. A team that wanted an assistant to read tickets, check a calendar and update a spreadsheet had to rely on whatever connections the vendor had built.
+The official MCP site lists the benefits by role.
 
-A standard changes the maths in three ways.
+- **Developers:** MCP reduces development time and complexity when building or integrating an AI application or agent.
+- **AI applications and agents:** it gives them access to an ecosystem of data sources, tools and apps, which improves what they can do.
+- **End users:** it results in more capable assistants that can access user data and take actions on the user's behalf when necessary.
 
-- **More tools can be connected.** A tool that offers an MCP server can, in principle, work with any AI application that supports MCP. The official site names Claude, ChatGPT, VS Code and Cursor among the supporting clients.
-- **Less custom work.** A company can build one connection to its own system and reuse it.
-- **Clearer control.** Because connections follow a known pattern, it is easier to decide who can use which connection and to review what was done.
+The site also says MCP is supported across a wide range of clients and servers, naming Claude, ChatGPT, Visual Studio Code and Cursor among them, so a connection can be built once and used in many places.
 
 None of this makes an assistant correct. It still needs checking. But it does make assistants more useful, because they can work with real, current information.
 
@@ -52,23 +52,23 @@ MCP versions are named by date. The latest one, released on 28 July 2026, is des
 | Multi round-trip requests | When a server needs more input, it asks and the client answers on a retry, instead of keeping a connection open |
 | New required headers on web requests | Gateways can route traffic by reading headers |
 | Cacheable lists | Lists of available tools can carry caching hints |
-| Authorisation hardening | Closer alignment with standard sign-in methods used by large companies |
-| Extensions framework | Extras such as Tasks and MCP Apps ship under versioned extensions |
-| Deprecations | Roots, Sampling and Logging are deprecated with at least twelve months of support, and the older HTTP+SSE transport is also deprecated |
+| Authorisation hardening | Stricter sign-in checks, and a move away from Dynamic Client Registration (still working for now) toward client metadata documents |
+| Extensions framework | Tasks joins other extensions such as MCP Apps and Enterprise Managed Authorization under a formal framework |
+| Deprecations | Roots, Sampling and Logging are deprecated but keep working for at least twelve months, and the legacy HTTP+SSE transport has a year-long offramp |
 
 The release post says the official SDKs for TypeScript, Python, Go and C# support the new version, and Rust is in beta.
 
-The Claude announcement says support is rolling out across Claude products. It also says Claude lists more than 950 MCP servers in its connectors directory and that enterprise admins can provision connectors for a whole organisation through their identity provider. The post does not give an exact availability date for every product, so check the product before relying on a feature.
+The Claude announcement says authorisation now aligns with OAuth 2.0 and OIDC deployments, so MCP servers can connect to enterprise identity systems such as Entra or Okta. It says support is rolling out across Claude products soon and gives no exact date, so check the product before relying on a feature. It also says Claude now lists over 950 MCP servers in its connectors directory.
 
-Web developers also have a new reason to look. FastAPI's documentation now has a tutorial section on MCP, which suggests that building a server for an existing web service is getting simpler. Details were not checked in depth, so treat this as a pointer, not a how-to.
+Developers working with FastAPI can also see an "MCP - Model Context Protocol" section in its documentation menu. The contents of that section were not checked for this article.
 
 ## What a team should do with this
 
-Most people do not need to write any MCP code. The useful questions are about choices.
+Most people do not need to write any MCP code. The useful questions are about choices. These steps are general suggestions, not requirements from the MCP pages.
 
 1. **List the tools an assistant would need.** Calendar, tickets, documents, spreadsheets, the CRM. Check which already offer a connection.
 2. **Decide what the assistant may do.** Reading is low risk. Writing, deleting and sending are not. Start with read-only access.
-3. **Ask who approves connections.** The latest spec work on sign-in and admin controls exists because companies need a way to approve connections in one place.
+3. **Ask who approves connections.** Claude's announcement describes enterprise-managed auth, where admins authorise a connector once for the whole organisation through their identity provider.
 4. **Keep a person in the loop for actions that matter.** An assistant that can send an email or change a record should ask first.
 5. **Ask vendors which spec version they support.** A product on an older version may need work to follow the new rules.
 
