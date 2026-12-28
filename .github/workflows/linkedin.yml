@@ -9,6 +9,9 @@ on:
       only:
         type: string
         required: false
+      at:
+        type: string
+        required: false
   workflow_dispatch:
     inputs:
       slug:
@@ -40,10 +43,12 @@ jobs:
           if [ -n "$SLUG" ]; then set -- "$@" --slug "$SLUG"; fi
           if [ -n "$SERVICE" ]; then set -- "$@" --service "$SERVICE"; fi
           if [ -n "$ONLY" ]; then set -- "$@" --only "$ONLY"; fi
+          if [ -n "$AT" ]; then set -- "$@" --at "$AT"; fi
           if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
           node scripts/linkedin-post.mjs "$@"
         env:
           ONLY: ${{ inputs.only || (github.event_name == 'schedule' && 'services') || '' }}
+          AT: ${{ inputs.at }}
           SLUG: ${{ inputs.slug }}
           SERVICE: ${{ inputs.service }}
           DRY_RUN: ${{ inputs.dry_run }}

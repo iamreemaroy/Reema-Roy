@@ -1,6 +1,6 @@
 // Posts to LinkedIn through LinkedIn's official API.
 //   node scripts/linkedin-post.mjs                  what became due in the last 24 hours
-//   add --only articles|services to limit that (articles post at 9 AM IST, services at 6 PM)
+//   add --only articles|services to limit that (each article posts at its own slot; add --at HH:MM, UTC, for one slot; services at 6 PM IST)
 //   node scripts/linkedin-post.mjs --slug <slug>    one article
 //   node scripts/linkedin-post.mjs --service <id>   one services post (must be approved)
 //   add --dry-run to print the posts without sending anything
@@ -64,8 +64,9 @@ if (slug) {
   const slugs = readdirSync('src/content/blog').filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
   const only = opt('--only');
   queue = [...(only === 'services' ? [] : slugs.map(article)), ...(only === 'articles' ? [] : services())].filter((p) => p.date <= Date.now() && Date.now() - p.date < 24 * 3600e3);
-  // With several articles a day, post only the earliest one due, so LinkedIn is not flooded.
-  if (only === 'articles') queue = queue.sort((x, y) => x.date - y.date).slice(0, 1);
+  // Five articles a day, one per publishing slot: each slot's run (--at HH:MM, UTC) posts only the article dated at that slot.
+  const at = opt('--at');
+  if (only === 'articles' && at) queue = queue.filter((p) => new Date(p.date).toISOString().slice(11, 16) === at);
 }
 queue = queue.filter((p) => {
   if (p.draft) console.log(`Skipped ${p.name}: ${p.id ? 'not approved yet' : 'a draft, or deleted in the admin'}.`);

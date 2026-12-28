@@ -1,6 +1,6 @@
 # Posting to LinkedIn automatically
 
-- **Articles:** the 09:00 IST rebuild posts the article that went live that morning. Its text is the `linkedin:` line in the article (title and description if there is none).
+- **Articles:** each of the five daily rebuilds (9:00, 11:00, 13:00, 16:00, 19:00 IST) posts the article that went live in that slot. Its text is the `linkedin:` line in the article (title and description if there is none).
 - **Services:** posts in `social/linkedin-services.json` go out at 18:00 IST on their date, only when `"approved": true`.
 - Each post carries the article's cover picture (services posts use the site's default picture). If the upload fails, the post still goes out with the link only.
 - Nothing is sent until the `LINKEDIN_ACCESS_TOKEN` secret exists. Updates to the site never post; only the daily run does.
