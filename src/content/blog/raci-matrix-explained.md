@@ -3,7 +3,7 @@ slug: raci-matrix-explained
 title: "RACI Matrix Explained: How to Build One Your Team Will Use"
 seoTitle: "RACI Matrix Explained: How to Build One"
 description: "A RACI matrix shows who does the work, who signs it off, who gives input and who is kept informed. Learn the four roles, the rules and a worked example."
-date: 2026-12-28T00:30:00.000Z
+date: 2026-12-28T03:30:00.000Z
 author: Reema Roy
 category: Project Management
 tags:

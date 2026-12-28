@@ -3,7 +3,7 @@ slug: how-to-write-meta-descriptions
 title: "How to Write Meta Descriptions That Get Clicked"
 seoTitle: "How to Write Meta Descriptions That Get Clicks"
 description: "Meta descriptions do not rank pages, but they can earn the click. Learn what Google says about snippets, how to write one and how to fix weak ones."
-date: 2026-12-28T03:00:00.000Z
+date: 2026-12-28T05:30:00.000Z
 author: Reema Roy
 category: Websites & SEO
 tags:

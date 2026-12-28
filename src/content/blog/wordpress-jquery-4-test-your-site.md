@@ -3,7 +3,7 @@ slug: wordpress-jquery-4-test-your-site
 title: "jQuery 4 in WordPress 7.3: How to Test Your Site Now"
 seoTitle: "jQuery 4 in WordPress: Test Your Site Now"
 description: "jQuery 4 is tentatively planned for WordPress 7.3. See what 7.2 already ships, how to find JQMIGRATE warnings and how to fix old code before the change."
-date: 2027-01-02T02:30:00.000Z
+date: 2026-12-31T05:30:00.000Z
 author: Reema Roy
 category: Websites & SEO
 tags:

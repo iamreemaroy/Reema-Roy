@@ -3,7 +3,7 @@ slug: google-favorites-add-button-to-website
 title: "Google Favorites: How to Add the Favorite Button to a Website"
 seoTitle: "Google Favorites Button: How to Add It"
 description: "Preferred Sources is now Google Favorites. Learn who is eligible, how to add the Add to favorites button or link, and what to update on an existing site."
-date: 2027-01-01T02:30:00.000Z
+date: 2026-12-31T03:30:00.000Z
 author: Reema Roy
 category: Websites & SEO
 tags:

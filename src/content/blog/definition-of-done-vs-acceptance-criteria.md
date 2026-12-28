@@ -3,7 +3,7 @@ slug: definition-of-done-vs-acceptance-criteria
 title: "Definition of Done vs Acceptance Criteria: What Is the Difference?"
 seoTitle: "Definition of Done vs Acceptance Criteria"
 description: "Definition of Done and acceptance criteria both describe 'finished', but at different levels. Learn what each covers, who uses it and how to write both."
-date: 2026-12-28T02:30:00.000Z
+date: 2026-12-29T03:30:00.000Z
 author: Reema Roy
 category: Project Management
 tags:

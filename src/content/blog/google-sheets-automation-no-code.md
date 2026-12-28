@@ -3,7 +3,7 @@ slug: google-sheets-automation-no-code
 title: "Five Tasks You Can Automate in Google Sheets Without Code"
 seoTitle: "Automate Google Sheets Without Code: 5 Tasks"
 description: "Five everyday spreadsheet jobs you can automate in Google Sheets with built-in features: dropdowns, colour rules, alerts, imports and duplicate checks."
-date: 2026-12-28T16:30:00.000Z
+date: 2026-12-28T13:30:00.000Z
 author: Reema Roy
 category: AI & Automation
 tags:

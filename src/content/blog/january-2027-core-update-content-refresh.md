@@ -3,7 +3,7 @@ slug: january-2027-core-update-content-refresh
 title: "January 2027 Core Update: How to Refresh Old Content Safely"
 seoTitle: "January 2027 Core Update: Content Refresh Plan"
 description: "Google says its January 2027 core update looks at freshness. Use this plan to find stale pages, update them properly and avoid fake date changes."
-date: 2026-12-30T02:30:00.000Z
+date: 2026-12-30T03:30:00.000Z
 author: Reema Roy
 category: Websites & SEO
 tags:

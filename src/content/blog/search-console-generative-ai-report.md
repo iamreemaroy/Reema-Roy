@@ -3,7 +3,7 @@ slug: search-console-generative-ai-report
 title: "Search Console Generative AI Report: Clicks, CTR and Impression Share"
 seoTitle: "Search Console Generative AI Report Explained"
 description: "What the Search Console generative AI report shows for AI Overviews and AI Mode: clicks, CTR, impression share, query groups, API access and limits."
-date: 2026-12-31T02:30:00.000Z
+date: 2026-12-30T05:30:00.000Z
 author: Reema Roy
 category: Websites & SEO
 tags:

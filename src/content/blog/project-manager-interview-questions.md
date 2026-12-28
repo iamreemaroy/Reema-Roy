@@ -3,7 +3,7 @@ slug: project-manager-interview-questions
 title: "Project Manager Interview Questions and How to Answer Them"
 seoTitle: "Project Manager Interview Questions and Answers"
 description: "Prepare for a project manager interview with common question types, the STAR method, a story bank and sample answer outlines for tricky topics."
-date: 2026-12-28T13:30:00.000Z
+date: 2026-12-28T10:30:00.000Z
 author: Reema Roy
 category: Career & Learning
 tags:
