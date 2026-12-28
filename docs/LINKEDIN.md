@@ -1,6 +1,6 @@
 # Posting to LinkedIn automatically
 
-- **Articles:** only the 09:00 IST article of the day is posted (one post a day). The other four daily articles are not posted; post one by hand if it deserves it (see below). Its text is the `linkedin:` line in the article (title and description if there is none).
+- **Articles:** PAUSED since 29 Dec 2026 (Reema's decision); no article is posted automatically. Re-enable by restoring the `linkedin` job in deploy.yml, or post one by hand (see below).
 - **Services:** posts in `social/linkedin-services.json` go out at 18:00 IST on their date, only when `"approved": true`.
 - Each post carries the article's cover picture (services posts use the site's default picture). If the upload fails, the post still goes out with the link only.
 - Nothing is sent until the `LINKEDIN_ACCESS_TOKEN` secret exists. Updates to the site never post; only the daily run does.
