@@ -1,0 +1,218 @@
+# Trend scout: an AI agent that looks for a rising topic every 30 minutes (06:30-21:00 IST) and writes one
+# sourced article, until five are dated for the IST day. It never gets push access: a second job checks the
+# files it made and publishes them. Needs the ANTHROPIC_API_KEY secret and the repository variable AGENT_ENABLED=true.
+# See docs/AGENT.md.
+name: Trend scout
+
+on:
+  schedule:
+    - cron: '*/30 1-15 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run even if five articles are already dated today'
+        type: boolean
+        default: false
+      cover_test:
+        description: 'Only test that covers render well on this server (no agent, no publishing)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: trend-scout
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  covertest:
+    if: inputs.cover_test == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+          node scripts/make-cover.mjs google-search-ranking-hub-what-it-says report
+          node scripts/make-cover.mjs mcp-explained-for-non-developers chat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cover-test
+          path: |
+            public/assets/blog/img/google-search-ranking-hub-what-it-says.webp
+            public/assets/blog/img/mcp-explained-for-non-developers.webp
+
+  scout:
+    if: inputs.cover_test != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      slug: ${{ steps.collect.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Decide whether to look for a topic
+        id: gate
+        env:
+          ENABLED: ${{ vars.AGENT_ENABLED }}
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          python3 - <<'PY'
+          import os, re, glob, datetime as dt
+          out = open(os.environ['GITHUB_OUTPUT'], 'a')
+          def stop(why):
+              print('Skipping:', why); out.write('run=false\n'); raise SystemExit
+          if os.environ['ENABLED'] != 'true': stop('the agent is switched off (repository variable AGENT_ENABLED is not true)')
+          if os.environ['HAS_KEY'] != 'true': stop('no ANTHROPIC_API_KEY secret yet')
+          now = dt.datetime.now(dt.timezone.utc)
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          today = now.astimezone(ist).date()
+          dates, titles = [], []
+          for f in glob.glob('src/content/blog/*.md'):
+              head = open(f, encoding='utf8').read().split('\n---\n')[0]
+              m = re.search(r'^date:\s*(\S+)', head, re.M)
+              t = re.search(r'^title:\s*(.*)$', head, re.M)
+              if t: titles.append(t.group(1).strip().strip('"'))
+              if m:
+                  d = dt.datetime.fromisoformat(m.group(1).replace('Z', '+00:00'))
+                  if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+                  dates.append(d)
+          count = sum(1 for d in dates if d.astimezone(ist).date() == today)
+          if count >= 5 and os.environ['FORCE'] != 'true': stop(f'{count} articles already dated today')
+          if any(abs((d - now).total_seconds()) < 3600 for d in dates) and os.environ['FORCE'] != 'true':
+              stop('an article is dated within an hour of now (spacing rule)')
+          end = dt.datetime.combine(today, dt.time(21, 0), tzinfo=ist)
+          runs_left = max(0, int((end - now).total_seconds() // 1800))
+          ctx = f"Now (UTC): {now:%Y-%m-%d %H:%M}\nNow (IST): {now.astimezone(ist):%Y-%m-%d %H:%M}\nArticles already dated today (IST): {count}\nArticles missing today: {max(0, 5 - count)}\nRuns left today (every 30 minutes until 21:00 IST): {runs_left}\n"
+          open('/tmp/scout-context.txt', 'w').write(ctx)
+          open('/tmp/existing-titles.txt', 'w').write('\n'.join(sorted(titles)) + '\n')
+          print(ctx); out.write('run=true\n')
+          PY
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm ci
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+          npm install -g @anthropic-ai/claude-code
+      - name: Agent looks for a topic and writes the article
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          claude -p "$(cat .github/agent/scout-prompt.md)" \
+            --model claude-sonnet-5-6 \
+            --max-turns 120 \
+            --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "WebSearch" "WebFetch" \
+              "Bash(curl:*)" "Bash(python3:*)" "Bash(node scripts/make-cover.mjs:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(wc:*)" "Bash(sed:*)" "Bash(grep:*)" \
+            | tee /tmp/agent-report.txt
+      - name: Collect the new article
+        id: collect
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, tarfile, sys
+          out = open(os.environ['GITHUB_OUTPUT'], 'a')
+          changed = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all'], capture_output=True, text=True).stdout.splitlines()
+          paths = [l[3:].strip().strip('"') for l in changed]
+          print('Changed paths:', paths)
+          if not paths:
+              print('The agent wrote nothing this run.'); out.write('slug=\n'); sys.exit(0)
+          mds = [p for p in paths if re.fullmatch(r'src/content/blog/[a-z0-9-]+\.md', p)]
+          if len(mds) != 1 or not subprocess.run(['git', 'ls-files', '--error-unmatch', mds[0]], capture_output=True).returncode:
+              print('REFUSED: expected exactly one new article'); sys.exit(1)
+          slug = mds[0].split('/')[-1][:-3]
+          allowed = {mds[0], f'public/assets/blog/img/{slug}.webp', f'public/assets/blog/img/sized/{slug}-480.webp', f'public/assets/blog/img/sized/{slug}-960.webp'}
+          extra = [p for p in paths if p not in allowed]
+          if extra:
+              print('REFUSED: unexpected changed files:', extra); sys.exit(1)
+          with tarfile.open('/tmp/article.tar.gz', 'w:gz') as t:
+              for p in sorted(allowed):
+                  if os.path.exists(p): t.add(p)
+          out.write(f'slug={slug}\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: steps.collect.outputs.slug != ''
+        with:
+          name: article
+          path: /tmp/article.tar.gz
+          retention-days: 3
+
+  publish:
+    needs: scout
+    if: needs.scout.outputs.slug != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: article
+          path: /tmp/in
+      - name: Unpack, set the publishing time, check and publish
+        id: pub
+        env:
+          SLUG: ${{ needs.scout.outputs.slug }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          tar -xzf /tmp/in/article.tar.gz
+          git config user.name "Reema Roy site agent"
+          git config user.email "actions@users.noreply.github.com"
+          python3 - <<'PY'
+          import os, re, glob, datetime as dt
+          slug = os.environ['SLUG']
+          now = dt.datetime.now(dt.timezone.utc)
+          taken = set()
+          for f in glob.glob('src/content/blog/*.md'):
+              if f.endswith(f'/{slug}.md'): continue
+              m = re.search(r'^date:\s*(\S+)', open(f, encoding='utf8').read().split('\n---\n')[0], re.M)
+              if m:
+                  d = dt.datetime.fromisoformat(m.group(1).replace('Z', '+00:00'))
+                  if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+                  taken.add(d)
+          t = (now + dt.timedelta(minutes=5)).replace(second=0, microsecond=0)
+          t += dt.timedelta(minutes=(30 - t.minute % 30) % 30)
+          while t in taken: t += dt.timedelta(minutes=30)
+          iso = t.strftime('%Y-%m-%dT%H:%M:00.000Z')
+          p = f'src/content/blog/{slug}.md'
+          s = open(p, encoding='utf8').read()
+          s, n = re.subn(r'^date:.*$', f'date: {iso}', s, count=1, flags=re.M)
+          assert n == 1
+          open(p, 'w', encoding='utf8').write(s)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'when={iso}\n')
+          print('Publishing time', iso)
+          PY
+          node scripts/publish-article.mjs "$SLUG" --check
+          node scripts/publish-article.mjs "$SLUG"
+          echo "Published ${SLUG}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the site right at the publishing time
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WHEN: ${{ steps.pub.outputs.when }}
+        run: |
+          target=$(date -u -d "$WHEN" +%s)
+          now=$(date -u +%s)
+          if [ "$target" -gt "$now" ]; then sleep $((target - now + 20)); fi
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY"
