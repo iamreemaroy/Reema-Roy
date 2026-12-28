@@ -51,11 +51,11 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Every scheduled rebuild posts the article dated at its slot (five a day). Site updates never post.
+  # LinkedIn gets one article a day: the 09:00 IST slot only. The other four rebuilds never post.
   linkedin:
     needs: deploy
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' && github.event.schedule == '30 3 * * *'
     uses: ./.github/workflows/linkedin.yml
     with:
       only: articles
-      at: ${{ fromJSON('{"30 3 * * *":"03:30","30 5 * * *":"05:30","30 7 * * *":"07:30","30 10 * * *":"10:30","30 13 * * *":"13:30"}')[github.event.schedule] }}
+      at: '03:30'
