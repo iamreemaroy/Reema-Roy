@@ -7,12 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Five daily rebuilds = the five publishing slots. An article is dated exactly at a slot and goes live at that rebuild.
-    - cron: '30 3 * * *'   # 09:00 IST: also refreshes YouTube videos and posts to LinkedIn
-    - cron: '30 5 * * *'   # 11:00 IST
-    - cron: '30 7 * * *'   # 13:00 IST
-    - cron: '30 10 * * *'  # 16:00 IST
-    - cron: '30 13 * * *'  # 19:00 IST
+    # A rebuild every half hour: an article goes live at the first :00 or :30 after its date.
+    - cron: '0,30 * * * *'
+    # 09:00 IST: also refreshes YouTube videos and posts the day's article to LinkedIn
+    - cron: '30 3 * * *'
 
 permissions:
   contents: read
