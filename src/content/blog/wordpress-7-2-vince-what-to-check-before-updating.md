@@ -19,7 +19,7 @@ imageAlt: "Illustrated cover: WordPress 7.2 Vince: What Is New and What to Check
 
 WordPress 7.2, codenamed "Vince", was released on 8 December 2026. If a site runs WordPress, the update will show up in the dashboard sooner or later, and the usual question follows: is it safe to click the button now, or should it wait?
 
-This guide sticks to what the official WordPress pages say, points out what they do not say, and ends with a short checklist for updating a live site without surprises. Facts were checked against the official release page on 29 December 2026.
+This guide sticks to what the official WordPress pages say, points out what they do not say, and ends with a short checklist for updating a live site without surprises. Facts were checked against the official release page and the release announcement on 29 December 2026.
 
 ## What WordPress 7.2 includes
 
@@ -34,7 +34,8 @@ The official release page for 7.2 groups the changes into a few areas. Here is t
 | Admin speed | Scripts and stylesheets load individually, and WordPress prefetches the screen you are likely to open next |
 | Images | Browser-side image processing now reaches the Media Library |
 | Accessibility | Clearer keyboard focus in Windows High Contrast mode, better keyboard navigation in the admin toolbar, and an option to turn off metabox rearranging |
-| Small extras | A /?random link, emoji reactions in Notes, refreshed dashboard icons |
+| Small extras | A /?random link that shows a randomly chosen published post, emoji reactions in Notes, refreshed dashboard icons |
+| Developers | Support for PHP 8.6, plus new and expanded APIs such as Entity Fields, Entity Actions and Abilities |
 
 The page also says 7.2 has more than twice the commits of 7.1 and more than 800 contributors. That says something about how much changed under the hood, but not what it means for any single site.
 
@@ -42,23 +43,23 @@ The page also says 7.2 has more than twice the commits of 7.1 and more than 800 
 
 Most site owners do not need every item above. Three groups of changes deserve a closer look.
 
-**The default theme.** Ipsum is a new default theme. A site that already uses its own theme or a paid one will not change. A site that still runs a default theme should look at how Ipsum behaves before switching, because a theme change alters the look of every page.
+**The default theme.** Ipsum is a new default theme. Neither WordPress page says that existing sites are switched to Ipsum. A site that still runs a default theme should look at how Ipsum behaves before switching, because a theme change alters the look of every page.
 
-**Image handling.** Moving more image processing into the browser can make uploads feel quicker. It also means the Media Library behaves a little differently, so test an upload or two after updating, especially large photos.
+**Image handling.** The release page says image resizing, compression and conversion in the browser now extend to the Media Library, which eases the load on the server during uploads. Because upload handling changed, test an upload or two after updating, especially large photos.
 
-**Admin speed.** Loading scripts and stylesheets individually and prefetching the next screen are changes aimed at the dashboard, not the public pages. Visitors will not notice them directly. Anyone who edits content all day may.
+**Admin speed.** Loading scripts and stylesheets individually and prefetching the next screen are changes aimed at the dashboard, not the public pages. The release page presents these as improvements to the admin.
 
 ## What the release page does not say
 
 Two gaps are worth naming, because they affect the decision to update.
 
-First, the release page has no upgrade or compatibility section. It does not list minimum PHP or database versions. Those details sit elsewhere in the official documentation, and hosting panels usually show the current PHP version. Check both before updating, rather than assuming an older hosting plan can run 7.2.
+First, neither the release page nor the announcement post lists minimum PHP or database versions. The announcement only says that 7.2 adds support for PHP 8.6. Hosting panels usually show the current PHP version, so check it, and check WordPress's own requirements, before updating rather than assuming an older hosting plan can run 7.2.
 
 Second, the page does not say how any particular plugin or theme behaves. That is normal, since WordPress cannot test every third-party product. It does mean the compatibility check is the site owner's job.
 
 ## A related change to plan for: jQuery 4
 
-WordPress core posted a note about preparing for jQuery 4 with 7.2. In short, 7.2 ships a newer jQuery Migrate that helps find old code. The jQuery 4 update itself is tentatively planned for 7.3, so nothing breaks because of it in 7.2. It is still a good reason to look at the browser console for warnings after updating. A separate guide on this site covers how to find and fix that old code.
+WordPress core posted a note about preparing for jQuery 4 with 7.2. It says 7.2 ships jQuery Migrate 3.6.0, which helps extension authors catch deprecation notices in code that may not work in jQuery 4. The jQuery update itself is tentatively planned for 7.3, depending on test results, and disabling Migrate by default is planned for the end of 2027, also depending on testing. That is a good reason to look at the browser console for warnings after updating. A separate guide on this site covers how to find and fix that old code.
 
 ## A short checklist before updating
 
@@ -70,7 +71,7 @@ These steps are general good practice for any WordPress update, not a list taken
 4. **Review plugins and themes.** Look for pending updates and for anything that has not been updated in a long time. Old plugins are the most common cause of trouble after a core update.
 5. **Update, then test the pages that earn money or leads.** Open the contact form, the checkout or booking flow, the search box and the main menu on a phone and a computer.
 6. **Open the browser console.** Warnings about old scripts are an early sign of future problems, particularly with jQuery.
-7. **Check the dashboard once more a day later.** Some issues show up only after a scheduled task runs.
+7. **Look at the site again a day later.** Problems do not always show up in the first few minutes.
 
 ## Common mistakes
 
@@ -92,18 +93,17 @@ On 8 December 2026, according to the official WordPress release pages.
 Ipsum, which the release page describes as agentic-ready from the start.
 
 **Will 7.2 change how a site looks?**
-Not by itself. A site keeps its active theme. Design tools such as form styling in Global Styles only apply when someone uses them.
+The pages do not say that an update changes a site's active theme. Design tools such as form styling in Global Styles are options that someone has to use.
 
 **Does a site need a new PHP version?**
-The release page does not list requirements. Check the official documentation and the hosting panel before updating.
+Neither the release page nor the announcement lists minimum requirements. The announcement says 7.2 adds support for PHP 8.6. Check WordPress's own requirements and the hosting panel before updating.
 
 **Is jQuery 4 part of 7.2?**
-No. 7.2 ships jQuery Migrate to help find old code. The jQuery 4 change is tentatively planned for 7.3.
+No. 7.2 ships jQuery Migrate 3.6.0 to help find old code. Updating jQuery itself is tentatively planned for 7.3.
 
 ## Sources
 
 - [WordPress 7.2 release page](https://wordpress.org/download/releases/7-2/)
 - [WordPress releases](https://wordpress.org/download/releases/)
-- [WordPress News](https://wordpress.org/news/)
-- [WordPress 7.2 Release Retrospective (Make WordPress Core)](https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/)
+- [WordPress 7.2 "Vince" release announcement](https://wordpress.org/news/2026/12/vince/)
 - [Preparing for jQuery 4 with WordPress 7.2](https://make.wordpress.org/core/2026/11/17/preparing-for-jquery-4-with-wordpress-7-2/)
