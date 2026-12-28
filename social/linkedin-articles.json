@@ -1,5 +1,8 @@
 {
   "raid-log-guide-with-template": {
     "skip": true
+  },
+  "definition-of-done-vs-acceptance-criteria": {
+    "skip": true
   }
 }
