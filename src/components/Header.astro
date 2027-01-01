@@ -11,6 +11,8 @@ const nav = [
   { href: '/resume/', label: 'Resume' },
   { href: '/contact/', label: 'Contact' },
 ];
+// Pages in the "More" dropdown (after Contact). Add new ones here.
+const more = [{ href: '/recommendations/', label: 'Recommendations' }];
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -25,6 +27,16 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             <a href={item.href} class="nav__link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
+        <li class="nav__more" data-more>
+          <button type="button" class="nav__link nav__more-btn" aria-expanded="false" aria-haspopup="true" aria-controls="more-menu" data-more-toggle aria-current={more.some((m) => isActive(m.href)) ? 'page' : undefined}>
+            More <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <ul id="more-menu" class="more-menu" role="list" hidden>
+            {more.map((item) => (
+              <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </li>
       </ul>
     </nav>
 
@@ -44,7 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div id="mobile-menu" class="mobile-menu" data-menu hidden>
     <nav aria-label="Mobile">
       <ul role="list">
-        {nav.map((item, i) => (
+        {[...nav, ...more].map((item, i) => (
           <li style={`--i:${i}`}>
             <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
               <span>{item.label}</span><Icon name="arrow" size={18} />
@@ -83,6 +95,20 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   // Close the menu if the viewport grows past the mobile breakpoint
   matchMedia('(min-width: 1120px)').addEventListener('change', (e) => e.matches && setOpen(false));
 
+  // "More" dropdown
+  const moreBox = document.querySelector<HTMLElement>('[data-more]');
+  const moreBtn = document.querySelector<HTMLButtonElement>('[data-more-toggle]');
+  const moreList = document.getElementById('more-menu');
+  const setMore = (open: boolean, focusBtn = false) => {
+    if (!moreBtn || !moreList) return;
+    moreBtn.setAttribute('aria-expanded', String(open));
+    moreList.hidden = !open;
+    if (!open && focusBtn) moreBtn.focus();
+  };
+  moreBtn?.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => { if (moreBox && !moreBox.contains(e.target as Node)) setMore(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && moreBtn?.getAttribute('aria-expanded') === 'true') setMore(false, true); });
+
   const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -112,6 +138,16 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     content: ''; position: absolute; left: 50%; bottom: 0.15rem; width: 18px; height: 3px; border-radius: 3px;
     transform: translateX(-50%); background: var(--grad-button);
   }
+
+  .nav__more { position: relative; }
+  .nav__more-btn { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; background: none; font-family: inherit; cursor: pointer; }
+  .nav__more-btn svg { transition: transform var(--dur); }
+  .nav__more-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .more-menu { position: absolute; right: 0; top: calc(100% + 0.4rem); min-width: 220px; padding: 0.4rem; margin: 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(46, 10, 107, 0.35); z-index: 60; }
+  .more-menu[hidden] { display: none; }
+  .more-menu a { display: block; padding: 0.65rem 0.85rem; border-radius: 10px; font-size: 0.94rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .more-menu a:hover { background: var(--violet-100); color: var(--violet-700); }
+  .more-menu a[aria-current='page'] { color: var(--violet-800); background: var(--violet-100); }
 
   .site-header__actions { display: flex; align-items: center; gap: 0.5rem; }
   .icon-btn {
